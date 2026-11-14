@@ -33,6 +33,7 @@ in {
       };
       networking.firewall = {
         allowedTCPPorts = [3389 6636 1812 9300 9900 9901 9000 9443 9001];
+        allowedUDPPorts = [ 9000 ];
       };
     })
     {
