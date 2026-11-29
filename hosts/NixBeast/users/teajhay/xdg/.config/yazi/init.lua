@@ -61,7 +61,11 @@ require("bunny"):setup({
     { key = { "l", "b" }, path = "~/.local/bin", desc = "Local bin" },
     { key = { "l", "t" }, path = "~/.local/state", desc = "Local state" },
     { key = { "n", "h" }, path = "/persistent/home/teajhay/nixos", desc = "Nix config" },
-    { key = { "n", "c" }, path = "/persistent/home/teajhay/nixos/users/teajhay/xdg/.config", desc = "Nix user config" },
+    {
+      key = { "n", "c" },
+      path = "/persistent/home/teajhay/nixos/hosts/NixBeast/users/teajhay/xdg/.config",
+      desc = "Nix user config",
+    },
     { key = { "n", "p" }, path = "/persistent/home/teajhay/nixos/profiles/", desc = "Nix profiles" },
     -- key and path attributes are required, desc is optional
   },

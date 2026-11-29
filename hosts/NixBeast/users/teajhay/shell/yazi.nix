@@ -7,12 +7,24 @@
   termfilechooser = pkgs.xdg-desktop-portal-termfilechooser;
   filemanager = pkgs.org-freedesktop-filemanager1-common;
 in {
-  environment.systemPackages = [pkgs.yazi pkgs.xdg-desktop-portal-termfilechooser];
+  xdg.mime.defaultApplications."inode/directory" = "yazi-term.desktop";
+  environment.systemPackages = [
+    pkgs.yazi
+    pkgs.xdg-desktop-portal-termfilechooser
+    (pkgs.makeDesktopItem {
+      name = "yazi-term";
+      desktopName = "Yazi (kitty)";
+      exec = "${lib.getExe pkgs.kitty} --class yazi ${lib.getExe pkgs.yazi} %f";
+      terminal = false;
+      mimeTypes = ["inode/directory"];
+      noDisplay = true;
+    })
+  ];
   xdg.portal = {
     enable = true;
     # https://github.com/NixOS/nixpkgs/issues/160923
     xdgOpenUsePortal = true;
-    extraPortals = [termfilechooser filemanager];
+    extraPortals = [termfilechooser filemanager pkgs.xdg-desktop-portal-gtk];
   };
 
   hjem.extraModules = lib.singleton {
