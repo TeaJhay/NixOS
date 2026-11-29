@@ -11,7 +11,7 @@ _: {
       machine-id = "02593cf2c06c4f61836f38cc685434a5";
       modules = [
         "cpu/amd"
-        "gpu/amd"
+        "gpu/amd/overclock"
         "peripherals/logitech"
         "audio"
         "bluetooth"
