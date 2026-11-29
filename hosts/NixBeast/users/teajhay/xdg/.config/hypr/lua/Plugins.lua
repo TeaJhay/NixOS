@@ -35,7 +35,7 @@ if hl.plugin.hyprglass then
 
   -- Presets
   hg.preset("glass", {
-    glass_opacity = 0.8,
+    glass_opacity = 0.6,
     blur_strength = 1.5,
     blur_iterations = 3,
     chromatic_aberration = 0.3,

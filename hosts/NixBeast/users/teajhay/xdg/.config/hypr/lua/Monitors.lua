@@ -15,10 +15,13 @@ hl.monitor({
   bitdepth = 10,
   vrr = 2,
   --disabled = true,
-  sdr_min_luminance = 0.005,
-  sdr_max_luminance = 203,
-  sdrbrightness = 0.3,
-  sdrsaturation = 1.02,
+  min_luminance = 0,
+  max_luminance = 800,
+  max_avg_luminance = 150, -- 55"+; try about 150 on 42"/48" (my estimate)
+  sdr_min_luminance = 0,
+  sdr_max_luminance = 150,
+  sdrbrightness = 1,
+  sdrsaturation = 1,
 })
 
 --monitorv2 {
@@ -38,7 +41,7 @@ hl.monitor({
 
 hl.config({
   render = {
-    cm_auto_hdr = 2,
-    direct_scanout = 2,
+    cm_auto_hdr = 0,
+    direct_scanout = 1,
   },
 })
