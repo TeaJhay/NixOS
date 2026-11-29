@@ -82,7 +82,7 @@ hl.window_rule({
 
 -- terminal tags
 local term_rules = {
-  { "emulators", "^(ghostty|wezterm|Alacritty|kitty|kitty-dropterm|nmtui|filechooser)$" },
+  { "emulators", "^(ghostty|wezterm|Alacritty|kitty|yazi|kitty-dropterm|nmtui|filechooser)$" },
 }
 
 for _, rule in ipairs(term_rules) do
