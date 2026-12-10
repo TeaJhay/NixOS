@@ -55,8 +55,15 @@ in {
           "dev-mqueue.mount"
           "sys-fs-fuse-connections.mount"
         ];
-        system.stateVersion = config.system.nixos.release; # Match your targets
-
+        system = {
+        	stateVersion = config.system.nixos.release; # Match your targets
+			autoUpgrade = {
+  				enable = true;
+  				flake = "path:/home/admin/nix"; 
+  				dates = "Sun 01:00";
+  				randomizedDelaySec = "30min";
+			};
+		};
         environment.sessionVariables = {
           EDITOR = "micro";
         };
