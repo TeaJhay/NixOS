@@ -26,11 +26,12 @@ jobs:
           extra_nix_config: |
             access-tokens = github.com=${{ secrets.GITHUB_TOKEN }}
 
+
       - name: Update submodules
-        run: git submodule update --init --remote
+        run: git -c submodule.secrets.update=none submodule update --init --remote
 
       - name: tack update
-        run: nix --accept-flake-config run github:manic-systems/tack -- update
+        run: nix --accept-flake-config run github:manic-systems/tack -- update --exclude secrets
 
       - name: Create pull request
         id: cpr
