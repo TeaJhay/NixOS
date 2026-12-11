@@ -10,12 +10,12 @@
     "hjem-impure": "github:Rexcrazy804/hjem-impure",
     "hjem-rum": "github:snugnug/hjem-rum",
     "hyprland": "github:hyprwm/Hyprland",
-    "millennium": "github:SteamClientHomebrew/Millennium",
     "nh": "github:nix-community/nh",
     "niqspkgs": "github:diniamo/niqspkgs",
     "nix-secrets": "github:unnamed-systems/nix-secrets",
     "nixos-core": "github:manic-systems/nixos-core",
     "nixos-hardware": "github:NixOS/nixos-hardware/master",
+    "nixos-wsl": "github:nix-community/NixOS-WSL",
     "nixpkgs": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz",
     "noctalia": "github:noctalia-dev/noctalia/cachix",
     "noctalia-greeter": "github:noctalia-dev/noctalia-greeter",
@@ -44,25 +44,27 @@
     "type": "github",
     "owner": "manic-systems",
     "repo": "circus",
-    "rev": "4b7a4723c81c3eac5b9de4e8341fc64a1417afe5",
-    "narHash": "sha256-U+0fGJiKHD+TJZTz8b/e02Hc7GS4KPsdjxVey7hHNxY=",
-    "lastModified": 1796809916
+    "rev": "a49618a9d6ba6b9443da57daf5b9cae604abf6a5",
+    "narHash": "sha256-v4A5MZoEelek7XLACOtmugqLq4wIIr1BwsSSrJNMK2A=",
+    "lastModified": 1796961162,
+    "public": true
   },
   "continuwuity": {
     "type": "git",
     "url": "https://forgejo.ellis.link/continuwuation/continuwuity",
     "ref": "HEAD",
-    "rev": "8d1e8416f9a479b96e445a4e69ccf06947a13072",
-    "narHash": "sha256-mihNh9r+643uvBuiE70X6++GbN0nd1GY1+bitsWWgV4=",
-    "lastModified": 1796706196
+    "rev": "7d39ad852a32f98aead8fb9408092f70a8a307a3",
+    "narHash": "sha256-emcAP4gvL0nTVz/RqdvRGBwVvzZf8qMuRbw5Y6KtvoE=",
+    "lastModified": 1796994759
   },
   "disko": {
     "type": "github",
     "owner": "nix-community",
     "repo": "disko",
-    "rev": "4c5311618475463ea759d4a6f8db95e135e665e4",
-    "narHash": "sha256-EyuYIgWgkbFl8xgHlIFr/5bZLhodge8AYVWKnc/bGm8=",
-    "lastModified": 1796676218
+    "rev": "e1bafa5eb173b5449fd61e5cb39ec175418fb15e",
+    "narHash": "sha256-wqU68YYaaIq4x24qBe3IrlnOwxrB5DPYrHY2gbDIcWs=",
+    "lastModified": 1796912355,
+    "public": true
   },
   "findFiles": {
     "type": "github",
@@ -100,25 +102,19 @@
     "type": "github",
     "owner": "hyprwm",
     "repo": "Hyprland",
-    "rev": "fca078ad89be1ae58bd02b8d10353223eca8b18c",
-    "narHash": "sha256-QBJVshC2z9Q6GpUrt8FfSDA9ypU/42FJy6lPAwDLETQ=",
-    "lastModified": 1796846408
-  },
-  "millennium": {
-    "type": "github",
-    "owner": "SteamClientHomebrew",
-    "repo": "Millennium",
-    "rev": "38953e29319b4a8d5262d614c2756d646ae71558",
-    "narHash": "sha256-oWgKY5RumNJlL6wWc/HRgPiH+XeaI8r9WUGmYe/Ny/k=",
-    "lastModified": 1796690791
+    "rev": "eb7ead95624268cf59d45f1cb9076a5e15f4c77d",
+    "narHash": "sha256-IAQzgbFdR62fgdX9b4Wx51//UkwGpr2NQnlmKmlkYr8=",
+    "lastModified": 1796934624,
+    "public": true
   },
   "nh": {
     "type": "github",
     "owner": "nix-community",
     "repo": "nh",
-    "rev": "d53d1d990831fe4295958f5c2f97e52e1f2e0c04",
-    "narHash": "sha256-yc8mk/MqA8UVOC+Z2bR0wYY6ddIewYNtizP/WAq7WRA=",
-    "lastModified": 1796824273
+    "rev": "83dd54a7ca29ee8f3fe3076fe76fd3cb061bdcdf",
+    "narHash": "sha256-nWhle4awlRLpZNuRTjfIQrbaALmeZ+gGRRwyj3sxkvU=",
+    "lastModified": 1796923519,
+    "public": true
   },
   "niqspkgs": {
     "type": "github",
@@ -148,24 +144,35 @@
     "type": "github",
     "owner": "NixOS",
     "repo": "nixos-hardware",
-    "rev": "1a1580fdca23cb28a98e75784529a189542ab01e",
-    "narHash": "sha256-51FTui4/k5GFl9Zg+sKkLd/wzJeqkpzS8jzzxhT1dms=",
-    "lastModified": 1796859093
+    "rev": "0837393fc236f9decb96b58db40e637cef852410",
+    "narHash": "sha256-vEeIESsXzY8A7cbv5ZdZ47ManqEcfrxcX6qUUvoxqQU=",
+    "lastModified": 1796906369,
+    "public": true
+  },
+  "nixos-wsl": {
+    "type": "github",
+    "owner": "nix-community",
+    "repo": "NixOS-WSL",
+    "rev": "c3d52288eab6bdadab14f658c426727278e8176d",
+    "narHash": "sha256-n9qu+l9Jg17z411vKhA66TielQtQVNqksrh4iAwoUYg=",
+    "lastModified": 1796862962,
+    "public": true
   },
   "nixpkgs": {
     "type": "tarball",
-    "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1137158.f13cc2263db2/nixexprs.tar.xz?rev=f13cc2263db2091fb4650f8029eb334455cbde33&lastModified=1796541329",
-    "rev": "f13cc2263db2091fb4650f8029eb334455cbde33",
-    "narHash": "sha256-JrxHJS0a3/yfWFvNxtZHtzHxy4xkAbDoJtRHNwe8sEE=",
-    "lastModified": 1796541329
+    "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1139489.a349d4b3ce42/nixexprs.tar.xz?lastModified=1796840808&rev=a349d4b3ce421fa2a68b233bf13609665ebf0884",
+    "rev": "a349d4b3ce421fa2a68b233bf13609665ebf0884",
+    "narHash": "sha256-/BtPGTioJrhfoKmAmXocXl74Wx/yhWGm0HCiJ/Fvmmk=",
+    "lastModified": 1796840808
   },
   "noctalia": {
     "type": "github",
     "owner": "noctalia-dev",
     "repo": "noctalia",
-    "rev": "3de8094d7c4f661f37e621e64280766887f91d39",
-    "narHash": "sha256-RBthKsVMFYaEIMI8bhb+If8xn/yqwkOYuZlzLiy2Dxw=",
-    "lastModified": 1796861576
+    "rev": "7468f8f8bd0100bb4fcc96c2e5e88923ae36d1b9",
+    "narHash": "sha256-2//aNpI49F9AEmmtsXK4rqXPgpgeGzs6xehC7alk2rY=",
+    "lastModified": 1796896929,
+    "public": true
   },
   "noctalia-greeter": {
     "type": "github",
@@ -195,16 +202,18 @@
     "type": "github",
     "owner": "TriliumNext",
     "repo": "Trilium",
-    "rev": "6c227db4949b3a32d0651720207e703772f006a3",
-    "narHash": "sha256-ZG0+GEuzy4ADx8TIs2BQZbADocusr5w5GvXCwJ0bSnU=",
-    "lastModified": 1796856199
+    "rev": "6625db794d658d9c7664c9c95d1a146361f1d995",
+    "narHash": "sha256-ar+Uhrst3Y7fJKZProCkC49ArhIxdCLzH8oADQWOpS0=",
+    "lastModified": 1796972844,
+    "public": true
   },
   "zen-browser": {
     "type": "github",
     "owner": "youwen5",
     "repo": "zen-browser-flake",
-    "rev": "93016ca038d9ff498bb91bea4eb4325dd595b974",
-    "narHash": "sha256-G2gttQRZUK4T3C/25BCwo/Iu11OWDW0SKyQqr8CyLvQ=",
-    "lastModified": 1796475295
+    "rev": "a2f628a11f83d9d05c90164a52470e558a826d69",
+    "narHash": "sha256-HIxUyCc/aEilaJenbbC5263uWJMcz1nsQJKFi2VQD0E=",
+    "lastModified": 1796929933,
+    "public": true
   }
 }
