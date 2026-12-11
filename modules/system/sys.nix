@@ -25,6 +25,7 @@ in {
   imports = [
     inputs.hjem.nixosModules.default
   ];
+  disabledModules = ["programs/tack.nix"];
   options.sys = {
     enable = mkEnableOption "Host configuration module";
     users = mkOption {
@@ -91,7 +92,7 @@ in {
           impure = {
             enable = true;
             dotsDir = "${self}/hosts/${config.system.name}/users/${name}/xdg";
-            dotsDirImpure = "/persistent/home/teajhay/nixos/hosts/${config.system.name}/users/${name}/xdg";
+            dotsDirImpure = "/persistent/home/${name}/nixos/hosts/${config.system.name}/users/${name}/xdg";
           };
           clobberFiles = true;
           rum.programs = {

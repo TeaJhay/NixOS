@@ -8,7 +8,6 @@
   inherit (lib.modules) mkIf mkMerge;
   cfg = config.sys;
 in {
-  disabledModules = ["programs/tack.nix"];
   config = mkMerge [
     (mkIf (cfg.role == "desktop")
       {
@@ -27,7 +26,7 @@ in {
               enable = true;
               extraArgs = "--keep-since 5d --keep 20";
             };
-            flake = "/persistent/home/teajhay/nixos"; # sets NH_OS_FLAKE variable for you
+            flake = "/persistent/nixos"; # sets NH_OS_FLAKE variable for you
           };
           tack = {
             enable = true;
