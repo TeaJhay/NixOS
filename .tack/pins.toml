@@ -85,6 +85,9 @@ group = "Extra"
 [inputs.nixos-wsl]
 url = "nix-community:NixOS-WSL"
 group = "Extra"
+[inputs.bootvine]
+url = "fj:codeberg.org/wvhulle/bootvine"
+group = "Extra"
 
 #NOTE: Graphical Environment
 [inputs.noctalia]
