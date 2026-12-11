@@ -23,7 +23,7 @@ in {
             "github.com/mholt/caddy-l4@v0.1.2"
           ];
           # TODO: INVESTIGATE HASH
-          hash = "sha256-1ftAjenq1tao74sKdzm+zIsYx+EFDlgWvS6TpUUDiew=";
+          hash = "sha256-jxRPv3/EzuwJcwItmORW9H1qmgkOjkD0zeS+8Z6gcAk=";
         };
         logFormat = lib.mkForce ''
            output file /var/log/caddy/access.log {
