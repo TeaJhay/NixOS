@@ -29,7 +29,7 @@ future, aswell as my VM's converted
 | Component      | Specification                | Note                        |
 | -------------- | ---------------------------- | --------------------------- |
 | **CPU**        | Intel Xeon Gold 6138 @ 2ghz  | Dual socket, only using one |
-| **RAM**        | 96GB (12x8) @ DDR4-2666 ECC  | Half slots used, max 3TB    |
+| **RAM**        | 96GB (12x8) @ DDR4-2666 ECC  | 25% allocated for zram swap!|
 | **Storage #1** | Dell BOSS-S1 - 2x NVME 240gb | Boot, in RAID               |
 | **Storage #2** | Icydock 4x2.5" enclosure     | PERC H740P                  |
 | **Storage #3** | 16x 2.5" SAS/SATA enclosure  | Dell HBA330                 |
