@@ -36,6 +36,7 @@ in {
     environment.systemPackages = with pkgs; [
       heroic
       protonplus
+      amethyst-mod-manager-unfree
     ];
 
     boot.kernelModules = [
