@@ -2,6 +2,7 @@
   "$declared": {
     "KvLibadwaita": "github:GabePoel/KvLibadwaita",
     "authentik": "github:nix-community/authentik-nix",
+    "bootvine": "git+https://codeberg.org/wvhulle/bootvine",
     "circus": "github:manic-systems/circus",
     "continuwuity": "git+https://forgejo.ellis.link/continuwuation/continuwuity",
     "disko": "github:nix-community/disko",
@@ -39,6 +40,14 @@
     "rev": "0038838895d6f40ccfef2a38bc770b43b3ab42df",
     "narHash": "sha256-0nowgKR6xPxnDBNFne9clXTTaN8lyOb7j0HDU46rDNE=",
     "lastModified": 1796648038
+  },
+  "bootvine": {
+    "type": "git",
+    "url": "https://codeberg.org/wvhulle/bootvine",
+    "ref": "HEAD",
+    "rev": "c3011df9d1df0a1fb9c4bb75a8c009e9d09f533b",
+    "narHash": "sha256-6cezNaNv+jHJj/Q0uNv/As1L85IhLQhxT/D2KPud8Hw=",
+    "lastModified": 1796583441
   },
   "circus": {
     "type": "github",
