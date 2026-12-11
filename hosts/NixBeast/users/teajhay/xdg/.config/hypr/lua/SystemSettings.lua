@@ -79,7 +79,7 @@ hl.config({
     disable_splash_rendering = true,
     force_default_wallpaper = false,
     -- vfr = true     # Not supported past v0.54.3
-    --vrr = 0,
+    --vrr = 3,
     -- Disabling by default causes MPV to black screen when maximixes
     -- vrr = 3, --,disabled, 1, alweays on, 2, only on when fullscreen
     mouse_move_enables_dpms = true,

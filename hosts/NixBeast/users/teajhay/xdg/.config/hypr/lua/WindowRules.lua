@@ -537,6 +537,11 @@ hl.workspace_rule({
 -- workspace = 10
 
 -- Speical Workspaces
+hl.window_rule({
+  name = "Steam-console-mode",
+  match = { initial_title = "^([Ss]team Big Picture Mode)$" },
+  fullscreen = true,
+})
 
 hl.window_rule({
   name = "Vesktop-to-special",
@@ -793,7 +798,7 @@ hl.window_rule({
     tag = "multimedia_video",
   },
   no_blur = true,
-  opacity = 1.0,
+  opacity = "1.0",
 })
 
 -- Named rule for Games (tag)
@@ -804,7 +809,7 @@ hl.window_rule({
     tag = "games",
   },
   no_blur = true,
-  fullscreen = 0,
+  fullscreen = true,
 })
 
 -- Named rule for Ferdium
