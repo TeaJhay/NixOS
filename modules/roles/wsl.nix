@@ -11,7 +11,7 @@
 in {
   imports = [
     # include NixOS-WSL modules
-    <nixos-wsl/modules>
+    inputs.nixos-wsl.nixosModules.default
   ];
   config = mkMerge [
     {

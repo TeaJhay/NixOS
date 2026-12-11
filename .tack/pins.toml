@@ -82,6 +82,9 @@ group = "Extra"
 [inputs.disko]
 url = "nix-community:disko"
 group = "Extra"
+[inputs.nixos-wsl]
+url = "nix-community:NixOS-WSL"
+group = "Extra"
 
 #NOTE: Graphical Environment
 [inputs.noctalia]
@@ -104,8 +107,4 @@ group = "Graphical Environment"
 #NOTE: Apps
 [inputs.zen-browser]
 url = "gh:youwen5/zen-browser-flake"
-group = "Apps"
-[inputs.millennium]
-url = "gh:SteamClientHomebrew/Millennium"
-dir = "packages/nix"
 group = "Apps"
