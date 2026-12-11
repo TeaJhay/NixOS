@@ -37,6 +37,13 @@ in {
           };
           "repository.signing" = {
             DEFAULT_TRUST_MODEL = "committer";
+            FORMAT = "openpgp";
+            SIGNING_NAME = "Forgejo";
+            SIGNING_EMAIL = "forgejo@doesntcompute.site";
+            INITIAL_COMMIT = "always";
+            CRUD_ACTIONS = "pubkey";
+            WIKI = "pubkey";
+            MERGES = "commitssigned";
           };
           log = {
             LEVEL = "Trace";
@@ -68,6 +75,9 @@ in {
             SMTP_ADDR = secrets."${hostName}/smtpAddr".path;
             SMTP_PORT = secrets."${hostName}/smtpPort".path;
             USER = secrets."${hostName}/user".path;
+          };
+          "repository.signing" = {
+            SIGNING_KEY = secrets."${hostName}/signingKey".path;
           };
           security = {
             INTERNAL_TOKEN = lib.mkForce secrets."${hostName}/InternalToken".path;
