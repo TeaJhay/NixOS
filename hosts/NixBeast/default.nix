@@ -56,6 +56,7 @@ _: {
       udisk2.enable = true;
     };
     # TODO: change options from ``category.xyz.enable`` to ``category.xyz = true/false`` or ``category = []``
+    # NOTE: potentially a system for enabling programs via a [list] and then configuring them by expanding them like ``cli.<service>.option`` so even if the program is configured, not having it in the programs list means it doesn't enable.
     cli = {
       p7z.enable = true;
       bat.enable = true;
@@ -79,6 +80,7 @@ _: {
       stremio.enable = true;
       thunderbird.enable = true;
       zenBrowser.enable = true;
+      localsend.enable = true;
     };
     gaming = {
       general.enable = true;
