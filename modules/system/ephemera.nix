@@ -100,6 +100,7 @@ in {
           "/var/lib/flatpak"
           "/var/lib/sbctl"
           "/var/lib/tailscale"
+          "/var/lib/bluetooth"
           "/var/log"
           "/var/lib/OpenLinkHub"
           {
