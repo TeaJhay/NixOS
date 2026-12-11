@@ -2,7 +2,6 @@
   lib,
   pkgs,
   config,
-  inputs,
   ...
 }: let
   inherit (lib) mkEnableOption;
@@ -15,7 +14,7 @@ in {
     programs.steam = {
       enable = true;
       protontricks.enable = true;
-      package = inputs.millennium.packages.${pkgs.stdenv.hostPlatform.system}.millennium-steam;
+      package = pkgs.steamWithMillennium;
       extraCompatPackages = with pkgs; [
         proton-ge-bin
       ];
