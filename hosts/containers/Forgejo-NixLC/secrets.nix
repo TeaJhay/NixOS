@@ -50,6 +50,10 @@ in {
           recipients = ["admin"];
           owner = "admin";
         };
+        "${hostName}/signingKey" = {
+          recipients = ["admin"];
+          owner = "admin";
+        };
       };
     };
     security.rtkit.enable = true;
