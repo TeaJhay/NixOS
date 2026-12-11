@@ -15,7 +15,6 @@
   proxmoxModule = removeAttrs (options.proxmoxLXC or {}) ["_module"];
   ssh-key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDZ9m9RlLXNMoakl6Df7Rrfl+0ChqeeJf2afrX+d94wy openpgp:0x973131DA";
 in {
-  disabledModules = ["programs/tack.nix"];
   imports = [
     inputs.tack.nixosModules.default
     (modulesPath + "/virtualisation/proxmox-lxc.nix")
@@ -56,14 +55,14 @@ in {
           "sys-fs-fuse-connections.mount"
         ];
         system = {
-        	stateVersion = config.system.nixos.release; # Match your targets
-			autoUpgrade = {
-  				enable = true;
-  				flake = "path:/home/admin/nix"; 
-  				dates = "Sun 01:00";
-  				randomizedDelaySec = "30min";
-			};
-		};
+          stateVersion = config.system.nixos.release; # Match your targets
+          autoUpgrade = {
+            enable = true;
+            flake = "path:/home/admin/nix";
+            dates = "Sun 01:00";
+            randomizedDelaySec = "30min";
+          };
+        };
         environment.sessionVariables = {
           EDITOR = "micro";
         };
