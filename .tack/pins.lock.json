@@ -45,9 +45,9 @@
     "type": "git",
     "url": "https://codeberg.org/wvhulle/bootvine",
     "ref": "HEAD",
-    "rev": "c3011df9d1df0a1fb9c4bb75a8c009e9d09f533b",
-    "narHash": "sha256-6cezNaNv+jHJj/Q0uNv/As1L85IhLQhxT/D2KPud8Hw=",
-    "lastModified": 1796583441
+    "rev": "35cfff6f77af4af4f3eed4501d0b4312512b4d43",
+    "narHash": "sha256-u9kTqWlbUrHdi/qwEp2+iMcmJsEhSw79CnUDdCF50nc=",
+    "lastModified": 1797065457
   },
   "circus": {
     "type": "github",
@@ -62,9 +62,9 @@
     "type": "git",
     "url": "https://forgejo.ellis.link/continuwuation/continuwuity",
     "ref": "HEAD",
-    "rev": "7d39ad852a32f98aead8fb9408092f70a8a307a3",
-    "narHash": "sha256-emcAP4gvL0nTVz/RqdvRGBwVvzZf8qMuRbw5Y6KtvoE=",
-    "lastModified": 1796994759
+    "rev": "c0b349e5d687eeffe7d2cf86a00e979353ab2187",
+    "narHash": "sha256-NRn7phNvU3FV6G6Q4Ef/UGVeBNn+wZwWArDPm1T5tZM=",
+    "lastModified": 1797031847
   },
   "disko": {
     "type": "github",
@@ -111,9 +111,9 @@
     "type": "github",
     "owner": "hyprwm",
     "repo": "Hyprland",
-    "rev": "eb7ead95624268cf59d45f1cb9076a5e15f4c77d",
-    "narHash": "sha256-IAQzgbFdR62fgdX9b4Wx51//UkwGpr2NQnlmKmlkYr8=",
-    "lastModified": 1796934624,
+    "rev": "8517a7a5e2599b3393789b194f68833d4ce6e333",
+    "narHash": "sha256-l+X7gkxU1WqyGvQl94STfIJpCTDcKF7cEdt6JWZsJIU=",
+    "lastModified": 1797074390,
     "public": true
   },
   "nh": {
@@ -137,17 +137,19 @@
     "type": "github",
     "owner": "unnamed-systems",
     "repo": "nix-secrets",
-    "rev": "51e3684cc599d21203d97297de0b93cd9444629d",
-    "narHash": "sha256-oh4xtHfCTVc6IyfA0RgayvS1UaI9ZGmavv4vZ/erXPU=",
-    "lastModified": 1796758259
+    "rev": "967083eef3f470a8588d7ae9823ffd201c7fb280",
+    "narHash": "sha256-YumIUEJJL8HdEde8go+ppNfDMTGF81KX4ICipBzhLKU=",
+    "lastModified": 1797076625,
+    "public": true
   },
   "nixos-core": {
     "type": "github",
     "owner": "manic-systems",
     "repo": "nixos-core",
-    "rev": "046d5338bae9630f0a0122b186199b31452e96bf",
-    "narHash": "sha256-lCpC81+kYJAHnHtaKAmMhqV8DKYeXU4qRiDQPwXOZVM=",
-    "lastModified": 1796444701
+    "rev": "af636334b10427b8829ee450901990faafc07b11",
+    "narHash": "sha256-VMCszva2Pq9gFK3cN27JQgV48V65sFFI6YDMLlG0Cf0=",
+    "lastModified": 1797049464,
+    "public": true
   },
   "nixos-hardware": {
     "type": "github",
@@ -178,26 +180,27 @@
     "type": "github",
     "owner": "noctalia-dev",
     "repo": "noctalia",
-    "rev": "7468f8f8bd0100bb4fcc96c2e5e88923ae36d1b9",
-    "narHash": "sha256-2//aNpI49F9AEmmtsXK4rqXPgpgeGzs6xehC7alk2rY=",
-    "lastModified": 1796896929,
+    "rev": "e5c771ee5f3956628a093ed2b9e2f89224aded33",
+    "narHash": "sha256-07RDExM3aHvgAWtB2RpDlF6FfJSfEPXpSskfmct363E=",
+    "lastModified": 1797024899,
     "public": true
   },
   "noctalia-greeter": {
     "type": "github",
     "owner": "noctalia-dev",
     "repo": "noctalia-greeter",
-    "rev": "ae4db8dbcc10662e5f63900b781e77905d3f5e61",
-    "narHash": "sha256-/ePxppkxm8wj6U42UBgwggWQjXVKSi901W8KixQKlQg=",
-    "lastModified": 1796858081
+    "rev": "871f396971994d715a911d465542c7bc9a03f413",
+    "narHash": "sha256-GB8VpcfseoEdyJsaKtG0+GXxN31iIDh6BxMlcm85Rp8=",
+    "lastModified": 1797016869,
+    "public": true
   },
   "secrets": {
     "type": "git",
     "url": "ssh://forgejo@git-ssh.doesntcompute.site/TeaJhay/secrets.git",
     "ref": "HEAD",
-    "rev": "29dc059e537d71341a3114676c3b884fb238218f",
-    "narHash": "sha256-BwurgGIg9oFj6V83RVA8CgDbwp28AAt6iQRQq9OYLuY=",
-    "lastModified": 1795848065
+    "rev": "21f60ef5d9b88005eb85a47c5af58e5d4c2f6810",
+    "narHash": "sha256-aN++5X1lJUIIXnxX3g4vq3i9lViB84T7OoLxrlVA3UQ=",
+    "lastModified": 1797072304
   },
   "tack": {
     "type": "github",
@@ -211,9 +214,9 @@
     "type": "github",
     "owner": "TriliumNext",
     "repo": "Trilium",
-    "rev": "6625db794d658d9c7664c9c95d1a146361f1d995",
-    "narHash": "sha256-ar+Uhrst3Y7fJKZProCkC49ArhIxdCLzH8oADQWOpS0=",
-    "lastModified": 1796972844,
+    "rev": "1209b869401ddd58ca1036cce5729f12ffbc3c23",
+    "narHash": "sha256-LDr3NjGCcL75BUhI+bpr0rYCuu8MiUAxhBaVez1cIos=",
+    "lastModified": 1797076661,
     "public": true
   },
   "zen-browser": {
