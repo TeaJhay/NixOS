@@ -17,6 +17,8 @@ _: {
         "bluetooth"
         "ssd"
         "wifi"
+        "secureboot"
+        "tpm"
       ];
     };
     networking = {
@@ -55,6 +57,7 @@ _: {
       ssh.enable = true;
       udisk2.enable = true;
       bootvine.enable = true;
+      btrbk.enable = true;
     };
     # TODO: change options from ``category.xyz.enable`` to ``category.xyz = true/false`` or ``category = []``
     # NOTE: potentially a system for enabling programs via a [list] and then configuring them by expanding them like ``cli.<service>.option`` so even if the program is configured, not having it in the programs list means it doesn't enable.
