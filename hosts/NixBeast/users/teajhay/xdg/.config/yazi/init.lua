@@ -60,13 +60,13 @@ require("bunny"):setup({
     { key = { "l", "s" }, path = "~/.local/share", desc = "Local share" },
     { key = { "l", "b" }, path = "~/.local/bin", desc = "Local bin" },
     { key = { "l", "t" }, path = "~/.local/state", desc = "Local state" },
-    { key = { "n", "h" }, path = "/persistent/home/teajhay/nixos", desc = "Nix config" },
+    { key = { "n", "h" }, path = "/persistent//nixos", desc = "Nix config" },
     {
       key = { "n", "c" },
-      path = "/persistent/home/teajhay/nixos/hosts/NixBeast/users/teajhay/xdg/.config",
+      path = "/persistent/nixos/hosts/NixBeast/users/teajhay/xdg/.config",
       desc = "Nix user config",
     },
-    { key = { "n", "p" }, path = "/persistent/home/teajhay/nixos/profiles/", desc = "Nix profiles" },
+    { key = { "n", "p" }, path = "/persistent/nixos/profiles/", desc = "Nix profiles" },
     -- key and path attributes are required, desc is optional
   },
   desc_strategy = "path", -- If desc isn't present, use "path" or "filename", default is "path"
