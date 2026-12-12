@@ -4,12 +4,12 @@
   config,
   ...
 }: let
-  inherit (lib) mkDefault mkIf mkMerge;
+  inherit (lib) mkIf mkMerge;
   cfg = config.sys.services.udisk2;
 in {
   config = mkMerge [
     {
-      sys.services.udisk2.enable = mkDefault false;
+      sys.services.udisk2.description = "service for automounting drives and disks with udiskie";
     }
     (mkIf cfg.enable {
       services = {

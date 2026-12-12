@@ -18,12 +18,12 @@
         cp *.rules $out/lib/udev/rules.d/
       '';
   });
-  inherit (lib) mkDefault mkIf mkMerge;
+  inherit (lib) mkIf mkMerge;
   cfg = config.sys.services.openLinkHub;
 in {
   config = mkMerge [
     {
-      sys.services.openLinkHub.enable = mkDefault false;
+      sys.services.openLinkHub.description = "Service to run OpenLinkHub on boot to control Corsair iCUE hardware";
     }
     (mkIf cfg.enable {
       users.users.openlinkhub = {
