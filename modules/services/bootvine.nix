@@ -4,7 +4,7 @@
   inputs,
   ...
 }: let
-  inherit (lib) mkDefault mkIf mkMerge;
+  inherit (lib) mkIf mkMerge;
   cfg = config.sys.services.bootvine;
 in {
   imports = [
@@ -12,7 +12,7 @@ in {
   ];
   config = mkMerge [
     {
-      sys.services.bootvine.enable = mkDefault false;
+      sys.services.bootvine.description = "A boot animation showing stages of systemd as a tree";
     }
     (mkIf cfg.enable {
       services = {

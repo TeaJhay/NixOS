@@ -4,12 +4,12 @@
   config,
   ...
 }: let
-  inherit (lib) mkDefault mkIf mkMerge;
+  inherit (lib) mkIf mkMerge;
   cfg = config.sys.services.ssh;
 in {
   config = mkMerge [
     {
-      sys.services.ssh.enable = mkDefault false;
+      sys.services.ssh.description = "Enable and configure openssh service + sshfs and lazyssh";
     }
     (mkIf cfg.enable {
       services = {

@@ -5,12 +5,12 @@
   pkgs,
   ...
 }: let
-  inherit (lib) mkDefault mkIf mkMerge;
+  inherit (lib) mkIf mkMerge;
   cfg = config.sys.services.modprobed;
 in {
   config = mkMerge [
     {
-      sys.services.modprobed.enable = mkDefault false;
+      sys.services.modprobed.description = "modprobed service to record and snapshot kernel modules used";
     }
 
     (mkIf cfg.enable {
