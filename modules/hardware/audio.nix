@@ -5,7 +5,7 @@
   ...
 }: let
   inherit (config.sys.hardware) modules;
-  inherit (lib) filterAttrs mkForce mapAttrs mkIf mkMerge;
+  inherit (lib) mkForce mapAttrs mkIf mkMerge;
   inherit (lib.lists) elem any;
   inherit (lib.strings) hasPrefix;
 in {
