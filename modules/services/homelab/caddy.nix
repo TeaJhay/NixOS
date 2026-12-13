@@ -1,15 +1,24 @@
 {
   lib,
   pkgs,
+  self,
   config,
   hostName,
   ...
 }: let
   inherit (lib.modules) mkMerge mkIf;
+  inherit (self.lib) mkModule;
   cfg = config.homelab.caddy;
   host = config.sys.services;
   secrets = config.security.nix-secrets.secrets;
 in {
+  imports = [
+    (mkModule {
+      name = "caddy";
+      description = "Fast and extensible multi-platform HTTP/1-2-3 web server with automatic HTTPS";
+      type = "services";
+    })
+  ];
   config = mkMerge [
     (mkIf (host.caddy.enable or false) {
       services.caddy = {

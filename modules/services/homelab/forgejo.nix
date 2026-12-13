@@ -1,15 +1,24 @@
 {
   lib,
   pkgs,
+  self,
   config,
   hostName,
   ...
 }: let
   inherit (lib.modules) mkMerge mkIf;
+  inherit (self.lib) mkModule;
   cfg = config.homelab.forgejo;
   host = config.sys.services;
   secrets = config.security.nix-secrets.secrets;
 in {
+  imports = [
+    (mkModule {
+      name = "forgejo";
+      description = "self-hosted lightweight software forge";
+      type = "services";
+    })
+  ];
   config = mkMerge [
     (mkIf (host.forgejo.enable or false) {
       services.forgejo = {

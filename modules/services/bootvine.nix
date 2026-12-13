@@ -1,30 +1,32 @@
 {
   lib,
+  self,
   config,
   inputs,
   ...
 }: let
-  inherit (lib) mkIf mkMerge;
+  inherit (lib) mkIf;
+  inherit (self.lib) mkModule;
   cfg = config.sys.services.bootvine;
 in {
   imports = [
     inputs.bootvine.nixosModules.default
-  ];
-  config = mkMerge [
-    {
-      sys.services.bootvine.description = "A boot animation showing stages of systemd as a tree";
-    }
-    (mkIf cfg.enable {
-      services = {
-        bootvine = {
-          enable = true;
-          theme = {
-            name = "tokyo-city-terminal-dark";
-          };
-          kmscon.enable = true;
-        };
-        kmscon.config.font-name = "Iosevka Nerd Font Mono";
-      };
+    (mkModule {
+      name = "bootvine";
+      description = "A boot animation showing stages of systemd as a tree";
+      type = "services";
     })
   ];
+  config = mkIf cfg.enable {
+    services = {
+      bootvine = {
+        enable = true;
+        theme = {
+          name = "tokyo-city-terminal-dark";
+        };
+        kmscon.enable = true;
+      };
+      kmscon.config.font-name = "Iosevka Nerd Font Mono";
+    };
+  };
 }

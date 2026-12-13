@@ -1,17 +1,26 @@
 {
   lib,
   pkgs,
+  self,
   config,
   inputs,
   hostName,
   ...
 }: let
   inherit (lib.modules) mkMerge mkIf;
+  inherit (self.lib) mkModule;
   cfg = config.homelab.continuwuity;
   host = config.sys.services;
   secrets = config.security.nix-secrets.secrets;
   url = cfg.subDomain + "." + cfg.baseDomain;
 in {
+  imports = [
+    (mkModule {
+      name = "continuwuity";
+      description = "A community-driven Matrix homeserver";
+      type = "services";
+    })
+  ];
   config = mkMerge [
     (mkIf (host.matrix.enable or false) {
       services.matrix-continuwuity = {

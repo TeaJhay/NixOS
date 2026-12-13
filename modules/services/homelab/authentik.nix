@@ -1,16 +1,25 @@
 {
   lib,
   config,
+  self,
   inputs,
   hostName,
   ...
 }: let
   inherit (lib.modules) mkMerge mkIf;
+  inherit (self.lib) mkModule;
   cfg = config.homelab.authentik;
   host = config.sys.services;
   secrets = config.security.nix-secrets.secrets;
 in {
-  imports = [inputs.authentik.nixosModules.default];
+  imports = [
+    (mkModule {
+      name = "authentik";
+      description = "The authentication glue you need";
+      type = "services";
+    })
+    inputs.authentik.nixosModules.default
+  ];
   config = mkMerge [
     (mkIf (host.authentik.enable or false) {
       services.authentik = {
@@ -33,7 +42,7 @@ in {
       };
       networking.firewall = {
         allowedTCPPorts = [3389 6636 1812 9300 9900 9901 9000 9443 9001];
-        allowedUDPPorts = [ 9000 ];
+        allowedUDPPorts = [9000];
       };
     })
     {

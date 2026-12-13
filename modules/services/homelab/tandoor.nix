@@ -1,12 +1,21 @@
 {
   lib,
+  self,
   config,
   ...
 }: let
   inherit (lib.modules) mkMerge mkIf;
+  inherit (self.lib) mkModule;
   cfg = config.homelab.tandoor;
   host = config.sys.services;
 in {
+  imports = [
+    (mkModule {
+      name = "tandoor";
+      description = "Application for managing recipes, planning meals, building shopping lists and much much more!";
+      type = "services";
+    })
+  ];
   config = mkMerge [
     (mkIf (host.tandoor.enable or false) {
       services.tandoor-recipes = {

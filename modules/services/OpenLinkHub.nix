@@ -1,6 +1,7 @@
 # NOTE: Should be used with "/var/lib/OpenLinkHub" persisted
 {
   lib,
+  self,
   pkgs,
   config,
   ...
@@ -18,51 +19,55 @@
         cp *.rules $out/lib/udev/rules.d/
       '';
   });
-  inherit (lib) mkIf mkMerge;
+  inherit (lib) mkIf;
+  inherit (self.lib) mkModule;
   cfg = config.sys.services.openLinkHub;
 in {
-  config = mkMerge [
-    {
-      sys.services.openLinkHub.description = "Service to run OpenLinkHub on boot to control Corsair iCUE hardware";
-    }
-    (mkIf cfg.enable {
-      users.users.openlinkhub = {
-        isSystemUser = true;
-        group = "openlinkhub";
-      };
-      users.groups.openlinkhub = {};
-
-      systemd.services.OpenLinkHub = {
-        description = "Open source interface for Corsair iCUE LINK hubs, fans, and AIOs";
-        after = ["sleep.target"];
-        wantedBy = ["multi-user.target"];
-        script = ''
-          for dir in database static web; do
-            if ! [[ -d "$dir" ]]; then
-              echo "Copying static $dir to working directory..."
-              cp -r ${openlinkhub-with-static}/share/OpenLinkHub/$dir .
-              chmod -R u+w $dir
-            fi
-          done
-          exec ${lib.getExe openlinkhub-with-static}
-        '';
-
-        serviceConfig = {
-          User = "openlinkhub";
-          Group = "openlinkhub";
-          RestartSec = 5;
-          StateDirectory = "OpenLinkHub";
-          WorkingDirectory = "/var/lib/OpenLinkHub";
-          ReadWritePaths = ["/var/lib/OpenLinkHub"];
-          Restart = "on-failure";
-        };
-        path = [pkgs.pciutils];
-      };
-
-      environment.systemPackages = [
-        openlinkhub-with-static
-      ];
-      services.udev.packages = [openlinkhub-with-static];
+  imports = [
+    (mkModule {
+      name = "openLinkHub";
+      description = "Service to run OpenLinkHub on boot to control Corsair iCUE hardware";
+      type = "services";
     })
   ];
+
+  config = mkIf cfg.enable {
+    users.users.openlinkhub = {
+      isSystemUser = true;
+      group = "openlinkhub";
+    };
+    users.groups.openlinkhub = {};
+
+    systemd.services.OpenLinkHub = {
+      description = "Open source interface for Corsair iCUE LINK hubs, fans, and AIOs";
+      after = ["sleep.target"];
+      wantedBy = ["multi-user.target"];
+      script = ''
+        for dir in database static web; do
+          if ! [[ -d "$dir" ]]; then
+            echo "Copying static $dir to working directory..."
+            cp -r ${openlinkhub-with-static}/share/OpenLinkHub/$dir .
+            chmod -R u+w $dir
+          fi
+        done
+        exec ${lib.getExe openlinkhub-with-static}
+      '';
+
+      serviceConfig = {
+        User = "openlinkhub";
+        Group = "openlinkhub";
+        RestartSec = 5;
+        StateDirectory = "OpenLinkHub";
+        WorkingDirectory = "/var/lib/OpenLinkHub";
+        ReadWritePaths = ["/var/lib/OpenLinkHub"];
+        Restart = "on-failure";
+      };
+      path = [pkgs.pciutils];
+    };
+
+    environment.systemPackages = [
+      openlinkhub-with-static
+    ];
+    services.udev.packages = [openlinkhub-with-static];
+  };
 }

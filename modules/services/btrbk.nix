@@ -1,38 +1,43 @@
 {
   lib,
+  self,
   config,
   ...
 }: let
-  inherit (lib) mkIf mkMerge;
+  inherit (lib) mkIf;
   cfg = config.sys.services.btrbk;
+  inherit (self.lib) mkModule;
 in {
-  config = mkMerge [
-    {
-      sys.services.btrbk.description = "Hourly Btrfs snapshots of home and persistent data. Requires @snapshots subvolume to exist";
-    }
-    (mkIf cfg.enable {
-      fileSystems."/mnt/btrfs-top" = {
-        device = config.fileSystems."/persistent".device;
-        fsType = "btrfs";
-        options = ["subvolid=5" "noatime"];
-      };
+  imports = [
+    (mkModule {
+      name = "btrbk";
+      description = "BTRFS snapshots";
+      type = "services";
+    })
+  ];
 
-      services.btrbk.instances.snapshots = {
-        onCalendar = "hourly";
-        settings = {
-          timestamp_format = "long";
-          snapshot_preserve_min = "latest";
-          snapshot_preserve = "12h 5d 2w 2m";
+  config = mkIf cfg.enable {
+    fileSystems."/mnt/btrfs-top" = {
+      device = config.fileSystems."/persistent".device;
+      fsType = "btrfs";
+      options = ["subvolid=5" "noatime"];
+    };
 
-          volume."/mnt/btrfs-top" = {
-            snapshot_dir = "@snapshots";
-            subvolume = {
-              "@home" = {};
-              "@persistent" = {};
-            };
+    services.btrbk.instances.snapshots = {
+      onCalendar = "hourly";
+      settings = {
+        timestamp_format = "long";
+        snapshot_preserve_min = "latest";
+        snapshot_preserve = "12h 5d 2w 2m";
+
+        volume."/mnt/btrfs-top" = {
+          snapshot_dir = "@snapshots";
+          subvolume = {
+            "@home" = {};
+            "@persistent" = {};
           };
         };
       };
-    })
-  ];
+    };
+  };
 }
