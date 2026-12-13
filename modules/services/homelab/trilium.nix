@@ -1,15 +1,25 @@
 {
   lib,
+  self,
   inputs,
   config,
   hostName,
   ...
 }: let
   inherit (lib.modules) mkMerge mkIf;
+  inherit (self.lib) mkModule;
   cfg = config.homelab.trilium;
   host = config.sys.services;
   secrets = config.security.nix-secrets.secrets;
 in {
+  imports = [
+    (mkModule {
+      name = "trilium";
+      description = "Build your personal knowledge base with Trilium Notes";
+      type = "services";
+    })
+  ];
+
   config = mkMerge [
     (mkIf (host.trilium.enable or false) {
       services.trilium-server = {

@@ -1,15 +1,24 @@
 {
   lib,
   pkgs,
+  self,
   config,
   hostName,
   ...
 }: let
   inherit (lib.modules) mkMerge mkIf;
+  inherit (self.lib) mkModule;
   cfg = config.homelab.syncStorage;
   host = config.sys.services;
   secrets = config.security.nix-secrets.secrets;
 in {
+  imports = [
+    (mkModule {
+      name = "syncStorage";
+      description = "Rust-based implementation of the firefoxy sync server";
+      type = "services";
+    })
+  ];
   config = mkMerge [
     (mkIf (host.syncStorage.enable or false) {
       services.postgresql = {

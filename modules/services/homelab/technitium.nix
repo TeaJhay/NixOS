@@ -1,12 +1,21 @@
 {
   lib,
+  self,
   config,
   ...
 }: let
   inherit (lib.modules) mkMerge mkIf;
+  inherit (self.lib) mkModule;
   cfg = config.homelab.technitium;
   host = config.sys.services;
 in {
+  imports = [
+    (mkModule {
+      name = "technitium";
+      description = "Open source authoritative as well as recursive DNS server";
+      type = "services";
+    })
+  ];
   config = mkMerge [
     (mkIf (host.technitium.enable or false) {
       services.technitium-dns-server = {

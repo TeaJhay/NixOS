@@ -1,5 +1,6 @@
 {
   lib,
+  self,
   config,
   inputs,
   hostName,
@@ -7,12 +8,20 @@
   ...
 }: let
   inherit (lib.modules) mkMerge mkIf;
+  inherit (self.lib) mkModule;
   cfg = config.homelab.circus;
   host = config.sys.services;
   secrets = config.security.nix-secrets.secrets;
   url = cfg.subDomain + "." + cfg.baseDomain;
 in {
-  imports = [inputs.circus.nixosModules.default];
+  imports = [
+    (mkModule {
+      name = "circus";
+      description = "Declarative Nix CI system for clowns";
+      type = "services";
+    })
+    inputs.circus.nixosModules.default
+  ];
   config = mkMerge [
     (mkIf (host.circus.enable or false) {
       services.circus = {

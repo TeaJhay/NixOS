@@ -1,12 +1,21 @@
 {
   lib,
+  self,
   config,
   ...
 }: let
   inherit (lib.modules) mkMerge mkIf;
+  inherit (self.lib) mkModule;
   cfg = config.homelab.immich;
   host = config.sys.services;
 in {
+  imports = [
+    (mkModule {
+      name = "immich";
+      description = "High performance self-hosted photo and video management solution";
+      type = "services";
+    })
+  ];
   config = mkMerge [
     (mkIf (host.immich.enable or false) {
       services.immich = {
