@@ -10,7 +10,7 @@ Make this an option where users can be declared in a list, and then map each use
   ...
 }: let
   inherit (lib) mkOption mkIf mapAttrs mkEnableOption;
-  inherit (lib.types) str enum attrsOf submodule;
+  inherit (lib.types) enum attrsOf submodule;
   inherit (inputs.findFiles) findFiles;
   cfg = config.sys;
   secrets = config.security.nix-secrets.secrets;
@@ -56,20 +56,6 @@ in {
     unfreeSoftware = mkEnableOption {
       default = false;
       description = "Allow unfree software on this host";
-    };
-    services = mkOption {
-      description = "Services on this host";
-      default = {};
-      type = attrsOf (submodule ({name, ...}: {
-        options = {
-          enable = mkEnableOption "the ${name} service";
-          description = mkOption {
-            type = str;
-            default = "";
-            description = "What the ${name} service does";
-          };
-        };
-      }));
     };
   };
 
