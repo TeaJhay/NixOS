@@ -79,7 +79,7 @@ in {
               podman.user = "admin";
               ports = ["3001:3001"];
               autoStart = true;
-              extraOptions = ["--network=caddy-ui"];
+              extraOptions = ["--network=caddy-ui" "--pull=newer"];
               volumes = [
                 "/run/podman/podman.sock:/var/run/docker.sock"
                 "/podman/caddy/ui:/etc/caddy-ui"
@@ -97,6 +97,7 @@ in {
               extraOptions = [
                 "--network=caddy-ui"
                 "--dns-option=ndots:0"
+                "--pull=newer"
               ];
             };
           };
