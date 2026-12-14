@@ -122,6 +122,12 @@ in {
       subDomain = "wiki";
       inherit baseDomain;
     };
+    playstation = {
+    	ipv4 = "10.0.0.101";
+    	port = "8084";
+    	subDomain = "playstaion";
+    	inherit baseDomain;
+    };
   };
   services.caddy.virtualHosts = {
     ${baseDomain}.extraConfig = ''
@@ -179,5 +185,26 @@ in {
       	import security_headers
       	reverse_proxy 10.0.1.107:26000
     '';
+"playstation.${baseDomain}".extraConfig = ''
+    import lan_only
+    import security_headers
+
+    # ShadowMount+
+    redir /sm+ /sm+/ 308
+    handle_path /sm+/* {
+        reverse_proxy 10.0.0.101:10101
+    }
+    handle /api/v1/* {
+        reverse_proxy 10.0.0.101:10101
+    }
+
+    # Ps5Library
+    redir /ps5library* http://10.0.0.101:9999/
+
+    # Catch-all Webkit-Autoloader
+    handle {
+        reverse_proxy 10.0.0.101:8084
+    }
+'';
   };
 }
