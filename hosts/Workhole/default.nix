@@ -5,10 +5,12 @@ _: {
     unfreeSoftware = true;
     platform = "x86_64-linux";
     hardware = {
+      machine-id = "adc9739f3848493583b4e01eaf86fcfe";
       modules = [
         "ssd"
       ];
     };
+    networking.hostName = "Workhole";
     services = {
       ssh.enable = true;
     };

@@ -27,6 +27,9 @@ in {
           enable = true;
           defaultUser = "nixos";
         };
+        networking.useNetworkd = lib.mkForce false;
+        networking.useDHCP = lib.mkDefault true;
+        systemd.network.enable = lib.mkForce false;
         nix.settings = {
           experimental-features = [
             "flakes"
@@ -42,7 +45,7 @@ in {
               enable = true;
               extraArgs = "--keep-since 1d --keep 1";
             };
-            flake = "/home/nixos/nixos"; # sets NH_OS_FLAKE variable for you
+            flake = "/persistent/nixos/"; # sets NH_OS_FLAKE variable for you
           };
           tack = {
             enable = true;

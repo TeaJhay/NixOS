@@ -41,7 +41,7 @@ in {
 
     role = mkOption {
       description = "Hardware role of this host";
-      type = enum ["desktop" "kvm-virt" "lxc-virt" "server" "laptop"];
+      type = enum ["desktop" "kvm-virt" "lxc-virt" "server" "laptop" "role" "wsl"];
     };
     platform = mkOption {
       type = enum [

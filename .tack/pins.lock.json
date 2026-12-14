@@ -198,9 +198,9 @@
     "type": "git",
     "url": "ssh://forgejo@git-ssh.doesntcompute.site/TeaJhay/secrets.git",
     "ref": "HEAD",
-    "rev": "21f60ef5d9b88005eb85a47c5af58e5d4c2f6810",
-    "narHash": "sha256-aN++5X1lJUIIXnxX3g4vq3i9lViB84T7OoLxrlVA3UQ=",
-    "lastModified": 1797072304
+    "rev": "b429a72275bd6224219d632aa4ea261a0ae64bab",
+    "narHash": "sha256-OZqR/Jxqwt55Ltlpw40UgY6LjMC1N4lTD4V127UwgCI=",
+    "lastModified": 1797220515
   },
   "tack": {
     "type": "github",
