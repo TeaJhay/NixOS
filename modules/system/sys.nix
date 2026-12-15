@@ -61,13 +61,16 @@ in {
 
   config = mkIf cfg.enable {
     #System users
-    users.users =
-      mapAttrs (name: user: {
-        isNormalUser = true;
-        extraGroups = lib.optional (user.role == "admin") "wheel";
-        hashedPasswordFile = secrets."${name}/password".path;
-      })
-      cfg.users;
+    users = {
+      mutableUsers = false;
+      users =
+        mapAttrs (name: user: {
+          isNormalUser = true;
+          extraGroups = lib.optional (user.role == "admin") "wheel";
+          hashedPasswordFile = secrets."${name}/password".path;
+        })
+        cfg.users;
+    };
     #hostPlatform
     nixpkgs.hostPlatform = cfg.platform;
 
