@@ -53,10 +53,11 @@ in {
       default = null;
       description = "Platform architecture of this host";
     };
-    unfreeSoftware = mkEnableOption {
-      default = false;
-      description = "Allow unfree software on this host";
-    };
+    unfreeSoftware =
+      mkEnableOption "unfree software on this host"
+      // {
+        default = true;
+      };
   };
 
   config = mkIf cfg.enable {
