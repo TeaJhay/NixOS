@@ -8,7 +8,7 @@
   ...
 }: let
   inherit (lib.modules) mkMerge mkIf;
-  inherit (self.lib) mkModule;
+  inherit (self.lib) mkModule toList flakeProject;
   cfg = config.homelab.circus;
   host = config.sys.services;
   secrets = config.security.nix-secrets.secrets;
@@ -88,6 +88,32 @@ in {
                 role = "admin";
               }
             ];
+            projects = toList {
+              NVF = flakeProject {
+                url = "https://github.com/TeaJhay/NVF";
+                description = "Personal NVF configuration";
+                expressions = {
+                  NVF = "packages.x86_64-linux";
+                };
+              };
+              Hyprland = flakeProject {
+                url = "https://github.com/hyprwm/Hyprland";
+                description = "Hyprland is an independent, highly customizable, dynamic tiling Wayland compositor that doesn't sacrifice on its looks.";
+                expressions = {
+                  Hyprland = "packages.x86_64-linux.hyprland";
+                  XDPH = "packages.x86_64-linux.xdg-desktop-portal-hyprland";
+                };
+              };
+              NixOS = flakeProject {
+                url = "https://github.com/TeaJhay/NixOS";
+                description = "My personal config";
+                expressions =
+                  builtins.mapAttrs (
+                    host: _: "nixosConfigurations.${host}.config.system.build.toplevel"
+                  )
+                  self.nixosConfigurations;
+              };
+            };
           };
           signing = {
             enabled = true;

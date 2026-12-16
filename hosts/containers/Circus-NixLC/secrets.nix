@@ -12,7 +12,7 @@ in {
       storage = inputs.secrets;
       storagePath = hostSecrets;
       identityPaths = [
-        "${hostSecrets}/admin.txt"
+        "${hostSecrets}/keys/admin.txt"
       ];
       recipientAliases = {
         admin = "age1ffhwld5y09rpyuuzwks0y272wltpgvsafxaud3n2n05gyz73cyqqyaqglg";
