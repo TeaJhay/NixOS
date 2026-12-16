@@ -63,6 +63,17 @@ in {
             randomizedDelaySec = "30min";
           };
         };
+        systemd.services.nixos-upgrade = {
+          path = [
+            inputs.tack.packages.${pkgs.stdenv.hostPlatform.system}.default
+            pkgs.util-linux
+          ];
+          environment.TACK_NIX_CONF_TOKENS = "1";
+          preStart = ''
+            cd /home/admin/nix
+            runuser -u admin -- "$(command -v tack)" update
+          '';
+        };
         environment.sessionVariables = {
           EDITOR = "micro";
         };
