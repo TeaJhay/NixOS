@@ -8,6 +8,6 @@ _: {
       enable = true;
       proxmox.enable = true;
     };
-    services = {matrix.enable = true;};
+    services = {continuwuity.enable = true;};
   };
 }
