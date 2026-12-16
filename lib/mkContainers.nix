@@ -7,7 +7,7 @@
   inherit (self.lib) assimilate;
   hosts = builtins.filter (x: x != null) (
     lib.mapAttrsToList (name: value:
-      if (value == "directory")
+      if value == "directory" && !lib.hasPrefix "_" name
       then name
       else null) (
       builtins.readDir "${self}/hosts/containers"
