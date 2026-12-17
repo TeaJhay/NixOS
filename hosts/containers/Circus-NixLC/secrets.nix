@@ -22,9 +22,6 @@ in {
           recipients = ["admin"];
           neededForUsers = true;
         };
-        ghToken = {
-          recipients = ["admin"];
-        };
         "${hostName}/circus_api" = {
           recipients = ["admin"];
           owner = "admin";

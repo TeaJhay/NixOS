@@ -12,7 +12,6 @@
   inherit (lib.types) submodule;
   inherit (lib) mkDefault;
   cfg = config.sys;
-  secrets = config.security.nix-secrets.secrets;
   proxmoxModule = removeAttrs (options.proxmoxLXC or {}) ["_module"];
   ssh-key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDZ9m9RlLXNMoakl6Df7Rrfl+0ChqeeJf2afrX+d94wy openpgp:0x973131DA";
 in {
@@ -45,9 +44,6 @@ in {
             auto-optimise-store = true;
             trusted-users = ["root" "@wheel"];
           };
-          extraOptions = ''
-            !include ${secrets.ghToken.path}
-          '';
         };
 
         proxmoxLXC = cfg.virtual.proxmox;
@@ -110,7 +106,7 @@ in {
             extraGroups = ["wheel" "podman"]; # Grants sudo access
             openssh.authorizedKeys.keys = [ssh-key];
             shell = pkgs.fish;
-            hashedPasswordFile = secrets.password.path;
+            hashedPasswordFile = config.security.nix-secrets.secrets.password.path;
             linger = true;
             subUidRanges = [
               {
