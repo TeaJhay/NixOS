@@ -3,7 +3,8 @@
   config,
   ...
 }: let
-  inherit (lib) mkIf mkOption;
+  inherit (lib.options) mkOption;
+  inherit (lib.modules) mkIf;
   inherit (lib.types) listOf strMatching str;
   cfg = config.sys;
 in {

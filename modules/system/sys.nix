@@ -13,7 +13,7 @@ Make this an option where users can be declared in a list, and then map each use
   inherit (lib.types) enum attrsOf submodule;
   inherit (inputs.findFiles) findFiles;
   cfg = config.sys;
-  secrets = config.security.nix-secrets.secrets;
+  inherit (config.security.nix-secrets) secrets;
   getUserDotfiles = username: let
     # declares the function "getUserDotfiles" and parameter "username"
     dotfilesDir = "${self}/hosts/${config.system.name}/users/${username}/xdg"; # sets the users dotfilees directory using the previously declared usersDir plus the structured path with their username as the parameter given by calling function.

@@ -111,3 +111,6 @@ group = "Graphical Environment"
 [inputs.zen-browser]
 url = "gh:youwen5/zen-browser-flake"
 group = "Apps"
+[inputs.nix-search-tv]
+url = "gh:teajhay/nix-search-tv"
+group = "Apps"

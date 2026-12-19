@@ -13,6 +13,7 @@
     "hyprland": "github:hyprwm/Hyprland",
     "nh": "github:nix-community/nh",
     "niqspkgs": "github:diniamo/niqspkgs",
+    "nix-search-tv": "github:teajhay/nix-search-tv",
     "nix-secrets": "github:unnamed-systems/nix-secrets",
     "nixos-core": "github:manic-systems/nixos-core",
     "nixos-hardware": "github:NixOS/nixos-hardware/master",
@@ -132,6 +133,15 @@
     "rev": "d3ecf69607638ff323ea735d71cca826d4e70098",
     "narHash": "sha256-WQLwbfnl1NsSUpF08KmGgY0TgX93qXbBc2H4Fxqp7zM=",
     "lastModified": 1770459190
+  },
+  "nix-search-tv": {
+    "type": "github",
+    "owner": "teajhay",
+    "repo": "nix-search-tv",
+    "rev": "7cb2a67068c704a088af817d69f5563a232103e6",
+    "narHash": "sha256-nEDQt2lJ7vfEXadziDqloB9x4OxzcPASKo8SKuD8uGQ=",
+    "lastModified": 1797736625,
+    "public": true
   },
   "nix-secrets": {
     "type": "github",
