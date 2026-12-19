@@ -11,7 +11,9 @@ in {
   options.sys.cli.trash.enable = mkEnableOption "trash-cli: ''rm'' replacement module";
   config = mkIf cfg.enable {
     environment = {
-      systemPackages = [pkgs.trash-cli];
+      systemPackages = with pkgs; [
+        trash-cli
+      ];
       shellAliases = {
         rem = "trash-put";
       };

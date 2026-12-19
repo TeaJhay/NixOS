@@ -11,7 +11,9 @@ in {
   options.sys.cli.tealdeer.enable = mkEnableOption "tealdeer: ''man'' replacement module";
   config = mkIf cfg.enable {
     environment = {
-      systemPackages = [pkgs.tealdeer];
+      systemPackages = with pkgs; [
+        tealdeer
+      ];
     };
   };
 }

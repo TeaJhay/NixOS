@@ -11,7 +11,7 @@ in {
   options.sys.cli.fd.enable = mkEnableOption "fd: ''find'' replacement module";
   config = mkIf cfg.enable {
     environment = {
-      systemPackages = [pkgs.fd];
+      systemPackages = with pkgs; [fd];
     };
   };
 }

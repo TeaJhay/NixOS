@@ -19,13 +19,13 @@ in {
 
   config = mkIf cfg.enable (mkMerge [
     {
-      environment.systemPackages = [
+      environment.systemPackages = with pkgs; [
         (
           if isNvidia
-          then pkgs.btop-cuda
+          then btop-cuda
           else if isAmd
-          then pkgs.btop-rocm
-          else pkgs.btop
+          then btop-rocm
+          else btop
         )
       ];
     }

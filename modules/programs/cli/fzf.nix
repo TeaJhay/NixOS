@@ -11,7 +11,7 @@ in {
   options.sys.cli.fzf.enable = mkEnableOption "fzf: command-line fuzzy finder";
   config = mkIf cfg.enable {
     environment = {
-      systemPackages = [pkgs.fzf];
+      systemPackages = with pkgs; [fzf];
     };
   };
 }

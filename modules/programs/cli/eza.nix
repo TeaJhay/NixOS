@@ -11,7 +11,7 @@ in {
   options.sys.cli.eza.enable = mkEnableOption "eza: ''ls'' replacement module";
   config = mkIf cfg.enable {
     environment = {
-      systemPackages = [pkgs.eza];
+      systemPackages = with pkgs; [eza];
       shellAliases = {
         ls = "eza --icons --group-directories-first";
         lsa = "eza --icons --group-directories-first -a";

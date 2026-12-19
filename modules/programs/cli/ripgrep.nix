@@ -11,7 +11,7 @@ in {
   options.sys.cli.ripgrep.enable = mkEnableOption "ripgrep: ''grep'' replacement module";
   config = mkIf cfg.enable {
     environment = {
-      systemPackages = [pkgs.ripgrep];
+      systemPackages = with pkgs; [ripgrep];
     };
   };
 }
