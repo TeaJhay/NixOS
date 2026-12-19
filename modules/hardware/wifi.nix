@@ -4,10 +4,9 @@
   pkgs,
   ...
 }: let
-  inherit (lib.modules) mkIf;
-  inherit (lib) elem;
+  inherit (lib) mkIf elem;
 in
-  mkIf (elem "wifi" config.modules.profiles.hardware) {
+  mkIf (elem "wifi" config.sys.hardware.modules) {
     networking.networkmanager = {
       enable = true;
       dns = "systemd-resolved";
