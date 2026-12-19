@@ -4,7 +4,8 @@
   pkgs,
   ...
 }: let
-  inherit (lib) mkIf elem;
+  inherit (lib) mapAttrs mkIf;
+  inherit (lib.lists) elem;
 in
   mkIf (elem "wifi" config.sys.hardware.modules) {
     networking.networkmanager = {
@@ -15,7 +16,13 @@ in
       enable = true;
       settings.Resolve.DNSOverTLS = "opportunistic";
     };
-    user.extraGroups = ["networkmanager"];
+    users.users =
+      mapAttrs (_name: _: {
+        extraGroups = [
+          "networkmanager"
+        ];
+      })
+      config.sys.users;
     systemd.services.NetworkManager-wait-online.serviceConfig.ExecStart = [
       ""
       "${pkgs.networkmanager}/bin/nm-online -q"
