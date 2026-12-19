@@ -1,0 +1,23 @@
+[metadata]
+name = "fuzzy"
+description = "Search both file names and file contents"
+requirements = ["fd", "rg", "bat"]
+
+[source]
+# Emits "file:1:path/to/file" for filenames and "file:line:matched text" for contents
+command = "fd -t f -H --exclude .git | sed 's/$/:1:&/'; rg --line-number --no-heading --color=never --smart-case --hidden --glob '!.git' '.'"
+display = "{split:::0}:{split:::1}  {split:::2}"
+output = "{split:::0}:{split:::1}"
+
+[preview]
+command = "bat --style=numbers --color=always --highlight-line {split:::1} {split:::0}"
+offset = "{split:::1}"
+
+[keybindings]
+enter = "actions:open-in-nvf"
+
+[actions.open-in-nvf]
+description = "Open file at line in nvf"
+command = "nvf +{split:::1} '{split:::0}'"
+mode = "execute"
+

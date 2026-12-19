@@ -17,15 +17,15 @@ prepend_keymap = [
   { on = [
     "f",
     "g",
-  ], run = "plugin fg", desc = "find file by content (fuzzy match)" },
+  ], run = "plugin tv fuzzy", desc = "find file by content (fuzzy match)" },
   { on = [
     "f",
     "<S-g>",
-  ], run = "plugin fg --args='rg'", desc = "find file by content (ripgrep match)" },
+  ], run = "plugin tv text", desc = "find file by content (ripgrep match)" },
   { on = [
     "f",
     "n",
-  ], run = "plugin fg --args='fzf'", desc = "find file by filename" },
+  ], run = "plugin tv files ", desc = "find file by filename" },
   { on = [
     "f",
     "f",

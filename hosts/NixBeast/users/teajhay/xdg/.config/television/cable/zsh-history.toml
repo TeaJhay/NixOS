@@ -1,0 +1,7 @@
+# ~/.config/television/cable/zsh-history.toml
+[metadata]
+name = "zsh-history"
+description = "Search zsh history"
+
+[source]
+command = "tac ~/.zsh_history | sed 's/^: [0-9]*:[0-9]*;//' | awk '!seen[$0]++'"
