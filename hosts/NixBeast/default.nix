@@ -16,7 +16,6 @@ _: {
         "audio"
         "bluetooth"
         "ssd"
-        "wifi"
         "secureboot"
         "tpm"
       ];
@@ -68,15 +67,16 @@ _: {
       eza.enable = true;
       fd.enable = true;
       fzf.enable = true;
-      kitty.enable = true;
       ripgrep.enable = true;
       starship.enable = true;
       tealdeer.enable = true;
       trash.enable = true;
       zoxide.enable = true;
       zsh.enable = true;
+      tv.enable = true;
     };
     apps = {
+      kitty.enable = true;
       ios.enable = true;
       music.enable = true;
       photo.enable = true;

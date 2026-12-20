@@ -1,10 +1,12 @@
 {
   lib,
   config,
-  options,
   ...
 }: let
-  inherit (lib) mkOption mkMerge mkIf mkDefault filter stringToCharacters;
+  inherit (lib.strings) stringToCharacters;
+  inherit (lib.lists) filter;
+  inherit (lib.modules) mkMerge mkIf mkDefault;
+  inherit (lib.options) mkOption;
   inherit (lib.types) listOf submodule addCheck nullOr str attrsOf anything;
   nospace = s: filter (c: c == " ") (stringToCharacters s) == [];
   timezone =
@@ -32,7 +34,7 @@ in {
           description = "Extra nameservers, appended to `networking.nameservers`.";
         };
         resolved = mkOption {
-          type = options.services.resolved.settings.Resolve.type;
+          type = attrsOf anything;
           default = {};
           description = "Passthrough for `services.resolved.settings.Resolve`.";
         };
