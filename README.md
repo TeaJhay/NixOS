@@ -32,7 +32,7 @@
 
 # BEAUTIFUL PEOPLE:
 
-- [Clémentine and her great support!](https://github.com/eConnah)
+- [Clémentine and her great support!](https://github.com/notaclementine)
 - [Raf and his ever expanding duties, delete nixpkgs!](https://github.com/NotAShelf).
 - [Mayo, a fellow punk doing the hard things first so I don't have to!](https://git.mayonster.com/mayonster/nixos-config)
 - [Fazzi and all their work on HDR with hyprland, along with theming and modules :D](https://gitlab.com/fazzi/nixohess)
