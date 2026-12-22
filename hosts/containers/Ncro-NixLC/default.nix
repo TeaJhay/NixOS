@@ -8,6 +8,6 @@ _: {
       enable = true;
       proxmox.enable = true;
     };
-    services = {vaultwarden.enable = true;};
+    services = {ncro.enable = true;};
   };
 }

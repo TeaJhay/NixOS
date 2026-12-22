@@ -1,8 +1,4 @@
-{
-  inputs,
-  hostName,
-  ...
-}: let
+{inputs, ...}: let
   hostSecrets = "/home/admin/nix/secrets";
 in {
   imports = [inputs.nix-secrets.nixosModules.default];
@@ -12,7 +8,7 @@ in {
       storage = inputs.secrets;
       storagePath = hostSecrets;
       identityPaths = [
-        "${hostSecrets}/admin.txt"
+        "${hostSecrets}/keys/admin.txt"
       ];
       recipientAliases = {
         admin = "age1ffhwld5y09rpyuuzwks0y272wltpgvsafxaud3n2n05gyz73cyqqyaqglg";
@@ -21,10 +17,6 @@ in {
         password = {
           recipients = ["admin"];
           neededForUsers = true;
-        };
-        "${hostName}/env" = {
-          recipients = ["admin"];
-          owner = "admin";
         };
       };
     };

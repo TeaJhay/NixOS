@@ -1,6 +1,13 @@
 _: let
   substituters = [
     # CORE
+    /*
+    priorities ( from clems, to change)
+    10 = main
+    20 = multiple packages
+    30 = arch specific multiple packages
+    40 = single packages
+    */
     {
       url = "https://cache.nixos.org";
       priority = 10;
@@ -27,7 +34,7 @@ _: let
     # circus
     {
       url = "https://cache.doesntcompute.site/nix-cache";
-      priority = 60;
+      priority = 40;
       public_key = "cache.doesntcompute.site-1:cTv/ePA602QGzUci4rMdYGkuS4LA0NzEjoWnaHAwvAg=";
     }
   ];

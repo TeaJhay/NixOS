@@ -11,6 +11,7 @@
     "hjem-impure": "github:Rexcrazy804/hjem-impure",
     "hjem-rum": "github:snugnug/hjem-rum",
     "hyprland": "github:hyprwm/Hyprland",
+    "ncro": "github:manic-systems/ncro",
     "nh": "github:nix-community/nh",
     "niqspkgs": "github:diniamo/niqspkgs",
     "nix-search-tv": "github:teajhay/nix-search-tv",
@@ -115,6 +116,15 @@
     "rev": "8517a7a5e2599b3393789b194f68833d4ce6e333",
     "narHash": "sha256-l+X7gkxU1WqyGvQl94STfIJpCTDcKF7cEdt6JWZsJIU=",
     "lastModified": 1797074390,
+    "public": true
+  },
+  "ncro": {
+    "type": "github",
+    "owner": "manic-systems",
+    "repo": "ncro",
+    "rev": "36ac0cf849fd88c965d03a0a5359c95e222609e3",
+    "narHash": "sha256-1DxQEE8/Oz1kXK/0/KzMOiic5qoXS31smFMggvhwYUM=",
+    "lastModified": 1797198213,
     "public": true
   },
   "nh": {
