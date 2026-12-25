@@ -3,7 +3,7 @@
   inputs,
   ...
 }: let
-  hostSecrets = "/home/teajhay/nix/secrets";
+  hostSecrets = "/persistent/nixos/secrets";
 in {
   imports = [
     inputs.nix-secrets.nixosModules.default
