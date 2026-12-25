@@ -124,13 +124,13 @@ in {
     };
     playstation = {
       ipv4 = "10.0.0.101";
-      port = "19113";
+      port = 19113;
       subDomain = "playstaion";
       inherit baseDomain;
     };
     ncro = {
       ipv4 = "10.0.0.101";
-      port = "8080";
+      port = 8080;
       subDomain = "ncro";
       inherit baseDomain;
     };
