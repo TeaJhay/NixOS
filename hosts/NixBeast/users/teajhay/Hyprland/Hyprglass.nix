@@ -3,7 +3,7 @@
   pkgs,
   ...
 }: let
-  system = pkgs.stdenv.hostPlatform.system;
+  inherit (pkgs.stdenv.hostPlatform) system;
 
   hyprglass =
     inputs.hyprland.inputs.nixpkgs.legacyPackages.${system}.callPackage
@@ -19,12 +19,13 @@
       stdenv.mkDerivation (finalAttrs: {
         pname = "hyprglass";
         version = "5800533c964d9ad0c54f2111ecd9f859cfc6321c";
+        hash = "sha256-h14/n+YZV3NnGDMzCOV1GkTltCcoSATlkv4VNjP0gAI=";
 
         src = fetchFromGitHub {
           owner = "hyprnux";
           repo = "hyprglass";
           rev = "${finalAttrs.version}";
-          hash = "sha256-xM9ALzON6Wse+5m1UCBG3aeByp5AoHtytLbRyYKyUSw="; # keep your existing hash
+          hash = "${finalAttrs.hash}";
         };
 
         nativeBuildInputs = [pkg-config wayland-scanner];
@@ -49,5 +50,5 @@
       hyprland = inputs.hyprland.packages.${system}.hyprland;
     };
 in {
-  environment.systemPackages = [hyprglass];
+  #environment.systemPackages = [hyprglass];
 }
