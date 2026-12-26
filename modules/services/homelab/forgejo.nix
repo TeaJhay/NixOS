@@ -10,7 +10,7 @@
   inherit (self.lib) mkModule;
   cfg = config.homelab.forgejo;
   host = config.sys.services;
-  secrets = config.security.nix-secrets.secrets;
+  inherit (config.security.nix-secrets) secrets;
 in {
   imports = [
     (mkModule {
@@ -55,21 +55,20 @@ in {
             MERGES = "commitssigned";
           };
           log = {
-            LEVEL = "Trace";
+            LEVEL = "Info";
           };
           service = {
-            DISABLE_REGISTRATION = true;
+            DISABLE_REGISTRATION = false;
+            ALLOW_ONLY_EXTERNAL_REGISTRATION = true;
             DEFAULT_ALLOW_CREATE_ORGANIZATION = true;
             DEFAULT_ENABLE_TIMETRACKING = true;
             # TODO: Re-enable once mail setup
             ENABLE_NOTIFY_MAIL = true;
             REGISTER_EMAIL_CONFIRM = true;
           };
-          openid = {
-            ENABLE_OPENID_SIGNIN = true;
-          };
           oauth2_client = {
             USERNAME = "email";
+            ENABLE_AUTO_REGISTRATION = true;
           };
 
           mailer = {
@@ -105,7 +104,6 @@ in {
     })
     {
       services.caddy.virtualHosts.${cfg.url}.extraConfig = ''
-        import lan_only
         import security_headers
         reverse_proxy ${cfg.ipv4}:${toString cfg.port}
       '';
