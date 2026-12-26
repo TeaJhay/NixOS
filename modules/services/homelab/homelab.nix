@@ -123,7 +123,7 @@ in {
       inherit baseDomain;
     };
     playstation = {
-      ipv4 = "10.0.0.101";
+      ipv4 = "10.0.0.115";
       port = 19113;
       subDomain = "playstaion";
       inherit baseDomain;
