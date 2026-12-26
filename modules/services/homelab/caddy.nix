@@ -10,7 +10,7 @@
   inherit (self.lib) mkModule;
   cfg = config.homelab.caddy;
   host = config.sys.services;
-  secrets = config.security.nix-secrets.secrets;
+  inherit (config.security.nix-secrets) secrets;
 in {
   imports = [
     (mkModule {
