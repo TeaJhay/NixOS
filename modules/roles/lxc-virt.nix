@@ -111,13 +111,13 @@ in {
             subUidRanges = [
               {
                 startUid = 10000;
-                count = 50000;
+                count = 65536;
               }
             ];
             subGidRanges = [
               {
                 startGid = 10000;
-                count = 50000;
+                count = 65536;
               }
             ];
           };
