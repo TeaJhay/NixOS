@@ -7,9 +7,11 @@
   ...
 }: let
   inherit (lib.modules) mkMerge mkIf;
+  inherit (lib.options) mkOption;
+  inherit (lib.types) strMatching;
   inherit (self.lib) mkModule;
   cfg = config.homelab.forgejo;
-  host = config.sys.services;
+  host = config.sys.services.forgejo;
   inherit (config.security.nix-secrets) secrets;
 in {
   imports = [
@@ -17,10 +19,23 @@ in {
       name = "forgejo";
       description = "self-hosted lightweight software forge";
       type = "services";
+      children = [
+        {
+          name = "runner";
+          description = "forgejo Actions runner";
+          extra = _: {
+            uuid = mkOption {
+              type = strMatching "[0-9a-fA-F]{8}-([0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}";
+              example = "00000000-0000-0000-0000-000000000000";
+              description = "UUID of the runner, as issued by the Forgejo instance";
+            };
+          };
+        }
+      ];
     })
   ];
   config = mkMerge [
-    (mkIf (host.forgejo.enable or false) {
+    (mkIf (host.enable or false) {
       services.forgejo = {
         enable = true;
         package = pkgs.forgejo;
@@ -62,7 +77,6 @@ in {
             ALLOW_ONLY_EXTERNAL_REGISTRATION = true;
             DEFAULT_ALLOW_CREATE_ORGANIZATION = true;
             DEFAULT_ENABLE_TIMETRACKING = true;
-            # TODO: Re-enable once mail setup
             ENABLE_NOTIFY_MAIL = true;
             REGISTER_EMAIL_CONFIRM = true;
           };
@@ -100,6 +114,22 @@ in {
       };
       networking.firewall = {
         allowedTCPPorts = [22 80 443 cfg.port];
+      };
+    })
+    (mkIf (host.runner.enable or false) {
+      services.forgejo-runner = {
+        instances.default = {
+          enable = true;
+          settings.runner.labels = [
+            # Native Execution on the Host
+            "native:host"
+          ];
+          secrets.server.connections."forgejo".token_url = secrets."${hostName}/${host.runner.uuid}".path; # Path to forgejo runner key.
+          settings.server.connections.forgejo = {
+            url = "https://${cfg.url}"; # Forgejo Instance URL
+            uuid = "${host.runner.uuid}"; # NOTE: change this to match uuid of runner from forgejo interface
+          };
+        };
       };
     })
     {

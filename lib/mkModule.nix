@@ -1,12 +1,13 @@
 {lib, ...}: let
-  inherit (lib) mkEnableOption mkOption optional;
+  inherit (lib) mkEnableOption mkOption optional setAttrByPath splitString;
   inherit (lib.types) submodule;
-in {
+
   mkModule = {
     name,
     type ? null,
     description ? null,
-    extra ? (_: {}),
+    extra ? _: {},
+    children ? [],
   }: let
     category =
       if type == null
@@ -17,19 +18,24 @@ in {
       then "Missing description"
       else description;
   in {
-    options.sys.${category}.${name} = mkOption {
+    imports =
+      map (child:
+        mkModule (child
+          // {
+            name = "${name}.${child.name}";
+            inherit type;
+          }))
+      children;
+
+    options = setAttrByPath (["sys" category] ++ splitString "." name) (mkOption {
       description = documentation;
       default = {};
-      type = submodule (
-        args: {
-          options =
-            {
-              enable = mkEnableOption documentation;
-            }
-            // (extra args);
-        }
-      );
-    };
+      type = submodule (args: {
+        options =
+          {enable = mkEnableOption documentation;}
+          // (extra args);
+      });
+    });
 
     config.warnings =
       optional (type == null)
@@ -37,4 +43,6 @@ in {
       ++ optional (description == null)
       "mkModule: no description given for '${name}', using 'Missing description'";
   };
+in {
+  inherit mkModule;
 }
