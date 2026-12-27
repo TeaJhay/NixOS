@@ -8,6 +8,11 @@ _: {
       enable = true;
       proxmox.enable = true;
     };
-    services = {forgejo.enable = true;};
+    services = {
+      forgejo = {
+        enable = true;
+        customise.enable = true;
+      };
+    };
   };
 }

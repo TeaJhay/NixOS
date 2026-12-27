@@ -157,10 +157,10 @@ in {
         "d '${config.services.forgejo.customDir}/public' - forgejo forgejo - -"
         "d '${config.services.forgejo.customDir}/public/assets' - forgejo forgejo - -"
         "d '${config.services.forgejo.customDir}/public/assets/css' - forgejo forgejo - -"
-        "C+ '${config.services.forgejo.customDir}/public/assets/css/theme-custom.css' - forgejo forgejo - ${
+        "L+ '${config.services.forgejo.customDir}/public/assets/css/theme-custom.css' - forgejo forgejo - ${
           ./theme-custom.css
         }"
-        "C+ '${config.services.forgejo.customDir}/templates/home.tmpl' - forgejo forgejo - ${
+        "L+ '${config.services.forgejo.customDir}/templates/home.tmpl' - forgejo forgejo - ${
           ./home.tmpl
         }"
       ];
