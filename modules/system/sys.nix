@@ -105,8 +105,11 @@ in {
         })
         cfg.users;
     };
-    system.stateVersion = config.system.nixos.release;
-    system.nixos.label = self.shortRev or self.dirtyShortRev or "unknown";
+    system = {
+      stateVersion = config.system.nixos.release;
+      nixos.label = self.shortRev or self.dirtyShortRev or "unknown";
+      systemBuilderCommands = "ln -s ${self.sourceInfo.outPath} $out/src";
+    };
     nixpkgs.config.allowUnfree = cfg.unfreeSoftware;
   };
 }
