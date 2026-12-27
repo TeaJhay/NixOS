@@ -1,6 +1,1181 @@
-@import url("https://fonts.googleapis.com/css2?family=Space+Mono&display=swap");
-@import "./theme-forgejo-auto.css";
+:root,
+[data-theme="marton"] {
+  --color-primary: #f5f5f5;
+  --color-primary-contrast: #050505;
+  --color-primary-dark-1: #dedede;
+  --color-primary-dark-2: #c4c4c4;
+  --color-primary-dark-3: #a3a3a3;
+  --color-primary-dark-4: #8a8a8a;
+  --color-primary-dark-5: #737373;
+  --color-primary-dark-6: #666666;
+  --color-primary-dark-7: #595959;
+  --color-primary-light-1: #ffffff;
+  --color-primary-light-2: #ffffff;
+  --color-primary-light-3: #ffffff;
+  --color-primary-light-4: #ffffff;
+  --color-primary-light-5: #ffffff;
+  --color-black: #000000;
+  --color-white: #ffffff;
+  --color-body: #050505;
+  --color-box-header: #101010;
+  --color-box-body: #0a0a0a;
+  --color-box-border: #343434;
+  --color-secondary: #151515;
+  --color-secondary-dark-1: #1f1f1f;
+  --color-secondary-dark-2: #2a2a2a;
+  --color-secondary-dark-3: #343434;
+  --color-secondary-dark-4: #404040;
+  --color-secondary-light-1: #202020;
+  --color-secondary-light-2: #2a2a2a;
+  --color-secondary-light-3: #343434;
+  --color-secondary-light-4: #404040;
+  --color-console-fg: #f5f5f5;
+  --color-console-bg: #050505;
+  --color-console-border: #343434;
+  --color-diff-added-row-bg: #0b1f13;
+  --color-diff-added-word-bg: #174b2a;
+  --color-diff-removed-row-bg: #2a0f12;
+  --color-diff-removed-word-bg: #5a1f27;
+  --color-diff-inactive: #151515;
+  --color-diff-moved-row-bg: #151515;
+  --color-diff-moved-word-bg: #343434;
+  --color-diff-removed-row-border: #c94f5a;
+  --color-diff-added-row-border: #5fbf7a;
+  --color-error-border: #737373;
+  --color-error-bg: #101010;
+  --color-error-text: #ffffff;
+  --color-success-border: #737373;
+  --color-success-bg: #101010;
+  --color-success-text: #ffffff;
+  --color-warning-border: #737373;
+  --color-warning-bg: #101010;
+  --color-warning-text: #ffffff;
+  --color-info-border: #737373;
+  --color-info-bg: #101010;
+  --color-info-text: #ffffff;
+  --color-red: #e06c75;
+  --color-red-light: #ff7b86;
+  --color-red-dark-1: #c94f5a;
+  --color-green: #7fd88f;
+  --color-green-light: #9be9a8;
+  --color-green-dark-1: #5fbf7a;
+  --color-blue: #d4d4d4;
+  --color-blue-light: #f5f5f5;
+  --color-blue-dark-1: #a3a3a3;
+  --color-orange: #d4d4d4;
+  --color-yellow: #d4d4d4;
+  --color-purple: #d4d4d4;
+  --color-teal: #d4d4d4;
+  --color-grey: #a3a3a3;
+  --color-text: #f5f5f5;
+  --color-text-light: #dedede;
+  --color-text-light-1: #c4c4c4;
+  --color-text-light-2: #a3a3a3;
+  --color-text-light-3: #7a7a7a;
+  --color-text-dark: #ffffff;
+  --color-text-dark-1: #f5f5f5;
+  --color-text-dark-2: #dedede;
+  --color-link: #f5f5f5;
+  --color-link-hover: #ffffff;
+  --color-label-text: #f5f5f5;
+  --color-label-bg: #151515;
+  --color-label-hover-bg: #202020;
+  --color-label-active-bg: #303030;
+  --color-navbar: #000000;
+  --color-header-wrapper: #000000;
+  --color-footer: #000000;
+  --color-input-background: #0a0a0a;
+  --color-input-border: #4a4a4a;
+  --color-input-text: #f5f5f5;
+  --color-input-toggle-background: #202020;
+  --color-input-disabled-background: #151515;
+  --color-input-disabled-border: #303030;
+  --color-input-disabled-text: #7a7a7a;
+  --color-card: #0a0a0a;
+  --color-markup-code-block: #050505;
+  --color-markup-table-row: #0a0a0a;
+  --color-markup-table-row-alt: #101010;
+  --color-code-bg: #050505;
+  --color-code-sidebar-bg: #101010;
+  --color-code-sidebar-line: #343434;
+  --color-timeline: #343434;
+  --color-project-board-bg: #050505;
+  --color-reaction-bg: #101010;
+  --color-reaction-hover-bg: #202020;
+  --color-heatmap-activity-0: #151515;
+  --color-heatmap-activity-1: #0e4429;
+  --color-heatmap-activity-2: #006d32;
+  --color-heatmap-activity-3: #26a641;
+  --color-heatmap-activity-4: #39d353;
+  --border-radius: 8px;
+  --fonts-regular:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  --fonts-monospace:
+    "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
 
-:root {
-  --fonts-override: "Space Mono";
+html,
+body,
+.page-content {
+  background-color: #050505;
+  color: #f5f5f5;
+}
+
+.page-content,
+.repository,
+.user.profile,
+.dashboard,
+.explore,
+.organization,
+.settings {
+  background: #050505;
+  color: #f5f5f5;
+}
+
+a:not(.button),
+.ui.breadcrumb a,
+.repo-title a,
+.file-list a,
+.markup a {
+  color: #f5f5f5 !important;
+}
+
+a:not(.button):hover,
+a:not(.button):focus,
+.ui.breadcrumb a:hover,
+.repo-title a:hover,
+.file-list a:hover,
+.markup a:hover {
+  color: #ffffff !important;
+  text-decoration-color: #ffffff;
+}
+
+.ui.menu,
+.ui.secondary.menu,
+.ui.tabular.menu,
+.ui.vertical.menu,
+.ui.dropdown .menu,
+.ui.dropdown .menu .menu,
+.ui.selection.active.dropdown,
+.ui.selection.active.dropdown .menu,
+.ui.menu .dropdown.item .menu,
+.ui.popup,
+.ui.modal,
+.ui.segment,
+.ui.segments,
+.ui.attached.segment,
+.ui.attached.header,
+.repository .header-wrapper,
+.repository .navbar,
+.repository .repo-header,
+.repository .repo-description,
+.repository .file-header,
+.repository .diff-file-box,
+.repository .comment-list .comment,
+.repository .commit-list,
+.repository .timeline-item,
+.repository .issue.list > .item,
+.repository .pull.list > .item,
+.user.profile .ui.card,
+.user.profile .ui.cards > .card,
+.dashboard .dashboard-navbar,
+.explore .ui.repository.list .item,
+.feeds .news,
+.markdown,
+.markup {
+  background: #0a0a0a !important;
+  border-color: #343434;
+  color: #f5f5f5;
+}
+
+.ui.menu .item,
+.ui.secondary.menu .item,
+.ui.tabular.menu .item,
+.ui.vertical.menu .item,
+.ui.dropdown .menu > .item,
+.ui.dropdown .menu > .header,
+.ui.dropdown .menu > .message,
+.ui.dropdown .menu > .menu > .item,
+.ui.selection.dropdown .menu > .item,
+.ui.popup > .content,
+.ui.header,
+.ui.list .list > .item,
+.ui.list > .item,
+.repository .meta,
+.repository .repo-description,
+.repository .repo-header,
+.repository .file-header,
+.repository .file-list .file,
+.repository .commit-list .commit,
+.repository .diff-file-box,
+.repository .timeline-item,
+.user.profile .content,
+.feeds .news,
+.markup,
+.markdown {
+  color: #f5f5f5 !important;
+}
+
+.ui.menu .active.item,
+.ui.secondary.menu .active.item,
+.ui.tabular.menu .active.item,
+.ui.vertical.menu .active.item,
+.ui.dropdown .menu > .active.item,
+.ui.menu .item:hover,
+.ui.secondary.menu .item:hover,
+.ui.vertical.menu .item:hover,
+.ui.dropdown .menu > .item:hover {
+  background: #151515 !important;
+  color: #ffffff !important;
+}
+
+.ui.dropdown .menu > .selected.item,
+.ui.dropdown .menu > .active.item,
+.ui.selection.dropdown .menu > .selected.item,
+.ui.selection.dropdown .menu > .active.item {
+  background: #202020 !important;
+  color: #ffffff !important;
+}
+
+.ui.dropdown .menu > .divider,
+.ui.selection.dropdown .menu > .divider {
+  border-color: #343434 !important;
+}
+
+.ui.dropdown .menu input,
+.ui.dropdown .menu .search,
+.ui.dropdown .menu .search input {
+  background: #050505 !important;
+  color: #ffffff !important;
+}
+
+.ui.divider,
+.ui.horizontal.divider,
+.ui.section.divider,
+.repository .file-list .file,
+.repository .commit-list .commit,
+.repository .diff-file-box .file-header,
+.repository .issue.list > .item,
+.repository .pull.list > .item,
+.repository .timeline-item,
+.markup table,
+.markup table tr,
+.markup table th,
+.markup table td {
+  border-color: #343434;
+}
+
+.ui.table,
+.ui.table thead th,
+.ui.table tbody tr,
+.ui.table tbody td,
+.repository .file-list,
+.repository .file-list .file,
+.repository .commits-table,
+.repository .branches-table,
+.markup table th,
+.markup table td {
+  background: #0a0a0a;
+  color: #f5f5f5;
+}
+
+.ui.table tbody tr:hover,
+.repository .file-list .file:hover,
+.repository .commit-list .commit:hover,
+.explore .ui.repository.list .item:hover {
+  background: #151515;
+}
+
+.ui.label,
+.ui.labels .label,
+.repository .ui.label,
+.repo-topic.label,
+.branch-tag,
+.commit-status-link,
+.sha.label {
+  background: #151515;
+  border-color: #343434;
+  color: #f5f5f5;
+}
+
+.ui.label:hover,
+.ui.labels .label:hover,
+.repo-topic.label:hover,
+.branch-tag:hover {
+  background: #202020;
+  color: #ffffff;
+}
+
+.button,
+.ui.button,
+.ui.basic.button,
+.ui.buttons .button,
+.ui.icon.button,
+.ui.compact.button,
+.ui.small.button,
+.ui.tiny.button,
+a.button,
+button.button,
+.repo-buttons .button,
+.repo-button-row .button,
+.button-row .button,
+.button-sequence .button,
+.clone-panel .button,
+.branch-dropdown-button,
+.issue-list-new,
+.new-pr-button {
+  background: #050505 !important;
+  border: 1px solid #4a4a4a !important;
+  box-shadow: none !important;
+  color: #f5f5f5 !important;
+}
+
+.button:hover,
+.button:focus,
+.ui.button:hover,
+.ui.button:focus,
+.ui.basic.button:hover,
+.ui.basic.button:focus,
+.ui.buttons .button:hover,
+.ui.buttons .button:focus,
+.ui.icon.button:hover,
+.ui.icon.button:focus,
+a.button:hover,
+a.button:focus,
+button.button:hover,
+button.button:focus,
+.repo-buttons .button:hover,
+.repo-buttons .button:focus,
+.repo-button-row .button:hover,
+.repo-button-row .button:focus,
+.button-row .button:hover,
+.button-row .button:focus,
+.button-sequence .button:hover,
+.button-sequence .button:focus,
+.clone-panel .button:hover,
+.clone-panel .button:focus,
+.branch-dropdown-button:hover,
+.branch-dropdown-button:focus,
+.issue-list-new:hover,
+.issue-list-new:focus,
+.new-pr-button:hover,
+.new-pr-button:focus {
+  background: #ffffff !important;
+  border-color: #ffffff !important;
+  color: #000000 !important;
+  text-decoration: none;
+}
+
+.button.primary,
+.primary.button,
+.ui.primary.button,
+.ui.primary.buttons .button,
+.ui.green.button,
+.ui.red.button,
+.ui.orange.button,
+.ui.yellow.button,
+.ui.blue.button,
+.ui.purple.button,
+.ui.teal.button,
+.ui.grey.button,
+.ui.red.basic.button,
+.issue-list-new,
+.new-pr-button {
+  background: #050505 !important;
+  border-color: #f5f5f5 !important;
+  box-shadow: none !important;
+  color: #ffffff !important;
+}
+
+.button.primary:hover,
+.button.primary:focus,
+.primary.button:hover,
+.primary.button:focus,
+.ui.primary.button:hover,
+.ui.primary.button:focus,
+.ui.primary.buttons .button:hover,
+.ui.primary.buttons .button:focus,
+.ui.green.button:hover,
+.ui.green.button:focus,
+.ui.red.button:hover,
+.ui.red.button:focus,
+.ui.orange.button:hover,
+.ui.orange.button:focus,
+.ui.yellow.button:hover,
+.ui.yellow.button:focus,
+.ui.blue.button:hover,
+.ui.blue.button:focus,
+.ui.purple.button:hover,
+.ui.purple.button:focus,
+.ui.teal.button:hover,
+.ui.teal.button:focus,
+.ui.grey.button:hover,
+.ui.grey.button:focus,
+.ui.red.basic.button:hover,
+.ui.red.basic.button:focus,
+.issue-list-new:hover,
+.issue-list-new:focus,
+.new-pr-button:hover,
+.new-pr-button:focus {
+  background: #ffffff !important;
+  border-color: #ffffff !important;
+  color: #000000 !important;
+}
+
+.button.disabled,
+.button:disabled,
+.ui.button.disabled,
+.ui.button:disabled,
+.ui.buttons .disabled.button,
+.ui.disabled.button,
+.issue-list-new.disabled,
+.new-pr-button.disabled {
+  background: #101010 !important;
+  border-color: #303030 !important;
+  color: #737373 !important;
+  opacity: 1 !important;
+}
+
+.ui.labeled.button,
+.ui.labeled.button.disabled {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+.ui.labeled.button > .button,
+.ui.labeled.button > .label,
+.ui.labeled.button.disabled > .button,
+.ui.labeled.button.disabled > .label {
+  background: #050505 !important;
+  border-color: #4a4a4a !important;
+  box-shadow: none !important;
+  color: #f5f5f5 !important;
+}
+
+.ui.labeled.button.disabled > .button,
+.ui.labeled.button.disabled > .label {
+  background: #101010 !important;
+  border-color: #303030 !important;
+  color: #737373 !important;
+}
+
+.ui.form input,
+.ui.form textarea,
+.ui.form select,
+.ui.input input,
+.ui.selection.dropdown,
+.ui.dropdown,
+.ui.search.dropdown > input.search,
+input,
+textarea,
+select {
+  background: #0a0a0a;
+  border-color: #4a4a4a;
+  color: #f5f5f5;
+}
+
+.ui.form input:focus,
+.ui.form textarea:focus,
+.ui.input input:focus,
+.ui.selection.dropdown:focus,
+input:focus,
+textarea:focus,
+select:focus {
+  background: #000000;
+  border-color: #f5f5f5;
+  color: #ffffff;
+}
+
+.ui.message,
+.ui.info.message,
+.ui.warning.message,
+.ui.error.message,
+.ui.positive.message,
+.ui.negative.message,
+.flash-message {
+  background: #101010;
+  border-color: #737373;
+  color: #f5f5f5;
+}
+
+.text.green,
+.text.red,
+.text.orange,
+.text.yellow,
+.text.blue,
+.text.purple,
+.text.teal,
+.text.grey,
+.ui.green.label,
+.ui.red.label,
+.ui.orange.label,
+.ui.yellow.label,
+.ui.blue.label,
+.ui.purple.label,
+.ui.teal.label,
+.ui.grey.label {
+  color: #f5f5f5 !important;
+}
+
+.ui.green.label,
+.ui.red.label,
+.ui.orange.label,
+.ui.yellow.label,
+.ui.blue.label,
+.ui.purple.label,
+.ui.teal.label,
+.ui.grey.label {
+  background: #151515 !important;
+  border-color: #343434 !important;
+}
+
+.svg,
+.octicon,
+.svg.svg,
+.ui.button .svg,
+.ui.label .svg,
+.repository .svg {
+  color: currentcolor;
+}
+
+#user-heatmap rect,
+.activity-bar-graph rect,
+.heatmap-container rect {
+  fill: var(--color-heatmap-activity-0);
+  stroke: #050505;
+}
+
+#user-heatmap rect[data-level="1"],
+#user-heatmap rect[data-activity-level="1"],
+.heatmap-container rect[data-level="1"],
+.heatmap-container rect[data-activity-level="1"],
+.activity-bar-graph rect[data-level="1"],
+.activity-bar-graph rect[data-activity-level="1"] {
+  fill: var(--color-heatmap-activity-1) !important;
+}
+
+#user-heatmap rect[data-level="2"],
+#user-heatmap rect[data-activity-level="2"],
+.heatmap-container rect[data-level="2"],
+.heatmap-container rect[data-activity-level="2"],
+.activity-bar-graph rect[data-level="2"],
+.activity-bar-graph rect[data-activity-level="2"] {
+  fill: var(--color-heatmap-activity-2) !important;
+}
+
+#user-heatmap rect[data-level="3"],
+#user-heatmap rect[data-activity-level="3"],
+.heatmap-container rect[data-level="3"],
+.heatmap-container rect[data-activity-level="3"],
+.activity-bar-graph rect[data-level="3"],
+.activity-bar-graph rect[data-activity-level="3"] {
+  fill: var(--color-heatmap-activity-3) !important;
+}
+
+#user-heatmap rect[data-level="4"],
+#user-heatmap rect[data-activity-level="4"],
+.heatmap-container rect[data-level="4"],
+.heatmap-container rect[data-activity-level="4"],
+.activity-bar-graph rect[data-level="4"],
+.activity-bar-graph rect[data-activity-level="4"] {
+  fill: var(--color-heatmap-activity-4) !important;
+}
+
+.chroma,
+.markup code,
+.markup pre,
+.code-view,
+.blob-view,
+.lines-code,
+.lines-num,
+.file-view,
+.diff-file-body {
+  background: #050505;
+  color: #f5f5f5;
+}
+
+.lines-num,
+.code-line-menu,
+.code-line-button,
+.diff-file-body .lines-num {
+  background: #101010;
+  color: #a3a3a3;
+}
+
+.add-code,
+.diff-code-add {
+  background: #0b1f13 !important;
+  border-color: #5fbf7a !important;
+  color: #d9fbe2 !important;
+}
+
+.del-code,
+.diff-code-del {
+  background: #2a0f12 !important;
+  border-color: #c94f5a !important;
+  color: #ffdce0 !important;
+}
+
+.diff-code-moved,
+.diff-code-context {
+  background: #0a0a0a !important;
+  color: #f5f5f5 !important;
+}
+
+.add-code .chroma,
+.del-code .chroma,
+.diff-code-add .chroma,
+.diff-code-del .chroma {
+  background: transparent !important;
+}
+
+.chroma .k,
+.chroma .kc,
+.chroma .kd,
+.chroma .kn,
+.chroma .kp,
+.chroma .kr,
+.chroma .kt {
+  color: #c792ea !important;
+}
+
+.chroma .s,
+.chroma .sa,
+.chroma .sb,
+.chroma .sc,
+.chroma .dl,
+.chroma .sd,
+.chroma .s2,
+.chroma .se,
+.chroma .sh,
+.chroma .si,
+.chroma .sx,
+.chroma .sr,
+.chroma .s1,
+.chroma .ss {
+  color: #ecc48d !important;
+}
+
+.chroma .m,
+.chroma .mb,
+.chroma .mf,
+.chroma .mh,
+.chroma .mi,
+.chroma .il,
+.chroma .mo {
+  color: #f78c6c !important;
+}
+
+.chroma .nf,
+.chroma .fm,
+.chroma .na,
+.chroma .nx {
+  color: #82aaff !important;
+}
+
+.chroma .nc,
+.chroma .nt,
+.chroma .nn {
+  color: #7fdbca !important;
+}
+
+.chroma .c,
+.chroma .ch,
+.chroma .cm,
+.chroma .c1,
+.chroma .cs,
+.chroma .cp,
+.chroma .cpf {
+  color: #7a7a7a !important;
+}
+
+.chroma .o,
+.chroma .ow {
+  color: #89ddff !important;
+}
+
+.mav-forge-home {
+  background: #000000;
+  color: #f5f5f5;
+  font-family: var(--fonts-regular);
+  min-height: calc(100vh - 120px);
+  padding: 4rem 1.5rem 5rem;
+}
+
+.mav-forge-hero {
+  align-items: center;
+  display: grid;
+  gap: 3rem;
+  grid-template-columns: minmax(140px, 220px) minmax(0, 720px);
+  margin: 0 auto;
+  max-width: 1060px;
+}
+
+.mav-forge-hero-mark {
+  align-items: center;
+  aspect-ratio: 1;
+  background: #080808;
+  border: 1px solid #3a3a3a;
+  border-radius: 8px;
+  display: flex;
+  justify-content: center;
+  padding: 1.25rem;
+}
+
+.mav-forge-hero-mark img {
+  border-radius: 8px;
+  display: block;
+  height: auto;
+  max-width: 100%;
+}
+
+.mav-forge-kicker {
+  color: #bdbdbd;
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  margin: 0 0 0.8rem;
+  text-transform: uppercase;
+}
+
+.mav-forge-hero h1 {
+  color: #ffffff;
+  font-size: 4rem;
+  line-height: 1;
+  margin: 0;
+}
+
+.mav-forge-lede {
+  color: #d4d4d4;
+  font-size: 1.22rem;
+  line-height: 1.65;
+  margin: 1.35rem 0 0;
+  max-width: 650px;
+}
+
+.mav-forge-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.mav-forge-actions .button {
+  border-radius: 8px;
+  margin: 0;
+}
+
+.mav-forge-panels {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 4rem auto 0;
+  max-width: 1060px;
+}
+
+.mav-forge-panel {
+  background: #080808;
+  border: 1px solid #303030;
+  border-radius: 8px;
+  color: #f5f5f5;
+  display: block;
+  min-height: 11rem;
+  padding: 1.25rem;
+}
+
+.mav-forge-panel:hover {
+  border-color: #f5f5f5;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.mav-forge-panel-label {
+  color: #bdbdbd;
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.mav-forge-panel-title {
+  color: #ffffff;
+  display: block;
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-top: 0.8rem;
+}
+
+.mav-forge-panel-copy {
+  color: #c4c4c4;
+  display: block;
+  line-height: 1.55;
+  margin-top: 0.55rem;
+}
+
+.navbar .brand img,
+.navbar .brand .logo {
+  border-radius: 6px;
+}
+
+@media (max-width: 767px) {
+  .mav-forge-home {
+    padding: 2.75rem 1rem 3.5rem;
+  }
+
+  .mav-forge-hero {
+    gap: 1.75rem;
+    grid-template-columns: 1fr;
+  }
+
+  .mav-forge-hero-mark {
+    max-width: 9rem;
+  }
+
+  .mav-forge-hero h1 {
+    font-size: 2.65rem;
+  }
+
+  .mav-forge-lede {
+    font-size: 1.05rem;
+  }
+
+  .mav-forge-actions {
+    flex-direction: column;
+  }
+
+  .mav-forge-actions .button {
+    text-align: center;
+    width: 100%;
+  }
+
+  .mav-forge-panels {
+    grid-template-columns: 1fr;
+    margin-top: 2.5rem;
+  }
+}
+
+[data-theme="marton"]
+  :is(
+    .button,
+    a.button,
+    button.button,
+    .ui.button,
+    .ui.basic.button,
+    .ui.primary.button,
+    .ui.green.button,
+    .ui.red.button,
+    .ui.orange.button,
+    .ui.yellow.button,
+    .ui.blue.button,
+    .ui.purple.button,
+    .ui.teal.button,
+    .primary.button,
+    .issue-list-new,
+    .new-pr-button,
+    .branch-dropdown-button,
+    .repo-buttons .button,
+    .repo-button-row .button,
+    .button-row .button,
+    .button-sequence .button,
+    .clone-panel .button
+  ) {
+  background: #050505 !important;
+  background-color: #050505 !important;
+  border: 1px solid #4a4a4a !important;
+  box-shadow: none !important;
+  color: #f5f5f5 !important;
+  text-shadow: none !important;
+}
+
+[data-theme="marton"]
+  :is(
+    .button,
+    a.button,
+    button.button,
+    .ui.button,
+    .ui.basic.button,
+    .ui.primary.button,
+    .ui.green.button,
+    .ui.red.button,
+    .ui.orange.button,
+    .ui.yellow.button,
+    .ui.blue.button,
+    .ui.purple.button,
+    .ui.teal.button,
+    .primary.button,
+    .issue-list-new,
+    .new-pr-button,
+    .branch-dropdown-button,
+    .repo-buttons .button,
+    .repo-button-row .button,
+    .button-row .button,
+    .button-sequence .button,
+    .clone-panel .button
+  )
+  :is(.text, span, svg, .svg, .icon) {
+  color: currentcolor !important;
+  fill: currentcolor !important;
+}
+
+[data-theme="marton"]
+  :is(
+    .button,
+    a.button,
+    button.button,
+    .ui.button,
+    .ui.basic.button,
+    .ui.primary.button,
+    .ui.green.button,
+    .ui.red.button,
+    .ui.orange.button,
+    .ui.yellow.button,
+    .ui.blue.button,
+    .ui.purple.button,
+    .ui.teal.button,
+    .primary.button,
+    .issue-list-new,
+    .new-pr-button,
+    .branch-dropdown-button,
+    .repo-buttons .button,
+    .repo-button-row .button,
+    .button-row .button,
+    .button-sequence .button,
+    .clone-panel .button
+  ):is(:hover, :focus, :focus-visible) {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  border-color: #ffffff !important;
+  color: #000000 !important;
+  text-decoration: none !important;
+}
+
+[data-theme="marton"]
+  :is(
+    .button.disabled,
+    .button:disabled,
+    .ui.button.disabled,
+    .ui.button:disabled,
+    .ui.disabled.button,
+    .ui.buttons .disabled.button,
+    .issue-list-new.disabled,
+    .new-pr-button.disabled
+  ) {
+  background: #0a0a0a !important;
+  background-color: #0a0a0a !important;
+  border-color: #525252 !important;
+  color: #c4c4c4 !important;
+  opacity: 1 !important;
+}
+
+[data-theme="marton"] .ui.labeled.button,
+[data-theme="marton"] .ui.labeled.button.disabled {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+}
+
+[data-theme="marton"] #navbar,
+[data-theme="marton"] .secondary-nav,
+[data-theme="marton"] .page-content,
+[data-theme="marton"] .page-content > .ui.container,
+[data-theme="marton"] .repository .ui.container,
+[data-theme="marton"] .repository .ui.container.fluid,
+[data-theme="marton"] .repository .repo-header,
+[data-theme="marton"] .repository .repo-description,
+[data-theme="marton"] .repository .repo-button-row {
+  background: #050505 !important;
+  background-color: #050505 !important;
+}
+
+[data-theme="marton"] #navbar .item,
+[data-theme="marton"] #navbar .ui.menu,
+[data-theme="marton"] .secondary-nav .item,
+[data-theme="marton"] .secondary-nav .ui.menu,
+[data-theme="marton"] overflow-menu.ui.menu {
+  background: #050505 !important;
+  background-color: #050505 !important;
+  color: #f5f5f5 !important;
+}
+
+[data-theme="marton"] #navbar .item:hover,
+[data-theme="marton"] #navbar .item:focus,
+[data-theme="marton"] .secondary-nav .item:hover,
+[data-theme="marton"] .secondary-nav .item:focus,
+[data-theme="marton"] overflow-menu.ui.menu .item:hover,
+[data-theme="marton"] overflow-menu.ui.menu .item:focus,
+[data-theme="marton"] overflow-menu.ui.menu .active.item {
+  background: #101010 !important;
+  background-color: #101010 !important;
+  color: #ffffff !important;
+}
+
+[data-theme="marton"] .repo-buttons .ui.labeled.button > .ui.basic.label,
+[data-theme="marton"]
+  .repo-buttons
+  .ui.labeled.button.disabled
+  > .ui.basic.label {
+  align-items: center !important;
+  background: #050505 !important;
+  background-color: #050505 !important;
+  border: 1px solid #4a4a4a !important;
+  border-left-color: #4a4a4a !important;
+  box-shadow: none !important;
+  color: #f5f5f5 !important;
+  display: inline-flex !important;
+  min-height: 100% !important;
+}
+
+[data-theme="marton"]
+  .repo-buttons
+  .ui.labeled.button.disabled
+  > .ui.basic.label {
+  background: #0a0a0a !important;
+  background-color: #0a0a0a !important;
+  border-color: #525252 !important;
+  color: #c4c4c4 !important;
+}
+
+[data-theme="marton"] .repo-buttons .ui.labeled.button > .ui.basic.label:hover,
+[data-theme="marton"] .repo-buttons .ui.labeled.button > .ui.basic.label:focus {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  border-color: #ffffff !important;
+  color: #000000 !important;
+}
+
+[data-theme="marton"]
+  .latest-commit
+  .ui.avatar[src$="/assets/img/avatar_default.png"],
+[data-theme="marton"]
+  #repo-files-table
+  .latest-commit
+  > img.ui.avatar[src="/assets/img/avatar_default.png"],
+[data-theme="marton"]
+  .commit-list
+  .ui.avatar[src$="/assets/img/avatar_default.png"],
+[data-theme="marton"]
+  .commit-header-row
+  .author
+  .ui.avatar[src$="/assets/img/avatar_default.png"] {
+  display: none !important;
+}
+
+[data-theme="marton"] .file-list .octicon-file-directory-fill,
+[data-theme="marton"] .file-list .octicon-file-directory,
+[data-theme="marton"] .file-list .octicon-file,
+[data-theme="marton"] .repository .file-list .svg,
+[data-theme="marton"] #repo-files-table td.name a.muted > svg {
+  color: #ffffff !important;
+  fill: #ffffff !important;
+  stroke: #ffffff !important;
+}
+
+[data-theme="marton"] .file-list .octicon-file-directory-fill path,
+[data-theme="marton"] .file-list .octicon-file-directory path,
+[data-theme="marton"] .file-list .octicon-file path,
+[data-theme="marton"] .repository.file.list table.file-list td.name a svg,
+[data-theme="marton"] .repository.file.list table.file-list td.name a svg *,
+[data-theme="marton"] .repository .file-list td.name a svg,
+[data-theme="marton"] .repository .file-list td.name a svg *,
+[data-theme="marton"]
+  #repo-files-table
+  td.name
+  a.muted
+  > svg.octicon-file-directory-fill,
+[data-theme="marton"]
+  #repo-files-table
+  td.name
+  a.muted
+  > svg.octicon-file-directory-fill
+  path,
+[data-theme="marton"] #repo-files-table td.name a.muted > svg.octicon-file,
+[data-theme="marton"] #repo-files-table td.name a.muted > svg.octicon-file path,
+[data-theme="marton"]
+  #repo-files-table
+  td.name
+  a.muted
+  > svg.octicon-file-symlink-file,
+[data-theme="marton"]
+  #repo-files-table
+  td.name
+  a.muted
+  > svg.octicon-file-symlink-file
+  path {
+  color: #ffffff !important;
+  fill: #ffffff !important;
+  stroke: #ffffff !important;
+}
+
+[data-theme="marton"] #diff-file-tree svg,
+[data-theme="marton"] #diff-file-tree svg *,
+[data-theme="marton"] #diff-file-tree .svg,
+[data-theme="marton"] #diff-file-tree .octicon,
+[data-theme="marton"] #diff-file-tree .octicon-file-directory-fill,
+[data-theme="marton"] #diff-file-tree .octicon-file-directory-fill path,
+[data-theme="marton"] #diff-file-tree .octicon-file,
+[data-theme="marton"] #diff-file-tree .octicon-file path {
+  color: #ffffff !important;
+  fill: #ffffff !important;
+  stroke: #ffffff !important;
+}
+
+[data-theme="marton"]
+  a:not(.button):not(.ui.button):not(.label):not(.item):hover,
+[data-theme="marton"]
+  a:not(.button):not(.ui.button):not(.label):not(.item):focus,
+[data-theme="marton"] .default-link:hover,
+[data-theme="marton"] .default-link:focus,
+[data-theme="marton"] .muted:hover,
+[data-theme="marton"] .muted:focus,
+[data-theme="marton"] .markup a:hover,
+[data-theme="marton"] .markup a:focus {
+  background: transparent !important;
+  background-color: transparent !important;
+  color: #ffffff !important;
+  text-decoration: underline;
+  text-decoration-color: #ffffff !important;
+}
+
+[data-theme="marton"] .flex-list .flex-item-title a.text.primary.name,
+[data-theme="marton"] .flex-list .flex-item-title a.text.primary.name:hover,
+[data-theme="marton"] .flex-list .flex-item-title a.text.primary.name:focus {
+  color: #ffffff !important;
+}
+
+[data-theme="marton"] .mav-forge-panel:hover,
+[data-theme="marton"] .mav-forge-panel:focus,
+[data-theme="marton"] .mav-forge-panel:focus-visible {
+  background: #080808 !important;
+  border-color: #ffffff !important;
+  color: #f5f5f5 !important;
+  text-decoration: none !important;
+}
+
+[data-theme="marton"] .mav-forge-panel:hover *,
+[data-theme="marton"] .mav-forge-panel:focus *,
+[data-theme="marton"] .mav-forge-panel:focus-visible * {
+  text-decoration: none !important;
+}
+
+[data-theme="marton"] .ui.tabs.divider {
+  border-color: #343434 !important;
+}
+
+[data-theme="marton"] overflow-menu.ui.menu,
+[data-theme="marton"] .secondary-nav overflow-menu.ui.menu {
+  border-bottom: 1px solid #343434 !important;
+}
+
+[data-theme="marton"] overflow-menu.ui.menu .item {
+  border-bottom: 2px solid transparent !important;
+  margin-bottom: -1px !important;
+}
+
+[data-theme="marton"] overflow-menu.ui.menu .item:hover,
+[data-theme="marton"] overflow-menu.ui.menu .item:focus,
+[data-theme="marton"] overflow-menu.ui.menu .active.item {
+  border-bottom-color: #f5f5f5 !important;
 }
