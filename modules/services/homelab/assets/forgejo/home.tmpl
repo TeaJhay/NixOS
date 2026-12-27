@@ -2,19 +2,17 @@
 <div role="main" aria-label="{{if .IsSigned}}{{ctx.Locale.Tr "dashboard"}}{{else}}{{ctx.Locale.Tr "home"}}{{end}}" class="page-content home mav-forge-home">
 	<section class="mav-forge-hero">
 		<div class="mav-forge-hero-mark">
-			<img src="{{AssetUrlPrefix}}/img/mav-snowflake.png" alt="" width="144" height="144">
+			<img src="https://brand.nixos.org/logos/nixos-logo-white-flat-white-regular-vertical-recommended.svg" alt="" width="144" height="144">
 		</div>
 		<div class="mav-forge-hero-copy">
-			<p class="mav-forge-kicker">Personal software forge</p>
-			<h1>Marton A. Varga</h1>
+			<p class="mav-forge-kicker">Personal forge</p>
+			<h1>Teajhay</h1>
 			<p class="mav-forge-lede">
-				Public repositories, experiments, infrastructure notes, and a small collaboration space.
+				My little slice of heaven. Public repo's and mirrors.
 			</p>
 			<nav class="mav-forge-actions" aria-label="Forge navigation">
 				<a class="ui primary button" href="{{AppSubUrl}}/explore/repos">Browse public code</a>
-				<a class="ui button" href="{{AppSubUrl}}/usu">Profile</a>
-				<a class="ui button" href="https://github.com/martonaronvarga" rel="me">GitHub</a>
-				<a class="ui button" href="https://martonaronvarga.dev" rel="me">Website</a>
+				<a class="ui button" href="{{AppSubUrl}}/TeaJhay">Profile</a>
 			</nav>
 		</div>
 	</section>
@@ -28,13 +26,14 @@
 		<a class="mav-forge-panel" href="{{AppSubUrl}}/user/login">
 			<span class="mav-forge-panel-label">Access</span>
 			<span class="mav-forge-panel-title">Sign in</span>
-			<span class="mav-forge-panel-copy">For private repositories and invited collaborators.</span>
+			<span class="mav-forge-panel-copy">For private repositories, collaborators sign in with Authentik.</span>
 		</a>
-		<a class="mav-forge-panel" href="{{AppSubUrl}}/explore/repos">
-			<span class="mav-forge-panel-label">Git</span>
-			<span class="mav-forge-panel-title">Clone</span>
-			<span class="mav-forge-panel-copy">HTTPS remotes for public and private repositories.</span>
+    <a class="mav-forge-panel" href="{{AppSubUrl}}/nyxhoez">
+			<span class="mav-forge-panel-label">Configs</span>
+			<span class="mav-forge-panel-title">Mirrors</span>
+			<span class="mav-forge-panel-copy">Mirrored configs that I take inspiration from.</span>
 		</a>
+
 	</section>
 </div>
 {{template "base/footer" .}}

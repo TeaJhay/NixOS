@@ -13,6 +13,7 @@
   cfg = config.homelab.forgejo;
   host = config.sys.services.forgejo;
   inherit (config.security.nix-secrets) secrets;
+  assets = ./assets/forgejo;
 in {
   imports = [
     (mkModule {
@@ -157,12 +158,15 @@ in {
         "d '${config.services.forgejo.customDir}/public' - forgejo forgejo - -"
         "d '${config.services.forgejo.customDir}/public/assets' - forgejo forgejo - -"
         "d '${config.services.forgejo.customDir}/public/assets/css' - forgejo forgejo - -"
-        "L+ '${config.services.forgejo.customDir}/public/assets/css/theme-custom.css' - forgejo forgejo - ${
-          ./theme-custom.css
-        }"
-        "L+ '${config.services.forgejo.customDir}/templates/home.tmpl' - forgejo forgejo - ${
-          ./home.tmpl
-        }"
+        "d '${config.services.forgejo.customDir}/templates/custom' 0750 forgejo forgejo - -"
+        "L+ '${config.services.forgejo.customDir}/public/assets/css/theme-custom.css' - forgejo forgejo - ${assets + "/theme-custom.css"}"
+        "L+ '${config.services.forgejo.customDir}/templates/home.tmpl' - forgejo forgejo - ${assets + "/home.tmpl"}"
+        "L+ '${config.services.forgejo.customDir}/templates/custom/extra_links_footer.tmpl' - - - - ${assets + "/footer.tmpl"}"
+      ];
+      systemd.services.forgejo.restartTriggers = [
+        "${assets + "/home.tmpl"}"
+        "${assets + "/footer.tmpl"}"
+        "${assets + "/theme-custom.css"}"
       ];
 
       services.forgejo.settings.ui = {
