@@ -1,0 +1,6 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Mono&display=swap");
+@import "./theme-forgejo-auto.css";
+
+:root {
+  --fonts-override: "Space Mono";
+}

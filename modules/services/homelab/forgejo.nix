@@ -31,10 +31,15 @@ in {
             };
           };
         }
+        {
+          name = "customise";
+          description = "forgejo customisations";
+        }
       ];
     })
   ];
   config = mkMerge [
+    # NOTE: Forgejo server
     (mkIf (host.enable or false) {
       services.forgejo = {
         enable = true;
@@ -116,6 +121,7 @@ in {
         allowedTCPPorts = [22 80 443 cfg.port];
       };
     })
+    # NOTE: Forgejo runner
     (mkIf (host.runner.enable or false) {
       services.forgejo-runner = {
         instances.default = {
@@ -141,6 +147,27 @@ in {
             uuid = "${host.runner.uuid}"; # NOTE: change this to match uuid of runner from forgejo interface
           };
         };
+      };
+    })
+
+    (mkIf (host.customise.enable or false) {
+      # NOTE: Forgejo customisation
+      systemd.tmpfiles.rules = [
+        "d '${config.services.forgejo.customDir}/templates' - forgejo forgejo - -"
+        "d '${config.services.forgejo.customDir}/public' - forgejo forgejo - -"
+        "d '${config.services.forgejo.customDir}/public/assets' - forgejo forgejo - -"
+        "d '${config.services.forgejo.customDir}/public/assets/css' - forgejo forgejo - -"
+        "C+ '${config.services.forgejo.customDir}/public/assets/css/theme-custom.css' - forgejo forgejo - ${
+          ./theme-custom.css
+        }"
+        "C+ '${config.services.forgejo.customDir}/templates/home.tmpl' - forgejo forgejo - ${
+          ./home.tmpl
+        }"
+      ];
+
+      services.forgejo.settings.ui = {
+        DEFAULT_THEME = "custom";
+        THEMES = "forgejo-auto,forgejo-light,forgejo-dark,custom";
       };
     })
     {
