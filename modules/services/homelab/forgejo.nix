@@ -120,6 +120,17 @@ in {
       services.forgejo-runner = {
         instances.default = {
           enable = true;
+          hostPackages = with pkgs; [
+            bash
+            coreutils
+            curl
+            gawk
+            gnused
+            nodejs
+            wget
+            openssh
+            config.nix.package
+          ];
           settings.runner.labels = [
             # Native Execution on the Host
             "native:host"

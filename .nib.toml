@@ -1,2 +1,5 @@
 [eval]
 configurations = ["NixBeast"]
+
+[hints]
+package-versions = true

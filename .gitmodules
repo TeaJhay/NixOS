@@ -1,6 +1,6 @@
 [submodule "profiles/NVF"]
 	path = profiles/NVF
-	url = forgejo@git-ssh.doesntcompute.site:TeaJhay/NVF.git
+	url = ssh://forgejo@git-ssh.doesntcompute.site/TeaJhay/NVF.git
 [submodule "secrets"]
 	path = secrets
-	url = forgejo@git-ssh.doesntcompute.site:TeaJhay/secrets.git
+	url = ssh://forgejo@git-ssh.doesntcompute.site/TeaJhay/secrets.git
