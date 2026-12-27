@@ -11,7 +11,7 @@
   inherit (self.lib) mkModule toList flakeProject;
   cfg = config.homelab.circus;
   host = config.sys.services;
-  secrets = config.security.nix-secrets.secrets;
+  inherit (config.security.nix-secrets) secrets;
   url = cfg.subDomain + "." + cfg.baseDomain;
 in {
   imports = [

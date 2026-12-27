@@ -9,7 +9,7 @@
   inherit (self.lib) mkModule;
   cfg = config.homelab.vaultwarden;
   host = config.sys.services;
-  secrets = config.security.nix-secrets.secrets;
+  inherit (config.security.nix-secrets) secrets;
 in {
   imports = [
     (mkModule {
