@@ -44,6 +44,9 @@ group = "manic-ware"
 [inputs.nh]
 url   = "nix-community:nh"
 group = "manic-ware"
+[inputs.ncro]
+url = "manic:ncro"
+group = "manic-ware"
 
 #NOTE: Homelab
 [inputs.circus]
