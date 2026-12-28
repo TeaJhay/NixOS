@@ -110,6 +110,7 @@ Singleton {
             property bool enable: root.readBool("overview.enable", true)
             property bool hideEmptyRows: root.readBool("overview.hideEmptyRows", true)
             property bool closeOnFocusLoss: root.readBool("overview.closeOnFocusLoss", true)
+            property int cycleEmptyWorkspaces: root.readInt("overview.cycleEmptyWorkspaces", -1)
             property bool useWorkspaceMap: root.readBool("overview.useWorkspaceMap", false)
             property var workspaceMap: root.read("overview.workspaceMap", [])
             property bool orderRightLeft: root.readBool("overview.orderRightLeft", false)
@@ -119,8 +120,14 @@ Singleton {
             property bool includeInactiveMonitorPreviews: root.readBool("overview.includeInactiveMonitorPreviews", true)
             property int previewRecaptureDelayMs: root.readInt("overview.previewRecaptureDelayMs", 60)
             property bool showSpecialWorkspaces: root.readBool("overview.showSpecialWorkspaces", true)
+            property bool showNamedWorkspaces: root.readBool("overview.showNamedWorkspaces", true)
             property var specialWorkspaces: root.read("overview.specialWorkspaces", [])
             property int specialWorkspaceColumns: root.readInt("overview.specialWorkspaceColumns", columns)
+            property QtObject scrolling: QtObject {
+                // Vertical strip overview for Hyprland's scrolling layout
+                property bool enable: root.readBool("overview.scrolling.enable", false)
+                property int workspaceCount: root.readInt("overview.scrolling.workspaceCount", 10)
+            }
             property string emptyWorkspaceWallpaper: root.readString("overview.emptyWorkspaceWallpaper", "")
             property string specialEmptyWorkspaceWallpaper: root.readString("overview.specialEmptyWorkspaceWallpaper", "")
             property real workspaceSpacing: root.readReal("overview.workspaceSpacing", 5)
@@ -160,35 +167,40 @@ Singleton {
         }
     }
 
-    Process {
-        id: loadUserConfig
-        command: [
-            "sh",
-            "-lc",
-            "cfg=\"${XDG_CONFIG_HOME:-$HOME/.config}/quickshell/overview/config.json\"; [ -r \"$cfg\" ] && cat \"$cfg\""
-        ]
-        stdout: StdioCollector {
-            id: configCollector
-            onStreamFinished: {
-                const payload = configCollector.text.trim();
-                if (!payload)
-                    return;
+    readonly property string userConfigPath: {
+        const configHome = Quickshell.env("XDG_CONFIG_HOME");
+        const home = Quickshell.env("HOME") ?? "";
+        const base = (configHome && configHome.length > 0) ? configHome : `${home}/.config`;
+        return `${base}/quickshell/overview/config.json`;
+    }
 
-                try {
-                    const parsed = JSON.parse(payload);
-                    if (typeof parsed === "object" && parsed !== null) {
-                        root.userOptions = parsed;
-                    } else {
-                        console.warn("overview: config.json must contain a JSON object; ignoring file");
-                    }
-                } catch (error) {
-                    console.warn("overview: failed to parse user config.json; using defaults", error);
-                }
+    function applyConfig(payload) {
+        const text = `${payload ?? ""}`.trim();
+        if (!text)
+            return;
+
+        try {
+            const parsed = JSON.parse(text);
+            if (typeof parsed === "object" && parsed !== null && !Array.isArray(parsed)) {
+                root.userOptions = parsed;
+            } else {
+                console.warn("overview: config.json must contain a JSON object; ignoring file");
             }
+        } catch (error) {
+            console.warn("overview: failed to parse user config.json; keeping previous settings", error);
         }
     }
 
-    Component.onCompleted: {
-        loadUserConfig.running = true;
+    function reload() {
+        userConfigFile.reload();
+    }
+
+    FileView {
+        id: userConfigFile
+        path: root.userConfigPath
+        watchChanges: true
+        printErrors: false
+        onFileChanged: userConfigFile.reload()
+        onTextChanged: root.applyConfig(userConfigFile.text())
     }
 }
