@@ -1,6 +1,7 @@
 [shorturls]
 gh = "github:{path}"
 channel = "https://channels.nixos.org/{path}/nixexprs.tar.xz"
+ARK = "git+https://git.doesntcompute.site/ARK/{path}"
 fj = "git+https://{path}"
 ssh = "git+ssh://{path}"
 manic = "github:manic-systems/{path}"
@@ -85,8 +86,8 @@ group = "Extra"
 [inputs.nixos-wsl]
 url = "nix-community:NixOS-WSL"
 group = "Extra"
-[inputs.bootvine]
-url = "fj:codeberg.org/wvhulle/bootvine"
+[inputs.bootvine] # WARN: New rule: mirror anything from codeberg to forgejo first 
+url = "ARK:bootvine"
 group = "Extra"
 
 #NOTE: Graphical Environment
