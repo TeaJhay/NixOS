@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hell.</title>
+     
+    
+    <script>
+      document.documentElement.classList.remove("no-js");
+      document.documentElement.classList.add("js");
+      // Apply sidebar state immediately to prevent flash
+      (function () {
+        try {
+          if (localStorage.getItem("sidebar-collapsed") === "true") {
+            document.documentElement.classList.add("sidebar-collapsed");
+          }
+        } catch (e) {
+          // localStorage unavailable
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="assets/style.css" />
+    <script defer src="assets/main.js"></script>
+    
+    <script>
+      window.searchNamespace = window.searchNamespace || {};
+      window.searchNamespace.rootPath = "";
+    </script>
+    <script defer src="assets/search.js"></script>
+    
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <div class="header-left">
+          <h1 class="site-title">
+            <a href="index.html">NixOS Hell.</a>
+          </h1>
+
+          <nav class="header-nav">
+  <ul>
+    <li style="display:none;">
+      <a href="options.html">Options</a>
+    </li>
+    
+    <li><a href="search.html">Search</a></li>
+    
+  </ul>
+</nav>
+
+        </div>
+        
+        <div class="search-container js-only">
+          <input type="text" id="search-input" placeholder="Search..." />
+          <div id="search-results" class="search-results"></div>
+        </div>
+        
+      </header>
+
+      <div class="layout">
+        <div class="sidebar-toggle js-only" aria-label="Toggle sidebar">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            width="24"
+            height="24"
+          >
+            <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"></path>
+          </svg>
+        </div>
+        <nav class="sidebar">
+          <details class="sidebar-section" data-section="docs" open>
+            <summary>Documents</summary>
+            <div class="sidebar-section-content">
+              <ul>
+                <li><a href="index.html">BEAUTIFUL PEOPLE:</a></li>
+<li><a href="search.html">Search</a></li>
+
+              </ul>
+            </div>
+          </details>
+
+          <details class="sidebar-section" data-section="toc" open>
+            <summary>Contents</summary>
+            <div class="sidebar-section-content">
+              <ul class="toc-list">
+                <ul><ul><li><a href="#my-little-slice-of-hell--structured-questionably-interestigly-and-like-garbage-an-adventure">My little slice of hell. Structured questionably interestigly and like garbage an adventure.</a>
+<li><a href="#you-can-access-docs-and-info-here">You can access docs and info here!</a>
+<li><a href="#mirrors">Mirrors</a>
+</ul></ul><li><a href="#beautiful-people">BEAUTIFUL PEOPLE:</a>
+</li>
+              </ul>
+            </div>
+          </details>
+        </nav>
+
+        <main class="content"><html><head></head><body><div align="center">
+ <pre>        _            _            _                       _        _       _    _    _        _
+       /\ \         /\ \         / /\                    /\ \     / /\    / /\ / /\ /\ \     /\_\
+       \_\ \       /  \ \       / /  \                   \ \ \   / / /   / / // /  \\ \ \   / / /
+       /\__ \     / /\ \ \     / / /\ \                  /\ \_\ / /_/   / / // / /\ \\ \ \_/ / /
+      / /_ \ \   / / /\ \_\   / / /\ \ \                / /\/_// /\ \__/ / // / /\ \ \\ \___/ /
+     / / /\ \ \ / /_/_ \/_/  / / /  \ \ \      _       / / /  / /\ \___\/ // / /  \ \ \\ \ \_/
+    / / /  \/_// /____/\    / / /___/ /\ \    /\ \    / / /  / / /\/___/ // / /___/ /\ \\ \ \
+   / / /      / /\____\/   / / /_____/ /\ \   \ \_\  / / /  / / /   / / // / /_____/ /\ \\ \ \
+  / / /      / / /______  / /_________/\ \ \  / / /_/ / /  / / /   / / // /_________/\ \ \\ \ \
+ /_/ /      / / /_______\/ / /_       __\ \_\/ / /__\/ /  / / /   / / // / /_       __\ \_\\ \_\
+\_\/       \/__________/\_\___\     /____/_/\/_______/   \/_/    \/_/ \_\___\     /____/_/ \/_/
+ </pre>
+</div>
+<div align="center">
+<h3 id="my-little-slice-of-hell--structured-questionably-interestigly-and-like-garbage-an-adventure"><strong>My little slice of hell. Structured <del>questionably</del> interestigly and like <del>garbage</del> an adventure.</strong></h3>
+<img src="https://github.com/user-attachments/assets/db2b6368-25e4-417c-8428-2c93a068284f" width="20%" alt="NixHypr2">
+<h3 id="you-can-access-docs-and-info-here">You can access docs and info <a href="https://nix.doesntcompute.site/">here!</a></h3>
+<h4 id="i-ve-just-done-a-big-rewrite-refactor--expect-some-issues-while-i-iron-out-the-kinks--and-get-things-back-to-peak-condition">I've just done a big rewrite/refactor! Expect some issues while I iron out the kinks, and get things back to peak condition</h4>
+<h3 id="mirrors">Mirrors</h3>
+<p><a href="https://codeberg.org/TeaJhay/NixOS"><img src="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/adca944175c9a3eb0471f78a4da87f237476d585/svg/codeberg.svg" width="5%" alt="codeberg mirror"></a>  <a href="https://git.doesntcompute.site/TeaJhay/Olympnix"><img src="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/adca944175c9a3eb0471f78a4da87f237476d585/svg/forgejo.svg" width="3.5%" alt="Forgejo mirror"></a>  <a href="https://github.com/TeaJhay/NixOS"><img src="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/adca944175c9a3eb0471f78a4da87f237476d585/svg/github-light.svg" width="5%" alt="Github mirror"></a></p>
+</div>
+<h1 id="beautiful-people">BEAUTIFUL PEOPLE:</h1>
+<ul>
+<li><a href="https://github.com/notaclementine">Clémentine and her great support!</a></li>
+<li><a href="https://github.com/NotAShelf">Raf and his ever expanding duties, delete nixpkgs!</a>.</li>
+<li><a href="https://git.mayonster.com/mayonster/nixos-config">Mayo, a fellow punk doing the hard things first so I don't have to!</a></li>
+<li><a href="https://gitlab.com/fazzi/nixohess">Fazzi and all their work on HDR with hyprland, along with theming and modules :D</a></li>
+<li><a href="https://codeberg.org/Coderkas">Lorkas is typing..... Thanks for all your help :)</a></li>
+<li>Everyone else from the Hyprland Cathedral NixOS channel, Vimjoyers server,
+Discourse and everywhere else :)</li>
+</ul>
+</body></html></main>
+      </div>
+
+      <aside class="page-toc">
+        <nav class="page-toc-nav">
+          <h3>On this page</h3>
+          <ul class="page-toc-list">
+            <ul><ul><li><a href="#my-little-slice-of-hell--structured-questionably-interestigly-and-like-garbage-an-adventure">My little slice of hell. Structured questionably interestigly and like garbage an adventure.</a>
+<li><a href="#you-can-access-docs-and-info-here">You can access docs and info here!</a>
+<li><a href="#mirrors">Mirrors</a>
+</ul></ul><li><a href="#beautiful-people">BEAUTIFUL PEOPLE:</a>
+</li>
+          </ul>
+        </nav>
+      </aside>
+
+      <footer>
+  <p>built with ndg</p>
+</footer>
+
+    </div>
+
+    <script defer src="./assets/link.js"></script>
+  </body>
+</html>

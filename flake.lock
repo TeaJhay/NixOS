@@ -1,0 +1,65 @@
+{
+  "nodes": {
+    "main": {
+      "locked": {
+        "lastModified": 1798471293,
+        "narHash": "sha256-uXVmwVRK9WTjUcgmwkKuIePwl9fAoYT4pHsrpvN6qr4=",
+        "owner": "TeaJhay",
+        "repo": "Olympnix",
+        "rev": "d2013fbc66095528a4ce0f954995cd5600e6f014",
+        "type": "github"
+      },
+      "original": {
+        "owner": "TeaJhay",
+        "ref": "main",
+        "repo": "Olympnix",
+        "type": "github"
+      }
+    },
+    "ndg": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797865565,
+        "narHash": "sha256-yyD3ETct7TgDx0OOHeHk6NphUrkOUlJLrm86/3RWg4Q=",
+        "owner": "feel-co",
+        "repo": "ndg",
+        "rev": "be53f722bc10093d3e2080cb979700591edaed79",
+        "type": "github"
+      },
+      "original": {
+        "owner": "feel-co",
+        "repo": "ndg",
+        "type": "github"
+      }
+    },
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1798271609,
+        "narHash": "sha256-RyqXT19cGiIB62mtaHsO+FqelbvC+LbF0q211xQyCxY=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "08188e72276848880a783b2a36619fe3766f3173",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "root": {
+      "inputs": {
+        "main": "main",
+        "ndg": "ndg",
+        "nixpkgs": "nixpkgs"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}
