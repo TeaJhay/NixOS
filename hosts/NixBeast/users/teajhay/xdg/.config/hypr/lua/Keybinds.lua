@@ -94,11 +94,28 @@ hl.bind(
   hl.dsp.exec_cmd("noctalia msg wallpaper-random"),
   { description = "Set random wallpaper" }
 )
+-- toggle decorations and window gap
+local focus_mode = false
+
+hl.bind(mainMod .. " + SHIFT + O", function()
+  if focus_mode then
+    hl.dispatch(hl.dsp.reload_config())
+    return
+  end
+  hl.config({
+    general = {
+      gaps_in = 0,
+      gaps_out = 0,
+      border_size = 0,
+    },
+  })
+  focus_mode = true
+end)
 
 -- Set window to opaque and nodim
 hl.bind(mainMod .. " + CTRL + O", function()
   hl.dispatch(hl.dsp.window.set_prop({
-    prop = "opaque",
+    prop = "",
     value = "toggle",
   }))
 
@@ -589,17 +606,20 @@ end
 
 -- Scroll through existing workspaces with mainMod + scroll
 
-hl.bind(
-  mainMod .. " + mouse_down",
-  hl.dsp.focus({ workspace = "+1" }),
-  { description = "Move to next workspace on current monitor" }
-)
-
-hl.bind(
-  mainMod .. " + mouse_up",
-  hl.dsp.focus({ workspace = "-1" }),
-  { description = "Move to previous workspace on current monitor" }
-)
+for _, key in ipairs({ "mouse_down", "CTRL + right" }) do
+  hl.bind(
+    mainMod .. " + " .. key,
+    hl.dsp.focus({ workspace = "+1" }),
+    { description = "Move to next workspace on current monitor" }
+  )
+end
+for _, key in ipairs({ "mouse_up", "CTRL + left" }) do
+  hl.bind(
+    mainMod .. " + " .. key,
+    hl.dsp.focus({ workspace = "-1" }),
+    { description = "Move to previous workspace on current monitor" }
+  )
+end
 
 hl.bind(
   mainMod .. " + period",

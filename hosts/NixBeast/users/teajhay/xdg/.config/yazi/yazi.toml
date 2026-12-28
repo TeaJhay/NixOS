@@ -18,9 +18,7 @@ extract = [
 	{ run = 'ya pub extract --list %s', desc = "Extract here", for = "linux" },
 ]
 text = [
-  { run = 'nvf %s', block = true, desc = "NVF", for = "linux" },
-  { run = '${EDITOR:-nvim} %s', block = true, desc = "$EDITOR", for = "linux" },
-  { run = 'nvim %s', block = true, desc = "neovim", for = "linux" },
+  { run = '${EDITOR:-nvf} %s', block = true, desc = "$EDITOR", for = "linux" },
   { run = 'kitty --detach nvim %s', orphan = true, desc = "neovim (detached)", for = "linux" },
 ]
 
@@ -42,6 +40,7 @@ audio = [
   { run = 'mpv %s1', orphan = true, desc = "mpv", for = "linux" },
 ]
 fallback = [
+  { run = '${EDITOR:-nvim} %s', block = true, desc = "$EDITOR", for = "linux" },
   { run = 'xdg-open %s1', orphan = true, desc = "xdg-open", for = "linux" },
 ]
 
