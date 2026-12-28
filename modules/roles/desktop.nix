@@ -7,16 +7,23 @@
 }: let
   inherit (lib.modules) mkIf mkMerge;
   cfg = config.sys;
+  inherit (config.security.nix-secrets) secrets;
 in {
   config = mkMerge [
     (mkIf (cfg.role == "desktop")
       {
-        nix.settings = {
-          experimental-features = [
-            "flakes"
-            "nix-command"
-            "pipe-operators"
-          ];
+        nix = {
+          extraOptions = ''
+            !include ${secrets."gh-token".path}
+          '';
+
+          settings = {
+            experimental-features = [
+              "flakes"
+              "nix-command"
+              "pipe-operators"
+            ];
+          };
         };
         programs = {
           nh = {
