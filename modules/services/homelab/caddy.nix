@@ -23,6 +23,7 @@ in {
     (mkIf (host.caddy.enable or false) {
       services.caddy = {
         enable = true;
+        enableReload = false;
         environmentFile = secrets."${hostName}/env".path;
         email = "admin@doesntcompute.site";
         package = pkgs.caddy.withPlugins {
@@ -369,10 +370,12 @@ in {
           podman-caddy-ui-backend = {
             after = ["create-caddy-ui-network.service"];
             requires = ["create-caddy-ui-network.service"];
+            restartTriggers = [config.environment.etc."caddy/caddy_config".source];
           };
           podman-caddy-ui-frontend = {
             after = ["create-caddy-ui-network.service"];
             requires = ["create-caddy-ui-network.service"];
+            restartTriggers = [config.environment.etc."caddy/caddy_config".source];
           };
         };
       };
