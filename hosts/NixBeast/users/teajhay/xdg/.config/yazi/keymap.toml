@@ -46,7 +46,9 @@ prepend_keymap = [
   ], desc = "yank files and copy to clipboard" },
   { on = "A", run = "create --dir", desc = "Create a dir" },
   { on = "'", run = "plugin bunny", desc = "Start bunny.yazi"},
-  { on = [ "g", "j"], run = "plugin jjui", desc = "run jjui"}
+  { on = ["g", "j"], run = "plugin jjui", desc = "run jjui"},
+  { on = ["t", "t"], run = 'shell -- kitten @ --to "$KITTY_LISTEN_ON" set-background-opacity --toggle 0.96', desc = "Toggle terminal transparency" },
+  { on = [ "t", "n" ], run = "tab_create --current", desc = "Create a new tab in CWD"}
 ]
 
 append_keymap = [

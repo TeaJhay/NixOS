@@ -57,6 +57,11 @@ in {
         method = "symlink";
       }
       {
+        target = "~/.config/nvim/lua/matugen_overrides.lua";
+        method = "symlink";
+      }
+
+      {
         target = ".config/kitty/themes/noctalia.conf";
         method = "symlink";
       }

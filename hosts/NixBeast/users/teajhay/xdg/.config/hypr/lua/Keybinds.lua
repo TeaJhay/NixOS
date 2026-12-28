@@ -589,17 +589,20 @@ end
 
 -- Scroll through existing workspaces with mainMod + scroll
 
-hl.bind(
-  mainMod .. " + mouse_down",
-  hl.dsp.focus({ workspace = "+1" }),
-  { description = "Move to next workspace on current monitor" }
-)
-
-hl.bind(
-  mainMod .. " + mouse_up",
-  hl.dsp.focus({ workspace = "-1" }),
-  { description = "Move to previous workspace on current monitor" }
-)
+for _, key in ipairs({ "mouse_down", "CTRL + right" }) do
+  hl.bind(
+    mainMod .. " + " .. key,
+    hl.dsp.focus({ workspace = "+1" }),
+    { description = "Move to next workspace on current monitor" }
+  )
+end
+for _, key in ipairs({ "mouse_up", "CTRL + left" }) do
+  hl.bind(
+    mainMod .. " + " .. key,
+    hl.dsp.focus({ workspace = "-1" }),
+    { description = "Move to previous workspace on current monitor" }
+  )
+end
 
 hl.bind(
   mainMod .. " + period",

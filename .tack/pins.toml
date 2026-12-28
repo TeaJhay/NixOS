@@ -1,7 +1,7 @@
 [shorturls]
 gh = "github:{path}"
 channel = "https://channels.nixos.org/{path}/nixexprs.tar.xz"
-fj = "git+https://{path}"
+fj = "git+https://git.doesntcompute.site/{path}"
 ssh = "git+ssh://{path}"
 manic = "github:manic-systems/{path}"
 nix-community = "github:nix-community/{path}"
@@ -85,7 +85,7 @@ group = "Extra"
 [inputs.nixos-wsl]
 url = "nix-community:NixOS-WSL"
 group = "Extra"
-[inputs.bootvine]
+[inputs.bootvine] # WARN: New rule: mirror anything from codeberg to forgejo first 
 url = "fj:codeberg.org/wvhulle/bootvine"
 group = "Extra"
 
