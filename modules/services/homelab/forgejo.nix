@@ -173,11 +173,7 @@ in {
     {
       services.caddy.virtualHosts.${cfg.url}.extraConfig = ''
         import security_headers
-        @meta header_regexp User-Agent (?i)meta-externalagent
-        respond @meta 403
-
-        respond /robots.txt "User-agent: meta-externalagent
-        Disallow: /"
+        import AI_Block
         reverse_proxy ${cfg.ipv4}:${toString cfg.port}
       '';
     }
