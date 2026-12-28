@@ -123,15 +123,21 @@ in {
       inherit baseDomain;
     };
     playstation = {
-      ipv4 = "10.0.0.115";
+      ipv4 = "10.0.1.115";
       port = 19113;
       subDomain = "playstaion";
       inherit baseDomain;
     };
     ncro = {
-      ipv4 = "10.0.0.101";
+      ipv4 = "10.0.1.116";
       port = 8080;
       subDomain = "ncro";
+      inherit baseDomain;
+    };
+    forgejoRunner = {
+      ipv4 = "10.0.1.110";
+      port = 3000;
+      subDomain = "forgejoRunner";
       inherit baseDomain;
     };
   };

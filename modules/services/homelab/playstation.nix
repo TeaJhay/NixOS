@@ -76,24 +76,7 @@ in {
         import lan_only
         import security_headers
 
-        # ShadowMount+
-        redir /sm+ /sm+/ 308
-        handle_path /sm+/* {
-            reverse_proxy ${cfg.ipv4}:10101
-        }
-        handle /api/v1/* {
-            reverse_proxy ${cfg.ipv4}:10101
-        }
-
-        # Ps5Library
-        redir /ps5library* http://${cfg.ipv4}:9999/
-
-        # Catch-all Webkit-Autoloader
-         redir /webkit* http://${cfg.ipv4}:8084/
-
-        handle {
-          reverse_proxy ${cfg.ipv4}:${toString cfg.port}
-        }
+        reverse_proxy ${cfg.ipv4}:${toString cfg.port}
 
       '';
     }
