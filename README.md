@@ -1,3 +1,5 @@
+<h1 align="center">Olympnix</h1>
+
 <div align="center">
  <pre>
         _            _            _                       _        _       _    _    _        _
@@ -24,13 +26,13 @@
 
 #### I've just done a big rewrite/refactor! Expect some issues while I iron out the kinks, and get things back to peak condition
 
-### Mirrors
+## Mirrors
 
 <a href="https://codeberg.org/TeaJhay/NixOS"><img src="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/adca944175c9a3eb0471f78a4da87f237476d585/svg/codeberg.svg" width="5%" alt="codeberg mirror"/></a>&emsp;&emsp;<a href="https://git.doesntcompute.site/TeaJhay/Olympnix"><img src="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/adca944175c9a3eb0471f78a4da87f237476d585/svg/forgejo.svg" width="3.5%" alt="Forgejo mirror"/></a>&emsp;&emsp;<a href="https://github.com/TeaJhay/NixOS"><img src="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/adca944175c9a3eb0471f78a4da87f237476d585/svg/github-light.svg" width="5%" alt="Github mirror"/></a>
 
 </div>
 
-# BEAUTIFUL PEOPLE:
+## BEAUTIFUL PEOPLE:
 
 - [Clémentine and her great support!](https://github.com/notaclementine)
 - [Raf and his ever expanding duties, delete nixpkgs!](https://github.com/NotAShelf).
