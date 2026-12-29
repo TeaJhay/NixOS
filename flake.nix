@@ -37,7 +37,7 @@
           darkhttpd "$SITE" --port 8099 &
           SERVER_PID=$!
           trap 'kill "$SERVER_PID" 2>/dev/null || true; rm -rf "$SITE"' EXIT
-          watchexec --no-vcs-ignore -e md,nix,toml,css,js -i "result*" -i "build-test/**" \
+          watchexec --no-vcs-ignore -e md,nix,toml,css,js,html -i "result*" -i "build-test/**" \
             "nix build . -L && find $SITE -mindepth 1 -delete && cp -r --no-preserve=mode,timestamps result/. $SITE/"
         '';
       };
@@ -78,7 +78,7 @@
           nativeBuildInputs = [ndgPkg];
         } ''
           mkdir -p site-src
-              
+            
           (
             cd "${main}"
             # NOTE: Finds all markdown files in main 4 levels deep and copies them to site-src

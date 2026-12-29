@@ -20,7 +20,7 @@ footer_text = "built with ndg"
 # Path to custom template file
 # template_path = "templates/custom.html"
 # Path to template directory containing all template files
-# template_dir = "templates"
+template_dir = "assets"
 assets_dir = "assets"
 # Path to custom stylesheet
 stylesheet_paths = ["assets/custom.css"]

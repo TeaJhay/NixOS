@@ -1,4 +1,8 @@
 document.title = document.title.replace("NixOS Hel.", "Olympnix");
+document.querySelectorAll("img[alt]").forEach((img) => {
+  if (!img.title) img.title = img.alt;
+});
+
 document.addEventListener("DOMContentLoaded", () => {
   const links = [
     {
