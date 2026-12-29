@@ -58,13 +58,13 @@
           ndgPkg
         ];
       };
-
+      options = optionsDoc.optionsJSON;
       site =
         pkgs.runCommand "ndg-site" {
           nativeBuildInputs = [ndgPkg];
         } ''
           mkdir -p site-src
-                  
+          
           (
             cd "${main}"
             # NOTE: Finds all markdown files in main 4 levels deep and copies them to site-src
@@ -88,7 +88,10 @@
         '';
     });
   in {
-    packages = forAllSystems (system: {default = perSystem.${system}.site;});
+    packages = forAllSystems (system: {
+      default = perSystem.${system}.site;
+      options = perSystem.${system}.options;
+    });
     devShells = forAllSystems (system: {default = perSystem.${system}.devShell;});
   };
 }

@@ -1,5 +1,5 @@
-:root {
-  color-scheme: light dark;
+:root:is([data-theme="dark"], [data-theme-resolved="dark"]) {
+  color-scheme: dark;
   --bg-color: #050505;
   --bg2-color: #0a0a0a;
   --border-hover-color: #f5f5f5;
@@ -11,24 +11,61 @@
   --sidebar-hover: #151515;
   --link-color: #f08819;
   --link-hover-color: #f05619;
-}
-.search-container #search-input:hover,
-.search-container #search-input:focus,
-.mobile-sidebar-toggle:hover,
-.mobile-sidebar-toggle:focus-visible {
-  background-color: var(--bg2-color);
-  border-color: var(--border-hover-color);
-}
-.search-container #search-input {
-  background-color: var(--bg2-color);
-  color: inherit; /* use the parent's text colour */
+
+  .search-container #search-input:hover,
+  .search-container #search-input:focus,
+  .mobile-sidebar-toggle:hover,
+  .mobile-sidebar-toggle:focus-visible {
+    background-color: var(--bg2-color);
+    border-color: var(--border-hover-color);
+  }
+  .search-container #search-input {
+    background-color: var(--bg2-color);
+    color: inherit; /* use the parent's text colour */
+  }
+
+  div[align="center"] a > img {
+    display: inline-block;
+    margin: 0;
+    vertical-align: middle;
+  }
+  .content {
+    background: var(--bg2-color);
+  }
 }
 
-div[align="center"] a > img {
-  display: inline-block;
-  margin: 0;
-  vertical-align: middle;
-}
-.content {
-  background: var(--bg2-color);
+:root:is([data-theme="light"], [data-theme-resolved="light"]) {
+  color-scheme: light;
+  --bg-color: #eff1f5;
+  --bg2-color: #dce0e8;
+  --border-hover-color: #ffffff;
+  --code-bg: var(--bg-color);
+  --footer-bg: var(--bg-color);
+  --header-bg: var(--bg-color);
+  --sidebar-bg: var(--bg2-color);
+  --bg-surface: var(--bg2-color);
+  --sidebar-hover: #151515;
+  --link-color: #1e66f5;
+  --link-hover-color: #40a02b;
+
+  .search-container #search-input:hover,
+  .search-container #search-input:focus,
+  .mobile-sidebar-toggle:hover,
+  .mobile-sidebar-toggle:focus-visible {
+    background-color: var(--bg2-color);
+    border-color: var(--border-hover-color);
+  }
+  .search-container #search-input {
+    background-color: var(--bg2-color);
+    color: inherit; /* use the parent's text colour */
+  }
+
+  div[align="center"] a > img {
+    display: inline-block;
+    margin: 0;
+    vertical-align: middle;
+  }
+  .content {
+    background: var(--bg2-color);
+  }
 }
