@@ -29,6 +29,19 @@
           '';
       });
 
+      siteTest = pkgs.writeShellApplication {
+        name = "siteTest";
+        runtimeInputs = with pkgs; [coreutils findutils darkhttpd watchexec];
+        text = ''
+          SITE=$(mktemp -d)
+          darkhttpd "$SITE" --port 8099 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true; rm -rf "$SITE"' EXIT
+          watchexec --no-vcs-ignore -e md,nix,toml,css,js -i "result*" -i "build-test/**" \
+            "nix build . -L && find $SITE -mindepth 1 -delete && cp -r --no-preserve=mode,timestamps result/. $SITE/"
+        '';
+      };
+
       # NOTE: sets up the json for custom options search
       optionsDoc = pkgs.nixosOptionsDoc {
         options = {
@@ -56,6 +69,7 @@
           pkgs.darkhttpd
           pkgs.watchexec
           ndgPkg
+          siteTest
         ];
       };
       options = optionsDoc.optionsJSON;
@@ -64,7 +78,7 @@
           nativeBuildInputs = [ndgPkg];
         } ''
           mkdir -p site-src
-          
+              
           (
             cd "${main}"
             # NOTE: Finds all markdown files in main 4 levels deep and copies them to site-src
@@ -86,11 +100,13 @@
           # NOTE: generates the site using ndg.toml into html, site-src as the inpurt dr, module options with the above ``nixosOptionsDoc`` pkgs  and outputs to the nix store path that becomes ./result when ``nix build .`` is run.
           ndg --config-file "${self}/ndg.toml" html --input-dir site-src --module-options "${optionsDoc.optionsJSON}/share/doc/nixos/options.json" --output-dir "$out"
         '';
+      inherit siteTest;
     });
   in {
     packages = forAllSystems (system: {
       default = perSystem.${system}.site;
       options = perSystem.${system}.options;
+      siteTest = perSystem.${system}.siteTest;
     });
     devShells = forAllSystems (system: {default = perSystem.${system}.devShell;});
   };
