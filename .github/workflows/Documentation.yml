@@ -3,6 +3,8 @@ name: Deploy Documentation
 on:
   push:
     branches: [main, docs]
+    paths:
+      - '**/*.md'
   workflow_dispatch:
 
 permissions:
