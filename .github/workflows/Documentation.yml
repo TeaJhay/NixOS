@@ -2,11 +2,7 @@ name: Deploy Documentation
 
 on:
   push:
-    branches:
-      - main
-    paths:
-      - 'learning/docs/**'
-      - '.github/workflows/Documentation.yml'
+    branches: [main, docs]
   workflow_dispatch:
 
 permissions:
@@ -20,13 +16,16 @@ concurrency:
 
 jobs:
   deploy:
+    if: github.server_url == 'https://github.com'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04-arm   # or ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - name: Checkout docs branch
+        uses: actions/checkout@v7
+        with:
+          ref: Docs
 
       - name: Install Lix
         uses: canidae-solutions/lix-quick-install-action@v5
@@ -35,8 +34,10 @@ jobs:
             experimental-features = nix-command flakes pipe-operator
 
       - name: Build docs with ndg
-        working-directory: learning/docs
-        run: nix develop -c ndg html
+        run: |
+          nix flake update main
+          nix build . -L
+          cp -r --no-preserve=mode result/. site
 
       - name: Setup GitHub Pages
         uses: actions/configure-pages@v5
@@ -44,7 +45,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: learning/docs/build
+          path: site
 
       - name: Deploy to GitHub Pages
         id: deployment
