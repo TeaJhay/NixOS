@@ -95,11 +95,19 @@ hl.bind(
   { description = "Set random wallpaper" }
 )
 -- toggle decorations and window gap
+-- NOTE: works well! However possibly adjust the impl so the bind is just ``hl.config(gaps_config)`` or something
 local focus_mode = false
-
+local gaps_config = {
+  general = {
+    gaps_in = hl.get_config("general.gaps_in").top,
+    gaps_out = hl.get_config("general.gaps_out").top,
+    border_size = hl.get_config("general.border_size"),
+  },
+}
 hl.bind(mainMod .. " + SHIFT + O", function()
   if focus_mode then
-    hl.dispatch(hl.dsp.reload_config())
+    hl.config(gaps_config)
+    focus_mode = false
     return
   end
   hl.config({
@@ -110,12 +118,12 @@ hl.bind(mainMod .. " + SHIFT + O", function()
     },
   })
   focus_mode = true
-end)
+end, { description = "Toggle window gaps" })
 
 -- Set window to opaque and nodim
 hl.bind(mainMod .. " + CTRL + O", function()
   hl.dispatch(hl.dsp.window.set_prop({
-    prop = "",
+    prop = "opaque",
     value = "toggle",
   }))
 
