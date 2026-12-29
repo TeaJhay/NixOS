@@ -1,0 +1,52 @@
+name: Deploy Documentation
+
+on:
+  push:
+    branches: [main, docs]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    if: github.server_url == 'https://github.com'
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-24.04-arm   # or ubuntu-latest
+    steps:
+      - name: Checkout docs branch
+        uses: actions/checkout@v7
+        with:
+          ref: Docs
+
+      - name: Install Lix
+        uses: canidae-solutions/lix-quick-install-action@v5
+        with:
+          lix_conf: |
+            experimental-features = nix-command flakes pipe-operator
+
+      - name: Build docs with ndg
+        run: |
+          nix flake update main
+          nix build . -L
+          cp -r --no-preserve=mode result/. site
+
+      - name: Setup GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
