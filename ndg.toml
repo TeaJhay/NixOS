@@ -163,6 +163,11 @@ ordering = "custom"
 collapsible = true
 
 [[sidebar.matches]]
+path = "README.md"
+new_title = "Olympnix"
+position = 1
+
+[[sidebar.matches]]
 path = "index.md"
 new_title = "Olympnix"
 position = 1
