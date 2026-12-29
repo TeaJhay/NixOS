@@ -1,0 +1,459 @@
+# NDG Configuration File
+# Optional settings and sections are commented out.
+
+# Input directory containing markdown files.
+input_dir = "docs"
+
+# Output directory for generated documentation.
+output_dir = "build"
+
+# Path to options.json file (optional).
+# module_options = "options.json"
+
+# Path to custom template file.
+# template_path = "templates/custom.html"
+
+# Path to template directory containing all template files.
+# template_dir = "templates"
+
+# Paths to custom stylesheets.
+# stylesheet_paths = ["assets/custom.css"]
+
+# Paths to custom JavaScript files.
+# script_paths = ["assets/custom.js"]
+
+# Directory containing additional assets.
+# assets_dir = "assets"
+
+# Path to manpage URL mappings JSON file.
+# manpage_urls_path = "manpage-urls.json"
+
+# Directory of Tree-sitter query overrides. Requires the `syntastica`
+# build feature; the default Giallo backend does not use this setting.
+# syntax_queries_path = "queries"
+
+# Title for the documentation.
+title = "ndg documentation"
+
+# Number of threads to use for parallel processing.
+# jobs = 4
+
+# Whether to generate anchors for headings.
+generate_anchors = true
+
+# Whether to drop `.html` from links.
+# 
+# If set, `dir/page.md` gives links like `dir/page/`.
+# Generated pages (`options`, `search`, `lib`) also drop `.html`.
+pretty_urls = false
+
+# Check links to local pages, anchors, and assets.
+# 
+# Defaults to `off`; set to `warn` to report issues or `error` to fail
+# the build when issues are found.
+link_validation = "off"
+
+# Rebuild the local HTML preview when inputs change.
+watch = false
+
+# Text to be inserted in the footer.
+footer_text = "Generated with ndg"
+
+# Whether to enable syntax highlighting for code blocks.
+highlight_code = true
+
+# GitHub revision for linking to source files.
+revision = "local"
+
+# How to handle hard tabs in code blocks.
+tab_style = "none"
+
+# Nix files or directories to extract nixdoc comments from.
+# 
+# Each entry may be a `.nix` file or a directory. Directories are scanned
+# recursively for `.nix` files. Entries with nixdoc comments (`/** ... */`)
+# are extracted and rendered as a library reference page (`lib.html`).
+# nixdoc_inputs = ["lib"]
+
+# User-defined variables available in all Tera templates.
+# 
+# Variables defined here are injected into every template context and can
+# be referenced as `{{ key }}`. Built-in variables (e.g. `site_title`,
+# `content`) always take precedence and cannot be overridden.
+# 
+# # Example
+# 
+# ```toml
+# # ndg.toml
+# [vars]
+# project_version = "1.2.3"
+# repo_url = "https://github.com/org/repo"
+# ```
+# 
+# In templates: `{{ project_version }}`, `{{ repo_url }}`
+vars = {}
+
+# Options for copying custom assets.
+# [assets]
+
+# Follow symbolic links when copying assets
+# 
+# When enabled, symlinks are followed. When disabled, symlinks are skipped.
+# follow_symlinks = false
+
+# Maximum directory depth to traverse
+# 
+# Limits how deep the walker will descend into subdirectories.
+# Use `None` for unlimited depth.
+# max_depth = 0
+
+# Skip hidden files and directories
+# 
+# When enabled, files and directories starting with '.' are skipped.
+# skip_hidden = true
+
+# Search configuration
+# [search]
+
+# Whether search functionality is enabled
+# enable = true
+
+# Maximum heading level to index (1-6)
+# 
+# Controls which heading levels are included in the search index:
+# - 1: Only H1 headings
+# - 3: H1, H2, H3 headings (default)
+# - 6: All headings H1-H6
+# max_heading_level = 3
+
+# Minimum word length for indexing
+# 
+# Words shorter than this length will be excluded from the search index.
+# Default is 2, meaning single-character words are ignored.
+# min_word_length = 2
+
+# List of stopwords to exclude from indexing
+# 
+# Common words that should be ignored during indexing.
+# Empty by default - users can add their own stopwords.
+# stopwords = []
+
+# Score multiplier for title matches
+# 
+# If not set, falls back to `boost` value. Default is 100.0 for fuzzy
+# matches and 20.0 for exact matches.
+# boost_title = 0.0
+
+# Score multiplier for content matches
+# 
+# If not set, falls back to `boost` value. Default is 30.0 for fuzzy
+# matches and 2.0 for partial matches.
+# boost_content = 0.0
+
+# Score multiplier for anchor/heading matches
+# 
+# If not set, falls back to `boost` value. This affects matching section
+# headings.
+# boost_anchor = 0.0
+
+# Global score multiplier
+# 
+# Sets all boost values at once. Individual boost_* settings override
+# this for their respective categories.
+# boost = 0.0
+
+# Markdown rendering configuration.
+# [markdown]
+
+# Additional Comrak Markdown extensions to enable.
+# extensions = []
+
+# Meta tag configuration (`OpenGraph` and additional tags).
+# [meta]
+
+# `OpenGraph` tags (e.g., `{"og:title": "...", "og:image": "..."}`)
+# opengraph = {}
+
+# Additional meta tags (e.g., `{"description": "...", "keywords": "..."}`)
+# tags = {}
+
+# Favicon entries. Each entry produces one `<link>` tag in the HTML head.
+# [[meta.favicon]]
+
+# Path to the favicon file on disk. The file is copied to the root of the
+# output directory.
+# href = "favicon.png"
+
+# Destination filename in the output root. Defaults to the filename portion
+# of `href`. Use this when `href` is a path with unwanted components (e.g.
+# a Nix store path).
+# dest = ""
+
+# The `rel` attribute value. Defaults to `"icon"` when omitted.
+# rel = "icon"
+
+# The `type` attribute (MIME type), e.g. `"image/png"`, `"image/x-icon"`.
+# type = ""
+
+# The `sizes` attribute, e.g. `"16x16"`, `"32x32"`, `"any"`.
+# sizes = ""
+
+# Sidebar configuration.
+# [sidebar]
+
+# Whether to number sidebar items.
+# numbered = false
+
+# Whether to include special files in numbering.
+# Only has effect when `numbered` is `true`.
+# number_special_files = false
+
+# Ordering algorithm for sidebar items.
+# ordering = "alphabetical"
+
+# Whether to group sidebar items by their parent directory.
+# 
+# When enabled, pages that share a parent directory are grouped under a
+# collapsible heading named after that directory. Pages at the root of
+# `input_dir` are never grouped.
+# group_by_dir = false
+
+# Whether to show item count badges on directory groups in the sidebar.
+# 
+# Only has effect when `group_by_dir` is `true`. Defaults to `true`.
+# show_group_counts = false
+
+# Whether pages with sub-chapters fold in the sidebar.
+# 
+# When enabled, a page that has children through `parent` matches is a
+# `<details>` element. Only the chain from the root to the current page is
+# open, and the link of the current page has the class `active`. Has no
+# effect when `group_by_dir` is `true`.
+# collapsible = false
+
+# Pattern-based matching rules for sidebar items.
+# [[sidebar.matches]]
+
+# Override title with this value.
+# new_title = ""
+
+# Custom integer position among siblings in the sidebar.
+# position = 0
+
+# Parent Markdown source path relative to `input_dir`, not an output URL
+# or title. When omitted, the matched page remains a root sidebar item.
+# parent = "getting-started.md"
+
+# Path matching criteria.
+# [sidebar.matches.path]
+
+# Exact path match.
+# exact = "getting-started.md"
+
+# Regex pattern for path matching.
+# regex = '^guides/.*\.md$'
+
+# Title matching criteria.
+# [sidebar.matches.title]
+
+# Exact title match.
+# exact = "Release Notes"
+
+# Regex pattern for title matching.
+# regex = "^Tutorial:.*"
+
+# Per-page table of contents configuration.
+# [sidebar.toc]
+
+# Heading titles to exclude from tables of contents.
+# [[sidebar.toc.exclude]]
+
+# Exact title match.
+# exact = "Release Notes"
+
+# Regex pattern for title matching.
+# regex = "^Tutorial:.*"
+
+# Options sidebar configuration.
+# [sidebar.options]
+
+# Depth of parent categories in options TOC.
+# depth = 2
+
+# Render option children as recursive nested groups.
+# nested = false
+
+# Maximum nested child depth below each parent category, or 0 for
+# unlimited.
+# nested_depth = 0
+
+# When nested, render one-child categories as dropdowns instead of direct
+# links.
+# collapse_singletons = false
+
+# Ordering algorithm for options.
+# ordering = "alphabetical"
+
+# Pattern-based matching rules for options.
+# [[sidebar.options.matches]]
+
+# Override display name with this value.
+# new_name = ""
+
+# Custom grouping depth for this option.
+# depth = 2
+
+# Custom position in sidebar.
+# position = 0
+
+# Hide this option from the TOC.
+# hidden = false
+
+# Option name matching criteria.
+# [sidebar.options.matches.name]
+
+# Exact option name match.
+# exact = "programs.git"
+
+# Regex pattern for option name matching.
+# regex = '^services\..*'
+
+# Postprocessing configuration for HTML/CSS/JS minification
+# [postprocess]
+
+# Whether to minify HTML output
+# minify_html = false
+
+# Whether to minify CSS output
+# minify_css = false
+
+# Whether to minify JavaScript output
+# minify_js = false
+
+# Options specific to HTML minification
+# [postprocess.html]
+
+# Remove HTML comments
+# 
+# When enabled, removes all HTML comments from the output.
+# remove_comments = true
+
+# Options specific to CSS minification
+# [postprocess.css]
+
+# Enable minification
+# 
+# When enabled, applies CSS minification including whitespace removal,
+# shorthand properties, and other optimizations.
+# minify = true
+
+# Project root for resolving relative paths
+# 
+# Used to resolve relative imports and URL references in CSS.
+# If `None`, paths are resolved relative to the CSS file location.
+# project_root = ""
+
+# Options specific to JavaScript minification
+# [postprocess.js]
+
+# Enable compression optimizations
+# 
+# When enabled, applies transformations like dead code elimination,
+# constant folding, and expression simplification.
+# compress = true
+
+# Enable name mangling
+# 
+# When enabled, shortens variable and function names to reduce file size.
+# mangle = true
+
+# Anchor configuration for option IDs and compatibility.
+# [anchor]
+
+# legacy_option_id_format = false
+
+# compatibility_anchors = false
+
+# How to handle duplicate heading anchor IDs within a single page.
+# on_duplicate = "error"
+
+# Global module options configuration.
+# [options]
+
+# Optional filtering configuration for module options.
+# [options.filter]
+
+# Include only options whose names start with this prefix.
+# prefix = ""
+
+# Include only options whose type contains this text, case-insensitively.
+# type = ""
+
+# Include only options whose names or descriptions contain this text.
+# search = ""
+
+# Include only options that define a default value.
+# has_default = false
+
+# Include only options that have a non-empty description.
+# has_description = false
+
+# Whether internal/hidden options should be included.
+# include_internal = true
+
+# Optional multi-page rendering configuration for module options.
+# [options.pages]
+
+# Whether multi-page option documentation is enabled.
+# enabled = false
+
+# Default option-name component depth used as the owning page prefix.
+# depth = 1
+
+# Output directory for generated option group pages.
+# root = "options"
+
+# Pattern-based matching rules for deep or custom option page groups.
+# [[options.pages.matches]]
+
+# Custom page prefix depth for matching options.
+# depth = 1
+
+# Override display title for the generated page group.
+# title = ""
+
+# Custom page position in the options index.
+# position = 0
+
+# Option name matching criteria.
+# [options.pages.matches.name]
+
+# Exact option name match.
+# exact = "programs.git"
+
+# Regex pattern for option name matching.
+# regex = '^services\..*'
+
+# Index page configuration.
+# 
+# Controls how the site homepage (`index.html`) is generated, including
+# whether to use `README.md` as the homepage and whether to generate a
+# fallback index when no index file is provided.
+# [index]
+
+# Whether to use `README.md` as the homepage when `index.md` is not
+# present.
+# 
+# When enabled, if the input directory contains a `README.md` but no
+# `index.md`, the README will be rendered as `index.html` (the site
+# homepage) instead of `README.html`.
+# use_readme = false
+
+# Whether to generate a fallback `index.html` when no index file is
+# provided.
+# 
+# When enabled (the default), NDG will create a fallback index page listing
+# all available documentation pages if no `index.md` or `README.md` (when
+# `use_readme` is enabled) is present.
+# generate_fallback = true
+
