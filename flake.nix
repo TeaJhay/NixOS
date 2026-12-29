@@ -1,7 +1,7 @@
 {
   inputs = {
     main.url = "github:TeaJhay/Olympnix/main";
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nixpkgs.url = "github:NixOS/nixpkgs/master";
     ndg.url = "github:feel-co/ndg";
     ndg.inputs.nixpkgs.follows = "nixpkgs";
   };
@@ -12,71 +12,83 @@
     nixpkgs,
     ndg,
   }: let
-    system = "x86_64-linux";
-    pkgs = nixpkgs.legacyPackages.${system};
     inherit (nixpkgs) lib;
-    ndgPkg = ndg.packages.${system}.default.overrideAttrs (old: {
-      nativeBuildInputs = (old.nativeBuildInputs or []) ++ [pkgs.pkg-config];
-      buildInputs = (old.buildInputs or []) ++ [pkgs.zstd];
-    });
+    forAllSystems = lib.genAttrs ["x86_64-linux" "aarch64-linux"];
+    perSystem = forAllSystems (system: let
+      pkgs = nixpkgs.legacyPackages.${system};
+      eval = builtins.head (builtins.attrValues main.nixosConfigurations);
+      # NOTE: ndg can't find zstd or pkg-config in the sandbox, so this adds them
+      ndgPkg = ndg.packages.${system}.default.overrideAttrs (old: {
+        nativeBuildInputs = (old.nativeBuildInputs or []) ++ [pkgs.pkg-config];
+        buildInputs = (old.buildInputs or []) ++ [pkgs.zstd];
+        doCheck = false;
+        postFixup =
+          (old.postFixup or "")
+          + ''
+            patchelf --add-rpath ${lib.makeLibraryPath [pkgs.zstd]} $out/bin/ndg
+          '';
+      });
 
-    eval = builtins.head (builtins.attrValues main.nixosConfigurations);
-
-    optionsDoc = pkgs.nixosOptionsDoc {
-      options = {
-        inherit (eval.options) sys;
-        inherit (eval.options) homelab;
-      };
-      transformOptions = opt:
-        opt
-        // {
-          declarations =
-            map (
-              decl: let
-                relPath = lib.removePrefix "${main}/" (toString decl);
-              in {
-                url = "https://github.com{relPath}";
-                name = relPath;
-              }
-            )
-            opt.declarations;
+      # NOTE: sets up the json for custom options search
+      optionsDoc = pkgs.nixosOptionsDoc {
+        options = {
+          inherit (eval.options) sys;
+          inherit (eval.options) homelab;
         };
-    };
+        transformOptions = opt:
+          opt
+          // {
+            declarations =
+              map (
+                decl: let
+                  relPath = lib.removePrefix "${main}/" (toString decl);
+                in {
+                  url = "https://github.com/TeaJhay/Olympnix/blob/main/${relPath}";
+                  name = relPath;
+                }
+              )
+              opt.declarations;
+          };
+      };
+    in {
+      devShell = pkgs.mkShell {
+        packages = [
+          pkgs.darkhttpd
+          pkgs.watchexec
+          ndgPkg
+        ];
+      };
+
+      site =
+        pkgs.runCommand "ndg-site" {
+          nativeBuildInputs = [ndgPkg];
+        } ''
+          mkdir -p site-src
+                  
+          (
+            cd "${main}"
+            # NOTE: Finds all markdown files in main 4 levels deep and copies them to site-src
+            find . -maxdepth 4 -name '*.md' -exec cp --no-preserve=mode --parents -t "$OLDPWD/site-src" {} +
+          )
+          # NOTE: Copies all markdown files from the root of docs branch to site-src
+          cp --no-preserve=mode "${self}"/*.md site-src/ 2>/dev/null || true
+          # NOTE: Makes site-src wriable
+          chmod -R +w site-src
+
+          # NOTE: Removes the mains readme if index.md is supplied, else if it's just readme, it moves it to index.md for ndg. (might be better using ndg options for this)
+          if [ -f site-src/index.md ]; then
+            rm -f site-src/README.md
+          elif [ -f site-src/README.md ]; then
+            mv site-src/README.md site-src/index.md
+          fi
+          # NOTE: copies assets from docs branch so custom.css and custom.js can be used + extra
+          cp -r --no-preserve=mode "${self}/assets" .
+          # NOTE: generates the site using ndg.toml into html, site-src as the inpurt dr, module options with the above ``nixosOptionsDoc`` pkgs  and outputs to the nix store path that becomes ./result when ``nix build .`` is run.
+          ndg --config-file "${self}/ndg.toml" html --input-dir site-src --module-options "${optionsDoc.optionsJSON}/share/doc/nixos/options.json" --output-dir "$out"
+        '';
+    });
   in {
-    packages.${system}.default =
-      pkgs.runCommand "ndg-site" {
-        nativeBuildInputs = [ndgPkg];
-      } ''
-        mkdir -p site-src
-
-        (
-          cd "${main}"
-          find . -maxdepth 4 -name '*.md' -exec cp --no-preserve=mode --parents -t "$OLDPWD/site-src" {} +
-        )
-
-        # Copy all *.md files from the root of your docs branch (unquoted glob so *.md expands)
-        cp --no-preserve=mode "${self}"/*.md site-src/ 2>/dev/null || true
-
-        # Also copy from ./docs/ if you ever add a docs/ subfolder later
-        if [ -d "${self}/docs" ]; then
-          cp --no-preserve=mode -r "${self}/docs/." site-src/
-        fi
-        chmod -R +w site-src
-
-           
-             
-        # Remove main's root README.md if docs provides a custom index.md (otherwise promote it)
-        if [ -f site-src/index.md ]; then
-          rm -f site-src/README.md
-        elif [ -f site-src/README.md ]; then
-          mv site-src/README.md site-src/index.md
-        fi
-
-
-        ndg --config-file "${self}/ndg.toml" html \
-          --input-dir site-src \
-          --module-options "${optionsDoc.optionsJSON}/share/doc/nixos/options.json" \
-          --output-dir "$out"
-      '';
+    packages = forAllSystems (system: {default = perSystem.${system}.site;});
+    devShells = forAllSystems (system: {default = perSystem.${system}.devShell;});
   };
 }

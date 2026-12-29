@@ -10,27 +10,21 @@ output_dir = "build"
 # module_options = "options.json"
 
 # Title for the documentation
-title = "NixOS Hell."
+title = "NixOS Hel."
 
 # Footer text for the documentation
 footer_text = "built with ndg"
 
-# Number of threads to use for parallel processing (defaults to number of CPU cores)
-# jobs = 4
 
 # Template customization
 # Path to custom template file
 # template_path = "templates/custom.html"
-
 # Path to template directory containing all template files
 # template_dir = "templates"
-
+assets_dir = "assets"
 # Path to custom stylesheet
-# stylesheet_path = "assets/custom.css"
-
-# Paths to custom JavaScript files
-# script_paths = ["assets/custom.js", "assets/search.js"]
-
+stylesheet_paths = ["assets/custom.css"]
+script_paths = ["assets/custom.js"]
 # Directory containing additional assets
 # Path to manpage URL mappings JSON file
 # manpage_urls_path = "manpage-urls.json"
@@ -60,11 +54,14 @@ revision = "main"
 # generate_fallback = true
 
 # OpenGraph tags to inject into the HTML head (example: { og:title = "My Project", og:image = "..." })
-# opengraph = { og:title = "My Project", og:image = "https://example.com/image.png" }
 
 # Additional meta tags to inject into the HTML head (example: { description = "Docs", keywords = "nix,docs" })
 # meta_tags = { description = "Documentation for My Project", keywords = "nix,docs,example" }
 
+# meta configuration NOTE: fuck you making me read rust to find this
+[meta]
+opengraph = { "og:title" = "Olympnix", "og:description" = "Monorepo that touches the heavens", "og:url" = "https://nix.doesntcompute.site/", "og:type" = "website" }
+favicon = [ { href = "assets/nix.svg", type = "image/svg+xml" } ]
 # Search configuration
 [search]
 # Whether to generate a search index
@@ -177,3 +174,7 @@ position = 10
 [[sidebar.matches]]
 path.regex = "^hosts/containers/.+/.*\\.md$"
 parent = "hosts/containers/README.md"
+
+[[sidebar.matches]]
+path.regex = "^hosts/.+/.*\\.md$"
+position = 5

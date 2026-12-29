@@ -1,13 +1,14 @@
+document.title = document.title.replace("NixOS Hel.", "Olympnix");
 document.addEventListener("DOMContentLoaded", () => {
   const links = [
     {
-      label: "GitHub repository",
-      href: "https://github.com/teajhay/nixos",
-      svg: `<svg viewBox="0 0 16 16" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>`,
+      label: "Forgejo repository",
+      href: "https://git.doesntcompute.site/TeaJhay/Olympnix",
+      svg: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="38.5 0.5 135 211"><style>.st3{fill:none;stroke:#d40000;stroke-width:15}</style><g transform="translate(6 6)"><path d="M58 168V70c0-27.6 22.4-50 50-50h20" style="fill:none;stroke:#f60;stroke-width:25"/><path d="M58 168v-30c0-27.6 22.4-50 50-50h20" style="fill:none;stroke:#d40000;stroke-width:25"/><circle cx="142" cy="20" r="18" style="fill:none;stroke:#f60;stroke-width:15"/><circle cx="142" cy="88" r="18" class="st3"/><circle cx="58" cy="180" r="18" class="st3"/></g></svg>`,
     },
     {
       label: "Matrix chat",
-      href: "https://matrix.to/#/@teajhay:mozilla.org",
+      href: "https://matrix.to/#/@teajhay:doesntcompute.site",
       // Paste any SVG here (e.g. from simple-icons.org or lucide.dev)
       src: "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/matrix-light.svg",
     },
@@ -20,16 +21,18 @@ document.addEventListener("DOMContentLoaded", () => {
   ];
 
   const wrap = document.createElement("div");
-  wrap.style.cssText = "display:inline-flex;align-items:center;gap:.75rem;margin-left:.75rem";
+  wrap.style.cssText =
+    "display:inline-flex;align-items:center;gap:.75rem;margin-left:.75rem";
 
-  for (const { label, href, svg, src} of links) {
+  for (const { label, href, svg, src } of links) {
     const a = document.createElement("a");
     a.href = href;
     a.target = "_blank";
     a.rel = "noopener";
     a.setAttribute("aria-label", label);
     a.title = label;
-    a.style.cssText = "display:inline-flex;color:inherit;opacity:.8;line-height:0";
+    a.style.cssText =
+      "display:inline-flex;color:inherit;opacity:.8;line-height:0";
     a.onmouseenter = () => (a.style.opacity = 1);
     a.onmouseleave = () => (a.style.opacity = 0.8);
     if (src) {
@@ -40,15 +43,16 @@ document.addEventListener("DOMContentLoaded", () => {
       img.height = 24;
       a.appendChild(img);
     } else {
-        a.innerHTML = svg;
+      a.innerHTML = svg;
     }
     wrap.appendChild(a);
   }
 
   const search = document.querySelector(
-    'input[type="search"], input[id*="search" i], input[class*="search" i]'
+    'input[type="search"], input[id*="search" i], input[class*="search" i]',
   );
-  const container = search && (search.closest('[class*="search" i]') || search.parentElement);
+  const container =
+    search && (search.closest('[class*="search" i]') || search.parentElement);
 
   if (container) {
     container.parentElement.style.display = "flex";
