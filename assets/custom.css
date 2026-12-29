@@ -3,6 +3,7 @@
   --bg-color: #050505;
   --bg2-color: #0a0a0a;
   --border-hover-color: #ffffff;
+  --sidebar-active: var(--bg-color);
   --code-bg: var(--bg-color);
   --footer-bg: var(--bg-color);
   --header-bg: var(--bg-color);
@@ -61,7 +62,7 @@
   --header-bg: var(--bg-color);
   --sidebar-bg: var(--bg2-color);
   --bg-surface: var(--bg2-color);
-  --sidebar-hover: #151515;
+  --sidebar-hover: #bbbdc4;
   --link-color: #1e66f5;
   --link-hover-color: #40a02b;
 

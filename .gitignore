@@ -1,2 +1,4 @@
-result*
-build*
+/assets/result
+/assets/result/
+**/result
+**/result/
