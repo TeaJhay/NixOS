@@ -137,14 +137,17 @@ document.addEventListener("DOMContentLoaded", async () => {
           "text/html",
         );
         const data = doc.getElementById("post-data");
-        return (
-          data && {
-            url,
-            title: data.dataset.title || doc.title,
-            date: data.dataset.date || "",
-            tags: [...data.querySelectorAll("span")].map((s) => s.textContent),
-          }
-        );
+        return {
+          url,
+          title:
+            data?.dataset.title ||
+            doc.querySelector("main h1")?.textContent ||
+            doc.title,
+          date: data?.dataset.date || "",
+          tags: data
+            ? [...data.querySelectorAll("span")].map((s) => s.textContent)
+            : [],
+        };
       }),
     )
   )
