@@ -1,6 +1,5 @@
 {lib, ...}: let
-  inherit (lib) mapAttrsToList optionalAttrs;
-in {
+  inherit (lib.attrsets) mapAttrsToList optionalAttrs;
   toList = mapAttrsToList (name: value: value // {inherit name;});
 
   flakeProject = {
@@ -11,11 +10,14 @@ in {
   }: {
     inherit description;
     repository_url = url;
-    jobsets = mapAttrsToList (name: nix_expression:
-      {
-        inherit name nix_expression;
-      }
-      // optionalAttrs (systems != null) {inherit systems;})
-    expressions;
+    jobsets =
+      mapAttrsToList (name: nix_expression:
+        {
+          inherit name nix_expression;
+        }
+        // optionalAttrs (systems != null) {inherit systems;})
+      expressions;
   };
+in {
+  inherit flakeProject toList;
 }
