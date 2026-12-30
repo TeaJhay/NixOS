@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<title>{{ page.title }}</title>
+		<link rel="stylesheet" href="{{ stylesheet_path }}">
+		<script defer src="{{ main_js_path }}"></script>
+	</head>
+	<body>
+		<div class="container">
+			<header>
+				<div class="header-left">
+					<h1 class="site-title">
+						<a href="{{ index_path }}">{{ site_title }}</a>
+					</h1>
+					{{ navbar_html|safe }}
+				</div>
+				{% if generate_search %}
+				<div class="search-container js-only">
+					<input type="text" id="search-input" placeholder="Search..." aria-label="Search" autocomplete="off">
+					<div id="search-results" class="search-results"></div>
+				</div>
+				{% endif %}
+				<button type="button" class="theme-toggle js-only" data-theme-toggle aria-label="Switch the theme" title="Switch the theme">
+					<svg class="theme-icon-moon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20">
+						<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"></path>
+					</svg>
+					<svg class="theme-icon-sun" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20">
+						<circle cx="12" cy="12" r="4"></circle>
+						<path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"></path>
+					</svg>
+				</button>
+			</header>
+			<div class="layout">
+				<main class="content">
+					<article class="blog-post">
+						<header class="post-header">
+							<h1>{{ page.title }}</h1>
+							<p class="post-meta">
+								<a id="source-link" data-index="{{ index_path | safe }}" href="https://git.doesntcompute.site/TeaJhay/Olympnix/src/branch/main/docs/">
+									{% if page.extra.date %}Published on {{ page.extra.date }}{% endif %}
+								</a>
+							</p>
+						</header>
+						{{ content | safe }}
+					</article>
+				</main>
+			</div>
+			{{ footer_html|safe }}
+		</div>
+		{{ custom_scripts|safe }}
+	</body>
+</html>

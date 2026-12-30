@@ -78,7 +78,7 @@
           nativeBuildInputs = [ndgPkg];
         } ''
           mkdir -p site-src
-            
+              
           (
             cd "${main}"
             # NOTE: Finds all markdown files in main 4 levels deep and copies them to site-src
@@ -86,9 +86,9 @@
           )
           # NOTE: Copies all markdown files from the root of docs branch to site-src
           cp --no-preserve=mode "${self}"/*.md site-src/ 2>/dev/null || true
+          cp -r --no-preserve=mode "${self}/blog" site-src/
           # NOTE: Makes site-src wriable
           chmod -R +w site-src
-
           # NOTE: Removes the mains readme if index.md is supplied, else if it's just readme, it moves it to index.md for ndg. (might be better using ndg options for this)
           if [ -f site-src/index.md ]; then
             rm -f site-src/README.md

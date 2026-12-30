@@ -66,4 +66,35 @@ document.addEventListener("DOMContentLoaded", () => {
     wrap.style.cssText += ";position:fixed;top:.75rem;right:1rem;z-index:1000";
     document.body.appendChild(wrap);
   }
+
+  (() => {
+    const link = document.getElementById("source-link");
+    const root = new URL(".", new URL(link.dataset.index, location.href))
+      .pathname;
+    let page = location.pathname.slice(root.length);
+    if (page === "" || page.endsWith("/")) page += "index.html";
+
+    const repo = "TeaJhay/Olympnix";
+    const host = "https://git.doesntcompute.site";
+    const path = "docs/" + page.replace(/(\.html)?$/, ".md");
+
+    // fallback: the file's history
+    link.href = `${host}/${repo}/commits/branch/main/${path}`;
+
+    const api =
+      `${host}/api/v1/repos/${repo}/commits?sha=main&limit=50` +
+      `&stat=false&files=false&verification=false&path=${path}`;
+
+    (async () => {
+      let oldest;
+      for (let n = 1; ; n++) {
+        const r = await fetch(`${api}&page=${n}`);
+        if (!r.ok) return;
+        const commits = await r.json();
+        if (!commits.length) break;
+        oldest = commits[commits.length - 1];
+      }
+      if (oldest) link.href = oldest.html_url;
+    })().catch(() => {});
+  })();
 });

@@ -160,3 +160,6 @@
   align-content: center;
   display: block; /* Prevents baseline alignment gaps */
 }
+.content > h1#blog-posts {
+  text-align: center;
+}
