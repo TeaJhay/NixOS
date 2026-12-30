@@ -23,5 +23,3 @@ login method.
 - **Caddy:** handles HTTPS
 
 ## Notes
-
-- <something that tripped you up, and how you fixed it>
