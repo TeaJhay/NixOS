@@ -120,9 +120,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       [...document.querySelectorAll("a[href]")]
         .map((a) => a.href.split("#")[0])
         .filter(
-          (u) =>
-            u.startsWith(root.href + "blog/posts/") &&
-            !u.endsWith("/index.html"),
+          (u) => u.startsWith(root.href + "blog/") && !u.endsWith("/*.html"),
         ),
     ),
   ];

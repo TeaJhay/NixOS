@@ -163,31 +163,27 @@ ordering = "custom"
 collapsible = true
 
 [[sidebar.matches]]
-path = "README.md"
-new_title = "Olympnix"
-position = 1
-
-[[sidebar.matches]]
 path = "index.md"
 new_title = "Olympnix"
 position = 1
 
 [[sidebar.matches]]
-path = "hosts/containers/README.md"
-position = 10
+path = "containers.md"
+position = 2
 
 [[sidebar.matches]]
-path.regex = "^hosts/containers/.+/.*\\.md$"
-parent = "hosts/containers/README.md"
+path.regex = "^containers/[^/]+\\.md$"
+parent = "containers.md"
 
 [[sidebar.matches]]
-path.regex = "^hosts/.+/.*\\.md$"
-position = 5
+path = "blog.md"
+position = 4
 
 [[sidebar.matches]]
-path = "blog/index.md"
-position = 20
+path.regex = "^blog/.+\\.md$"
+parent = "blog.md"
 
+# Keep last: catches all other top-level pages
 [[sidebar.matches]]
-path.regex = "^blog/posts/.+\\.md$"
-parent = "blog/index.md"
+path.regex = "^[^/]+\\.md$"
+position = 3
