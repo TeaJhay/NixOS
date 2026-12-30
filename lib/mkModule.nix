@@ -1,5 +1,8 @@
 {lib, ...}: let
-  inherit (lib) mkEnableOption mkOption optional setAttrByPath splitString;
+  inherit (lib) mkEnableOption mkOption;
+  inherit (lib.lists) optional;
+  inherit (lib.attrsets) setAttrByPath;
+  inherit (lib.strings) splitString;
   inherit (lib.types) submodule;
 
   mkModule = {

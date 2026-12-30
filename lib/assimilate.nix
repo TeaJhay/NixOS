@@ -1,17 +1,14 @@
-{lib, ...}:
-lib.extend (
-  final: _prev: {
-    assimilate = d:
-      builtins.readDir d
-      |> builtins.mapAttrs (name: type:
-        if (lib.hasPrefix "_" name)
-        then []
-        else if type == "directory"
-        then final.assimilate (d + "/${name}")
-        else if (lib.hasSuffix ".nix" name)
-        then [(d + "/${name}")]
-        else [])
-      |> builtins.attrValues
-      |> builtins.concatLists;
-  }
-)
+{lib, ...}: let
+  assimilate = d:
+    builtins.readDir d
+    |> builtins.mapAttrs (name: type:
+      if lib.hasPrefix "_" name
+      then []
+      else if type == "directory"
+      then assimilate (d + "/${name}")
+      else lib.optionals (lib.hasSuffix ".nix" name) [(d + "/${name}")])
+    |> builtins.attrValues
+    |> builtins.concatLists;
+in {
+  inherit assimilate;
+}
