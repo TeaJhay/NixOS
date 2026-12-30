@@ -61,7 +61,7 @@ revision = "main"
 # meta configuration NOTE: fuck you making me read rust to find this
 [meta]
 opengraph = { "og:title" = "Olympnix", "og:description" = "Monorepo that touches the heavens", "og:url" = "https://nix.doesntcompute.site/", "og:type" = "website" }
-favicon = [ { href = "/assets/nix.svg", type = "image/svg+xml" } ]
+favicon = [ { href = "assets/nix.svg", type = "image/svg+xml" } ]
 # Search configuration
 [search]
 # Whether to generate a search index
