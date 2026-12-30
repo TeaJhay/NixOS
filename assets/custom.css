@@ -163,3 +163,22 @@
 .content > h1#blog-posts {
   text-align: center;
 }
+.post-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.post-card {
+  border: 1px solid #8886;
+  border-radius: 8px;
+  padding: 1rem;
+}
+.post-card h3 {
+  margin-top: 0;
+}
+
+@media (max-width: 700px) {
+  .post-grid {
+    grid-template-columns: 1fr;
+  }
+}

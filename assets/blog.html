@@ -56,7 +56,11 @@
 					</details>
 				</nav>
 				<main class="content">
+					<!-- INDEX section -->
 					{{ content|safe }}
+					<!-- BLOG section -->
+					<div id="posts" class="post-grid" data-index="{{ index_path | safe }}"></div>
+					<!-- NAV section -->
 					{% if prev_page or next_page %}
 					<nav class="page-nav" aria-label="Previous and next pages">
 						{% if prev_page %}

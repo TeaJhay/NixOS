@@ -1,7 +1,6 @@
 +++
 title = "Getting Started with NDG"
 description = "How to set up a static site and blog with NDG."
-author = "Your Name"
 template = "blogPost"
 toc = false
 

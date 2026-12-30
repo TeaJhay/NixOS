@@ -183,3 +183,11 @@ parent = "hosts/containers/README.md"
 [[sidebar.matches]]
 path.regex = "^hosts/.+/.*\\.md$"
 position = 5
+
+[[sidebar.matches]]
+path = "blog/index.md"
+position = 20
+
+[[sidebar.matches]]
+path.regex = "^blog/posts/.+\\.md$"
+parent = "blog/index.md"

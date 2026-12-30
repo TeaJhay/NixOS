@@ -69,6 +69,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   (() => {
     const link = document.getElementById("source-link");
+    if (!link) return; // not a blog post
     const root = new URL(".", new URL(link.dataset.index, location.href))
       .pathname;
     let page = location.pathname.slice(root.length);
@@ -76,13 +77,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const repo = "TeaJhay/Olympnix";
     const host = "https://git.doesntcompute.site";
-    const path = "docs/" + page.replace(/(\.html)?$/, ".md");
+    const path = page.replace(/(\.html)?$/, ".md");
 
     // fallback: the file's history
-    link.href = `${host}/${repo}/commits/branch/main/${path}`;
+    link.href = `${host}/${repo}/commits/branch/Docs/${path}`;
 
     const api =
-      `${host}/api/v1/repos/${repo}/commits?sha=main&limit=50` +
+      `${host}/api/v1/repos/${repo}/commits?sha=Docs&limit=50` +
       `&stat=false&files=false&verification=false&path=${path}`;
 
     (async () => {
@@ -94,7 +95,87 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!commits.length) break;
         oldest = commits[commits.length - 1];
       }
-      if (oldest) link.href = oldest.html_url;
+      if (oldest)
+        link.href = `${host}/${repo}/src/commit/${oldest.sha}/${path}`;
     })().catch(() => {});
   })();
+});
+document.addEventListener("DOMContentLoaded", async () => {
+  const grid = document.getElementById("posts");
+  if (!grid) return;
+  const root = new URL(".", new URL(grid.dataset.index, location.href));
+  const host = "https://git.doesntcompute.site";
+  const repo = "TeaJhay/Olympnix";
+  const branch = "Docs";
+
+  const add = (parent, tag, text, cls) => {
+    const el = parent.appendChild(document.createElement(tag));
+    if (text) el.textContent = text;
+    if (cls) el.className = cls;
+    return el;
+  };
+
+  const urls = [
+    ...new Set(
+      [...document.querySelectorAll("a[href]")]
+        .map((a) => a.href.split("#")[0])
+        .filter(
+          (u) =>
+            u.startsWith(root.href + "blog/posts/") &&
+            !u.endsWith("/index.html"),
+        ),
+    ),
+  ];
+
+  const posts = (
+    await Promise.all(
+      urls.map(async (url) => {
+        const r = await fetch(url);
+        if (!r.ok) return null;
+        const doc = new DOMParser().parseFromString(
+          await r.text(),
+          "text/html",
+        );
+        const data = doc.getElementById("post-data");
+        return (
+          data && {
+            url,
+            title: data.dataset.title || doc.title,
+            date: data.dataset.date || "",
+            tags: [...data.querySelectorAll("span")].map((s) => s.textContent),
+          }
+        );
+      }),
+    )
+  )
+    .filter(Boolean)
+    .sort((a, b) => b.date.localeCompare(a.date));
+
+  for (const post of posts) {
+    const card = add(grid, "article", "", "post-card");
+    add(add(card, "h3"), "a", post.title).href = post.url;
+    if (post.date) add(card, "p", post.date);
+    const tags = add(card, "ul", "", "post-tags");
+    post.tags.forEach((t) => add(tags, "li", "#" + t));
+
+    const path = post.url.slice(root.href.length).replace(/(\.html)?$/, ".md");
+    const source = add(card, "a", "Source");
+    source.href = `${host}/${repo}/commits/branch/${branch}/${path}`;
+
+    (async () => {
+      let oldest;
+      for (let n = 1; ; n++) {
+        const r = await fetch(
+          `${host}/api/v1/repos/${repo}/commits?sha=${branch}` +
+            `&path=${path}&limit=50&page=${n}&stat=false&files=false&verification=false`,
+        );
+        if (!r.ok) return;
+        const commits = await r.json();
+        if (!commits.length) break;
+        oldest = commits[commits.length - 1];
+      }
+      if (oldest)
+        source.href = `${host}/${repo}/src/commit/${oldest.sha}/${path}`;
+    })().catch(() => {});
+  }
 });
