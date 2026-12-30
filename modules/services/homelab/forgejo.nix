@@ -178,6 +178,11 @@ in {
       services.caddy.virtualHosts.${cfg.url}.extraConfig = ''
         import security_headers
         import AI_Block
+        @docs header_regexp Origin ^https://([a-z0-9-]+\.)*doesntcompute\.site$
+        header @docs {
+            Access-Control-Allow-Origin "{http.request.header.Origin}"
+            +Vary Origin
+        }
         reverse_proxy ${cfg.ipv4}:${toString cfg.port}
       '';
     }
