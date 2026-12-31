@@ -1,6 +1,7 @@
 {
   "$declared": {
     "KvLibadwaita": "github:GabePoel/KvLibadwaita",
+    "NVF": "github:teajhay/NVF",
     "authentik": "github:nix-community/authentik-nix",
     "bootvine": "git+https://git.doesntcompute.site/ARK/bootvine",
     "circus": "github:manic-systems/circus",
@@ -33,6 +34,15 @@
     "rev": "1f4e0bec44b13dabfa1fe4047aa8eeaccf2f3557",
     "narHash": "sha256-jCXME6mpqqWd7gWReT04a//2O83VQcOaqIIXa+Frntc=",
     "lastModified": 1757782301
+  },
+  "NVF": {
+    "type": "github",
+    "owner": "teajhay",
+    "repo": "NVF",
+    "rev": "5ccae6b72f3a2ec36c5d2c5bca99b0cd01f31f49",
+    "narHash": "sha256-DK3GTM0sIQ/iuguRbJ0+3LWGJnNEu0e/GdlUW49bZC0=",
+    "lastModified": 1798796407,
+    "public": true
   },
   "authentik": {
     "type": "github",

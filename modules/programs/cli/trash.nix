@@ -8,6 +8,7 @@
   inherit (lib.modules) mkIf;
   cfg = config.sys.cli.trash;
 in {
+  _class = "nixos";
   options.sys.cli.trash.enable = mkEnableOption "trash-cli: ''rm'' replacement module";
   config = mkIf cfg.enable {
     environment = {

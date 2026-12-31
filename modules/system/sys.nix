@@ -22,6 +22,7 @@ Make this an option where users can be declared in a list, and then map each use
     then findFiles dotfilesDir # uses findFiles to return every file in the users dotfiles directory
     else {};
 in {
+  _class = "nixos";
   imports = [
     inputs.hjem.nixosModules.default
   ];
@@ -41,7 +42,8 @@ in {
 
     role = mkOption {
       description = "Hardware role of this host";
-      type = enum ["desktop" "kvm-virt" "lxc-virt" "server" "laptop" "role" "wsl"];
+      type = enum ["desktop" "kvm-virt" "lxc-virt" "server" "laptop" "wsl"];
+      default = "desktop";
     };
     platform = mkOption {
       type = enum [

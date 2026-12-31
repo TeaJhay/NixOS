@@ -8,6 +8,7 @@
   inherit (lib.modules) mkIf;
   cfg = config.sys.gaming.general;
 in {
+  _class = "nixos";
   options.sys.gaming.general.enable = mkEnableOption "general gaming settings, including steam, heroic, proton management, dualsense rules and etc";
   config = mkIf cfg.enable {
     programs.gamemode.enable = true;

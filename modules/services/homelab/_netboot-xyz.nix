@@ -13,6 +13,7 @@
   inherit (config.security.nix-secrets) secrets;
   url = cfg.subDomain + "." + cfg.baseDomain;
 in {
+  _class = "nixos";
   imports = [
     (mkModule {
       name = "netboot-xyz";

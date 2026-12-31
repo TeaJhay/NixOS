@@ -1,32 +1,22 @@
-{
-  lib,
-  inputs,
-  self,
-  ...
-}: let
-  inherit (self.lib) mapHosts;
+{...}: let
+  mkFlake = {
+    lib ? inputs.nixpkgs.lib,
+    self,
+    ...
+  } @ inputs: let
+    inherit (self.lib) getModules mkConfigurations forAllSystems mkDevShells mkPackages mkFormatter mkChecks mkOverlays mkHydraJobs;
+  in {
+    inherit lib;
+    devShells = forAllSystems mkDevShells;
+    packages = forAllSystems mkPackages;
+    formatter = forAllSystems mkFormatter;
+    checks = forAllSystems mkChecks;
+    overlays = mkOverlays;
+    nixosModules = getModules "nixos" "${self}/modules"; # all nixos-based modules
+    hjemModules = getModules "hjem" "${self}/modules"; # all hjem-based modules
+    nixosConfigurations = mkConfigurations; # makes configurations
+    hydraJobs = mkHydraJobs;
+  };
 in {
-  mkflake = builtins.listToAttrs (
-    map (host: {
-      name = host;
-      value = lib.nixosSystem {
-        specialArgs = {
-          inherit inputs self;
-        };
-
-        modules =
-          [
-            {config.networking.hostName = host;}
-            (self + "/modules")
-          ]
-          ++ (
-            assimilate (self + "/hosts/${host}")
-            |> lib.filter (
-              p: builtins.match ".*/hosts/${host}/users/[^/]+/xdg(/.*)?" (toString p) == null
-            )
-          );
-      };
-    })
-    hosts
-  );
+  inherit mkFlake;
 }

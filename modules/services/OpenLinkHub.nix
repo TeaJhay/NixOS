@@ -23,6 +23,7 @@
   inherit (self.lib) mkModule;
   cfg = config.sys.services.openLinkHub;
 in {
+  _class = "nixos";
   imports = [
     (mkModule {
       name = "openLinkHub";

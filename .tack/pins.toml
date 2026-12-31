@@ -115,3 +115,7 @@ group = "Apps"
 [inputs.nix-search-tv]
 url = "gh:teajhay/nix-search-tv"
 group = "Apps"
+[inputs.NVF]
+url = "gh:teajhay/NVF"
+group = "Apps"
+

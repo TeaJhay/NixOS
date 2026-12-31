@@ -5,10 +5,11 @@
 }: let
   inherit (lib.filesystem) readDir;
   inherit (lib.lists) remove;
-  inherit (lib.attrsets) attrValues filterAttrs;
+  inherit (lib.strings) hasPrefix;
+  inherit (lib.attrsets) attrNames filterAttrs;
   hostDirs = path:
-    attrValues (
-      filterAttrs (_: type: type == "directory") (readDir path)
+    attrNames (
+      filterAttrs (name: type: type == "directory" && !hasPrefix "_" name) (readDir path)
     );
   hostNames = remove "containers" (hostDirs "${self}/hosts");
   containerNames = hostDirs "${self}/hosts/containers";

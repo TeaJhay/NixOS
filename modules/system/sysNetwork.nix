@@ -15,6 +15,7 @@
   cfg = config.sys;
   own = ["timezone" "dns" "resolved"];
 in {
+  _class = "nixos";
   options.sys.networking = mkOption {
     default = {};
     description = "Upstream `networking.*` settings plus host-specific extras.";

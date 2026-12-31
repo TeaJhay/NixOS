@@ -9,6 +9,7 @@
   inherit (lib) mkIf;
   cfg = config.sys.services.ssh;
 in {
+  _class = "nixos";
   imports = [
     (mkModule {
       name = "ssh";

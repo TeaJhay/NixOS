@@ -9,6 +9,7 @@
   inherit (lib.modules) mkMerge mkIf;
   host = config.sys.services;
 in {
+  _class = "nixos";
   config = mkMerge [
     (mkIf (host.caddy.enable or false) {
       services.caddy = {

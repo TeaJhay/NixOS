@@ -10,6 +10,7 @@
   inherit (self.lib) mkModule;
   cfg = config.sys.services.modprobed;
 in {
+  _class = "nixos";
   imports = [
     (mkModule {
       name = "modprobed";

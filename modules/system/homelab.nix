@@ -2,6 +2,7 @@
   inherit (lib) mkEnableOption mkOption;
   inherit (lib.types) attrsOf nullOr port str submodule;
 in {
+  _class = "nixos";
   options.homelab = mkOption {
     description = "Users on this host";
     type = attrsOf (submodule ({config, ...}: {

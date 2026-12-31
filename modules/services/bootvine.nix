@@ -9,6 +9,7 @@
   inherit (self.lib) mkModule;
   cfg = config.sys.services.bootvine;
 in {
+  _class = "nixos";
   imports = [
     inputs.bootvine.nixosModules.default
     (mkModule {
