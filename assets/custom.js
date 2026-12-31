@@ -155,13 +155,34 @@ document.addEventListener("DOMContentLoaded", async () => {
   for (const post of posts) {
     const card = add(grid, "article", "", "post-card");
     add(add(card, "h3"), "a", post.title).href = post.url;
-    if (post.date) add(card, "p", post.date);
-    const tags = add(card, "ul", "", "post-tags");
-    post.tags.forEach((t) => add(tags, "li", "#" + t));
-
+    const meta = add(card, "div", "", "post-meta");
+    const tags = add(meta, "div", "", "post-tags");
+    if (post.date) add(meta, "div", post.date, "post-date");
+    post.tags.forEach((t) => add(tags, "span", "" + t));
+    const postlength = add(card, "a", "readtime", "post-length");
     const path = post.url.slice(root.href.length).replace(/(\.html)?$/, ".md");
-    const source = add(card, "a", "Source");
+    const source = add(card, "a", "Source", "blog-source-link");
     source.href = `${host}/${repo}/commits/branch/${branch}/${path}`;
+
+    (async () => {
+      const res = await fetch(post.url);
+      if (!res.ok) return;
+
+      const doc = new DOMParser().parseFromString(
+        await res.text(),
+        "text/html",
+      );
+      const content =
+        doc.querySelector(".blog-post") ||
+        doc.querySelector("main") ||
+        doc.body;
+      const words = content.textContent.split(/\s+/).filter(Boolean).length;
+      const seconds = Math.max(5, Math.ceil((words / 200) * 60));
+
+      const readtime = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+
+      postlength.textContent = `⏲ ${readtime} min read`;
+    })().catch(console.error);
 
     (async () => {
       let oldest;
