@@ -15,6 +15,7 @@
   inherit (config.security.nix-secrets) secrets;
   assets = ./assets/forgejo;
 in {
+  _class = "nixos";
   imports = [
     (mkModule {
       name = "forgejo";

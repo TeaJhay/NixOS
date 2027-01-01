@@ -9,6 +9,7 @@
   inherit (self.lib) mkModule;
   cfg = config.sys.services.udisk2;
 in {
+  _class = "nixos";
   imports = [
     (mkModule {
       name = "udisk2";

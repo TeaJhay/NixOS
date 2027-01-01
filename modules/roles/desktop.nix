@@ -9,6 +9,7 @@
   cfg = config.sys;
   inherit (config.security.nix-secrets) secrets;
 in {
+  _class = "nixos";
   config = mkMerge [
     (mkIf (cfg.role == "desktop")
       {

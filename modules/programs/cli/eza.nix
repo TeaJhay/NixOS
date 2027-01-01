@@ -8,6 +8,7 @@
   inherit (lib.modules) mkIf;
   cfg = config.sys.cli.eza;
 in {
+  _class = "nixos";
   options.sys.cli.eza.enable = mkEnableOption "eza: ''ls'' replacement module";
   config = mkIf cfg.enable {
     environment = {

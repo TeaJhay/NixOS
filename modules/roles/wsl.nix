@@ -9,6 +9,7 @@
   inherit (lib) mkDefault;
   cfg = config.sys;
 in {
+  _class = "nixos";
   imports = [
     # include NixOS-WSL modules
     inputs.nixos-wsl.nixosModules.default

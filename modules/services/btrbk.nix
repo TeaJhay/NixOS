@@ -8,6 +8,7 @@
   cfg = config.sys.services.btrbk;
   inherit (self.lib) mkModule;
 in {
+  _class = "nixos";
   imports = [
     (mkModule {
       name = "btrbk";

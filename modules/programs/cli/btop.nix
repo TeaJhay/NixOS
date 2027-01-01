@@ -33,6 +33,7 @@
       ];
   });
 in {
+  _class = "nixos";
   options.sys.cli.btop.enable = mkEnableOption "btop: A monitor of resources";
 
   config = mkIf cfg.enable {

@@ -9,6 +9,7 @@
   inherit (lib.lists) elem any;
   inherit (lib.strings) hasPrefix;
 in {
+  _class = "nixos";
   # For setting headphone clock rates
   config = mkIf (any (s: hasPrefix "audio" s) modules) (mkMerge [
     {

@@ -35,6 +35,7 @@ _: let
   # entries without a key are left out of the generated settings
   usable = builtins.filter (s: s.public_key != "") substituters;
 in {
+  _class = "nixos";
   # makes ``substituters.substituters`` available as an argument in any other module
   _module.args.substituters = substituters;
 

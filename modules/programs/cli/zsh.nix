@@ -8,6 +8,7 @@
   inherit (lib.modules) mkIf;
   cfg = config.sys.cli.zsh;
 in {
+  _class = "nixos";
   options.sys.cli.zsh.enable = mkEnableOption "zsh: ''bash'' replacement module";
   config = mkIf cfg.enable {
     programs.zsh = {

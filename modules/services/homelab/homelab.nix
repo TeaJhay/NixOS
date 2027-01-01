@@ -1,6 +1,7 @@
 _: let
   baseDomain = "doesntcompute.site";
 in {
+  _class = "nixos";
   homelab = {
     authentik = {
       ipv4 = "10.0.1.116";

@@ -9,6 +9,7 @@
   inherit (lib.modules) mkIf;
   cfg = config.sys.apps.zenBrowser;
 in {
+  _class = "nixos";
   options.sys.apps.zenBrowser.enable = mkEnableOption "Zen: Calmer firefox module";
   config = mkIf cfg.enable {
     environment.systemPackages = [

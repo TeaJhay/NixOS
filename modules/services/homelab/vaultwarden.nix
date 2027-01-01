@@ -11,6 +11,7 @@
   host = config.sys.services;
   inherit (config.security.nix-secrets) secrets;
 in {
+  _class = "nixos";
   imports = [
     (mkModule {
       name = "vaultwarden";

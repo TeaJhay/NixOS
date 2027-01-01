@@ -7,6 +7,7 @@
   inherit (lib) elem;
   inherit (lib.modules) mkIf;
 in {
+  _class = "nixos";
   config = mkIf (elem "bluetooth" config.sys.hardware.modules) {
     environment.systemPackages = [pkgs.overskride];
     hardware.bluetooth = {

@@ -8,6 +8,7 @@
   inherit (lib.modules) mkIf;
   cfg = config.sys.gaming.prismLauncher;
 in {
+  _class = "nixos";
   options.sys.gaming.prismLauncher.enable = mkEnableOption "prismLauncher: Minecraft launcher";
   config = mkIf cfg.enable {
     environment.systemPackages = with pkgs; [

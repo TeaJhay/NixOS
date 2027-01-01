@@ -9,6 +9,7 @@
   inherit (lib.types) listOf either str attrs;
   cfg = config.sys.impermanence;
 in {
+  _class = "nixos";
   imports = [
     inputs.nixos-core.nixosModules.default
     {

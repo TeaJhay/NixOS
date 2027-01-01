@@ -5,6 +5,7 @@
 }: let
   inherit (lib.modules) mkDefault;
 in {
+  _class = "nixos";
   boot = {
     tmp.useTmpfs = mkDefault true;
     tmp.cleanOnBoot = mkDefault (!config.boot.tmp.useTmpfs);

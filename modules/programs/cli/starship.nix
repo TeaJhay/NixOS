@@ -7,6 +7,7 @@
   inherit (lib) mkEnableOption;
   cfg = config.sys.cli.starship;
 in {
+  _class = "nixos";
   options.sys.cli.starship.enable = mkEnableOption "starship prompt module";
   config.programs.starship = {
     inherit (cfg) enable;

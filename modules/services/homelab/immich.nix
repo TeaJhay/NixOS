@@ -9,6 +9,7 @@
   cfg = config.homelab.immich;
   host = config.sys.services;
 in {
+  _class = "nixos";
   imports = [
     (mkModule {
       name = "immich";

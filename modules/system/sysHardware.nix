@@ -8,6 +8,7 @@
   inherit (lib.types) listOf strMatching str;
   cfg = config.sys;
 in {
+  _class = "nixos";
   options.sys = {
     hardware = {
       modules = mkOption {

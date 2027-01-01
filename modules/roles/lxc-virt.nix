@@ -15,6 +15,7 @@
   proxmoxModule = removeAttrs (options.proxmoxLXC or {}) ["_module"];
   ssh-key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDZ9m9RlLXNMoakl6Df7Rrfl+0ChqeeJf2afrX+d94wy openpgp:0x973131DA";
 in {
+  _class = "nixos";
   imports = [
     inputs.tack.nixosModules.default
     (modulesPath + "/virtualisation/proxmox-lxc.nix")
