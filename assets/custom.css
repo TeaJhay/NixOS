@@ -187,3 +187,14 @@
     grid-template-columns: 1fr;
   }
 }
+.table-code {
+  max-width: 22em;
+}
+.badge-img {
+  width: 88px;
+  height: 31px;
+  margin-top: 0px;
+  &:hover {
+    transform: scale(2);
+  }
+}

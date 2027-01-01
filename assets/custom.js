@@ -2,7 +2,7 @@ document.title = document.title.replace("NixOS Hel.", "Olympnix");
 document.querySelectorAll("img[alt]").forEach((img) => {
   if (!img.title) img.title = img.alt;
 });
-
+// header links TODO: move to default.html template or split into it's own header.html from default
 document.addEventListener("DOMContentLoaded", () => {
   const links = [
     {
@@ -23,7 +23,6 @@ document.addEventListener("DOMContentLoaded", () => {
       src: "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/discord.svg",
     },
   ];
-
   const wrap = document.createElement("div");
   wrap.style.cssText =
     "display:inline-flex;align-items:center;gap:.75rem;margin-left:.75rem";
@@ -66,7 +65,9 @@ document.addEventListener("DOMContentLoaded", () => {
     wrap.style.cssText += ";position:fixed;top:.75rem;right:1rem;z-index:1000";
     document.body.appendChild(wrap);
   }
-
+});
+// Source linking section
+document.addEventListener("DOMContentLoaded", () => {
   (() => {
     const link = document.getElementById("source-link");
     if (!link) return; // not a blog post
@@ -100,6 +101,7 @@ document.addEventListener("DOMContentLoaded", () => {
     })().catch(() => {});
   })();
 });
+// blog inddex section
 document.addEventListener("DOMContentLoaded", async () => {
   const grid = document.getElementById("posts");
   if (!grid) return;
@@ -183,7 +185,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
       postlength.textContent = `⏲ ${readtime} min read`;
     })().catch(console.error);
-
+    // fetches the oldest hash
     (async () => {
       let oldest;
       for (let n = 1; ; n++) {
