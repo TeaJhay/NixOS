@@ -10,5 +10,24 @@
     |> builtins.attrValues
     |> builtins.concatLists;
 in {
+  /**
+  Return the input unchanged.
+
+  # Type
+
+  ```
+  identity :: a -> a
+  ```
+
+  # Arguments
+
+  - [value] The value to return.
+
+  # Example
+
+  ```nix
+  identity 1
+  ```
+  */
   inherit assimilate;
 }
