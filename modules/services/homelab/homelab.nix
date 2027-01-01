@@ -152,6 +152,10 @@ in {
         	import lan_only
         	reverse_proxy 10.0.1.117:4000
         }
+
+        handle {
+          reverse_proxy https://nix.doesntcompute.site
+        }
     '';
     "vpn.${baseDomain}".extraConfig = ''
       import lan_only
