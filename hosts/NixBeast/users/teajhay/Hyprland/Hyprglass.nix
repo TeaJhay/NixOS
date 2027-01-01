@@ -18,7 +18,7 @@
     }:
       stdenv.mkDerivation (finalAttrs: {
         pname = "hyprglass";
-        version = "5800533c964d9ad0c54f2111ecd9f859cfc6321c";
+        version = "b4a302e3714c73e8d0ac78df61775708cfe47a17";
         hash = "sha256-h14/n+YZV3NnGDMzCOV1GkTltCcoSATlkv4VNjP0gAI=";
 
         src = fetchFromGitHub {

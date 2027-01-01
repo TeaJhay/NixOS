@@ -435,6 +435,6 @@
       hl.on("hyprland.start", function()
         hl.exec_cmd(ScriptsDir .. "/ChangeLayout.sh init")
       end)
-    
-'';
+      
+    '';
 }

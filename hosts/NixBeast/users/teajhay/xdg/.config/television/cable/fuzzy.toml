@@ -5,7 +5,7 @@ requirements = ["fd", "rg", "bat"]
 
 [source]
 # Emits "file:1:path/to/file" for filenames and "file:line:matched text" for contents
-command = "fd -t f -H --exclude .git | sed 's/$/:1:&/'; rg --line-number --no-heading --color=never --smart-case --hidden --glob '!.git' '.'"
+command = "fd -L -t f -H --exclude .git | sed 's/$/:1:&/'; rg -L --line-number --no-heading --color=never --smart-case --hidden --glob '!.git' '.'"
 display = "{split:::0}:{split:::1}  {split:::2}"
 output = "{split:::0}:{split:::1}"
 

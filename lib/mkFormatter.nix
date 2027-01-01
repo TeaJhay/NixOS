@@ -8,7 +8,10 @@
     pkgs = inputs.nixpkgs.legacyPackages.${system};
   in
     pkgs.writeShellScriptBin "fmt" ''
-      exec ${pkgs.lib.getExe pkgs.alejandra} "''${@:-.}"
+      if [ $# -eq 0 ]; then
+        set -- .
+      fi
+      exec ${pkgs.lib.getExe pkgs.alejandra} --exclude ../.tack "$@"
     '';
 in {
   inherit mkFormatter;

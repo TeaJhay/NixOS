@@ -23,6 +23,7 @@
     "noctalia": "github:noctalia-dev/noctalia/cachix",
     "noctalia-greeter": "github:noctalia-dev/noctalia-greeter",
     "secrets": "git+ssh://forgejo@git-ssh.doesntcompute.site/TeaJhay/secrets.git",
+    "sunbird": "github:sunbird-tools/sunbird",
     "tack": "github:manic-systems/tack",
     "trilium": "github:TriliumNext/Trilium",
     "zen-browser": "github:youwen5/zen-browser-flake"
@@ -225,6 +226,15 @@
     "rev": "0a104ffef529f9aafbc1d4f81a8d59f68392b420",
     "narHash": "sha256-V+nktktsAAcTLv5UMjCE39MssFYHarSVA10bixD91po=",
     "lastModified": 1798351369
+  },
+  "sunbird": {
+    "type": "github",
+    "owner": "sunbird-tools",
+    "repo": "sunbird",
+    "rev": "34e46491975a7ec122094c57d69e1af26cee97f9",
+    "narHash": "sha256-2lWzPWdy7+isMoH9+jkxsMUB9Y08n3EE2QEnYau8WjI=",
+    "lastModified": 1798843836,
+    "public": true
   },
   "tack": {
     "type": "github",

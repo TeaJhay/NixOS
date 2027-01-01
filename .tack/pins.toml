@@ -49,19 +49,19 @@ group = "manic-ware"
 #NOTE: Homelab
 [inputs.circus]
 url = "manic:circus"
-exclude_follow = ["nixpkgs"]
+#exclude_follow = ["nixpkgs"]
 group = "homelab"
 [inputs.continuwuity]
 url = "fj:forgejo.ellis.link/continuwuation/continuwuity"
-exclude_follow = ["nixpkgs"]
+#exclude_follow = ["nixpkgs"]
 group = "homelab"
 [inputs.trilium]
 url = "gh:TriliumNext/Trilium"
-exclude_follow = ["nixpkgs"]
+#exclude_follow = ["nixpkgs"]
 group = "homelab"
 [inputs.authentik]
 url = "nix-community:authentik-nix"
-exclude_follow = ["nixpkgs"]
+#exclude_follow = ["nixpkgs"]
 group = "homelab"
 
 #NOTE: Extra utilities
@@ -98,11 +98,11 @@ exclude_follow = ["nixpkgs"]
 [inputs.noctalia-greeter]
 url = "gh:noctalia-dev/noctalia-greeter"
 group = "Graphical Environment"
-exclude_follow = ["nixpkgs"]
+#exclude_follow = ["nixpkgs"]
 [inputs.hyprland]
 url = "gh:hyprwm/Hyprland"
 group = "Graphical Environment"
-exclude_follow = ["nixpkgs"]
+#exclude_follow = ["nixpkgs"]
 [inputs.KvLibadwaita]
 url  = "gh:GabePoel/KvLibadwaita"
 type = "fetch"
@@ -118,4 +118,6 @@ group = "Apps"
 [inputs.NVF]
 url = "gh:teajhay/NVF"
 group = "Apps"
-
+[inputs.sunbird]
+url = "github:sunbird-tools/sunbird"
+group = "Apps"
