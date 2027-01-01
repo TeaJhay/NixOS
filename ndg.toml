@@ -42,6 +42,7 @@ highlight_code = true
 tab_style = "none"
 # GitHub revision for linking to source files (defaults to 'local')
 revision = "main"
+nixdoc_inputs = ["lib"]
 
 # Index page configuration
 # [index]
@@ -52,6 +53,8 @@ revision = "main"
 # Whether to generate a fallback index.html when no index file is provided.
 # When disabled, no fallback index will be created if there's no index.md or README.md.
 # generate_fallback = true
+
+
 
 # OpenGraph tags to inject into the HTML head (example: { og:title = "My Project", og:image = "..." })
 

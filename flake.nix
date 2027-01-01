@@ -82,7 +82,10 @@
             cd "${main}"
             # Copy all markdown files up to 4 levels deep, keeping their paths
             find . -maxdepth 4 -name '*.md' -exec cp --no-preserve=mode --parents -t "$OLDPWD/site-src" {} +
+            # Copy all lib nix files, keeping their paths
           )
+          cp -r --no-preserve=mode "${main}/lib" ./lib
+               cp --no-preserve=mode "${self}/ndg.toml" ./ndg.toml
           # NOTE: Makes containers folder, copies and renames all container hosts README.md's to {$host}.md 
           mkdir -p site-src/containers
           for host in site-src/hosts/containers/*-NixLC/README.md; do
@@ -111,7 +114,7 @@
           # NOTE: copies assets from docs branch so custom.css and custom.js can be used + templates
           cp -r --no-preserve=mode "${self}/assets" .
           # NOTE: generates the site using ndg.toml into html, site-src as the inpurt dr, module options with the above ``nixosOptionsDoc`` pkgs  and outputs to the nix store path that becomes ./result when ``nix build .`` is run.
-          ndg --config-file "${self}/ndg.toml" html --input-dir site-src --module-options "${optionsDoc.optionsJSON}/share/doc/nixos/options.json" --output-dir "$out"
+          ndg --config-file ndg.toml html --input-dir site-src --module-options "${optionsDoc.optionsJSON}/share/doc/nixos/options.json" --output-dir "$out"
         '';
       inherit siteTest;
     });
