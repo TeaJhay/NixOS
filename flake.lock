@@ -2,11 +2,11 @@
   "nodes": {
     "main": {
       "locked": {
-        "lastModified": 1798905573,
-        "narHash": "sha256-9C1L6YQ99Or0tXqVDE5v/wkMnnpzokT6AU4K20bng0k=",
+        "lastModified": 1798911007,
+        "narHash": "sha256-YHh9eY4+8AIbi7O/+TRvbC0XOjchEx3VbOOcwsKL2PY=",
         "owner": "TeaJhay",
         "repo": "Olympnix",
-        "rev": "198d7f346391557623e0685d38320c3acbec7cd0",
+        "rev": "18faae53976500c074c433bfcf0f080c341d528e",
         "type": "github"
       },
       "original": {
