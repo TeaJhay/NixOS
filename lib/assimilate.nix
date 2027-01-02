@@ -1,22 +1,42 @@
 {lib, ...}: let
   /**
-  Return the input unchanged.
+  Recursively collect the paths of all `.nix` files in a directory,
+  typically to pass to a module's `imports`.
+
+  Files and directories whose names start with `_` are skipped, as are
+  files without a `.nix` suffix. The files are only listed, not imported.
 
   # Type
 
   ```
-  identity :: a -> a
+  assimilate :: Path -> [Path]
   ```
 
   # Arguments
 
-  - [value] The value to return.
+  - [d] The directory to scan.
 
   # Example
 
-  ```nix
-  identity 1
+  Given this directory:
+
   ```
+  modules/
+  ├── _disabled.nix
+  ├── audio.nix
+  └── services/
+      ├── notes.md
+      └── web.nix
+  ```
+
+  ```nix
+  assimilate ./modules
+  => [ ./modules/audio.nix ./modules/services/web.nix ]
+  ```
+
+  # Note
+
+  Symlinks to directories are not followed.
   */
   assimilate = d:
     builtins.readDir d
