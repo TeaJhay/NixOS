@@ -23,7 +23,7 @@ in {
     })
   ];
   config = mkMerge [
-    (mkIf (host.matrix.enable or false) {
+    (mkIf (host.continuwuity.enable or false) {
       services.matrix-continuwuity = {
         enable = true;
         package = inputs.continuwuity.packages.${pkgs.stdenv.hostPlatform.system}.max-perf-haswell.overrideAttrs {
