@@ -11,25 +11,30 @@
   # Arguments
 
   - [self] The flake itself.
-  - [lib] Exported as the `lib` output. Defaults to `inputs.nixpkgs.lib`.
+  - [lib] Exported as the lib output. Defaults to inputs.nixpkgs.lib.
 
-  All other flake inputs are accepted too.
+  # Example
 
-  # Outputs
-
-  - `lib`: the `lib` argument
-  - `devShells`, `packages`, `formatter`, `checks`: built for each system by `forAllSystems`
-  - `overlays`: from `mkOverlays`
-  - `nixosModules`: modules in `modules/` with class `nixos`
-  - `hjemModules`: modules in `modules/` with class `hjem`
-  - `nixosConfigurations`: from `mkConfigurations`
-  - `hydraJobs`: from `mkHydraJobs`
+  ```nix
+  mkFlake inputs
+  => {
+    lib               # the lib argument
+    devShells         # per system, from mkDevShells
+    packages          # per system, from mkPackages
+    formatter         # per system, from mkFormatter
+    checks            # per system, from mkChecks
+    overlays          # from mkOverlays
+    nixosModules      # class "nixos" modules in modules/
+    hjemModules       # class "hjem" modules in modules/
+    nixosConfigurations  # from mkConfigurations
+    hydraJobs         # from mkHydraJobs
+  }
+  ```
 
   # Warning
 
-  The helper functions are read from `self.lib`, which is the `lib` output
-  set here. The `lib` you pass must therefore include them. Plain
-  `nixpkgs.lib`, the default, does not.
+  The helper functions are read from self.lib, so the lib you pass must
+  include them. Plain nixpkgs.lib, the default, does not.
   */
   mkFlake = {
     lib ? inputs.nixpkgs.lib,
